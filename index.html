@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>转世办事处</title>
-<meta name="claude:search" content="一个荒诞的转世投胎网页小游戏，竖屏手机友好，首页是一台扁平可爱风的老虎机，拉下拉杆三个转轴滚动，停在同一个生物上就是你的下一世，按稀有度有不同的顶灯和掉金币特效，浅色温和配色，可在中文和英文之间切换。投币后随机转世成臭袜子、屁、痔疮、金毛、异形、日落、黑洞、水豚、螺蛳粉、鸽子、香菜、NPC、宜家多出来的螺丝、本杰明·巴顿、陀思妥耶夫斯基、外星人、汽车人、电竞选手、萨卡班甲鱼、尼斯湖水怪、远古巨龙、按了五亿年按钮的人等离谱生物，经历一连串人生事件并做选择，最后得到死因、墓志铭和功德，功德影响下一世的稀有度。类似人生模拟器、文字冒险和抽卡图鉴收集。">
+<title>命中注定</title>
+<meta name="claude:search" content="命中注定（Reincarnation Slots）：一个荒诞的转世投胎网页小游戏，竖屏手机友好，首页是一台扁平可爱风的老虎机，拉下拉杆三个转轴滚动，停在同一个生物上就是你的下一世，按稀有度有不同的顶灯和掉金币特效，浅色温和配色，可在中文和英文之间切换。投币后随机转世成臭袜子、屁、痔疮、金毛、异形、日落、黑洞、水豚、螺蛳粉、鸽子、香菜、NPC、宜家多出来的螺丝、本杰明·巴顿、陀思妥耶夫斯基、外星人、汽车人、电竞选手、萨卡班甲鱼、尼斯湖水怪、远古巨龙、按了五亿年按钮的人等离谱生物，经历一连串人生事件并做选择，最后得到死因、墓志铭和功德，功德影响下一世的稀有度。类似人生模拟器、文字冒险和抽卡图鉴收集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=ZCOOL+QingKe+HuangYou&family=Lilita+One&family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -118,6 +118,7 @@ svg{display:block}
 .karma{font-size:30px;font-family:"ZCOOL KuaiLe",sans-serif}
 .box .row{margin-top:16px}
 .box .btn.ghost{background:var(--bar);color:var(--ink)}
+.shot{display:block;width:100%;border-radius:16px;margin:12px 0 4px;box-shadow:0 8px 24px rgba(58,42,46,.15)}
 .toast{font-size:13px;color:var(--mute);min-height:1.2em;margin-top:8px}
 
 /* dex */
@@ -282,7 +283,7 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 
 <section class="scr on" id="home"><div class="in">
   <div class="lang" role="group" aria-label="Language"><button data-l="zh">中</button><button data-l="en">EN</button></div>
-  <h1 class="ptl" id="ptl" data-t="plate" hidden>转世办事处</h1>
+  <h1 class="ptl" id="ptl" data-t="plate" hidden>命中注定</h1>
   <p class="tip" id="pick" data-t="pick" hidden>选一个你想打开的补充包</p>
   <p class="tip" id="shint" data-t="slotHint" hidden>拉下拉杆，转出你的下一世</p>
   <div class="packs" id="packs" hidden></div>
@@ -385,6 +386,7 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 <div class="veil" id="veil"><div class="box" id="box"></div></div>
 
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
 // ============ 内容：在这里加新生物 ============
@@ -1883,30 +1885,32 @@ btn5:{n:"Someone Who Pressed the 500-Million-Year Button",end:"age 80 (plus 500 
 
 // ============ 界面文字（中/英） ============
 const T={
-zh:{rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈子随机发放 · 概不退换',tip:'投币投胎',plate:'转世办事处',dex:'转世图鉴',fine:'所有统计数据均为本办事处瞎编',
+zh:{rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈子随机发放 · 概不退换',tip:'投币投胎',plate:'命中注定',dex:'转世图鉴',fine:'所有统计数据均为本办事处瞎编',
  none:'你刚刚死了。别难过，窗口还开着。',last:(n,t)=>`上辈子：${n}，${t}`,
  pills:(l,k,n)=>`<span class="pill">已转世 <b>${l}</b> 次</span><span class="pill">累计功德 <b>${k}</b></span><span class="pill">图鉴已解锁 <b>${n}</b> 种</span>`,
  reborn:'你转世成了',fate:'宿命：上辈子的死法把你送到了这里',born:'出生！',birth:'出生',meta:(r,n)=>`${r} · 本次转世第 ${n} 世`,
  keep:'继续活着',then:'然后……',face:'迎接死亡',chose:'你选择了：',rip:'安息',lived:'享年',cause:'死因',kThis:'本世功德',kAll:'累计功德',kNote:'（越高越容易投个好胎）',
- whiff:'你隐约闻到了下辈子的味道……',again:'再投一次胎',copy:'复制墓志铭',dexS:'图鉴',copied:'已复制，去发给朋友吧',
- dexLine:(n,l,k)=>`已解锁 ${n} 种 · 共转世 ${l} 次 · 累计功德 ${k}`,times:n=>`${n} 次`,back:'回到办事处',
- lifeNo:n=>`你的第 ${n} 世`,noHist:'这一世发生在办事处开始存档之前，只留下了名字。',choicesH:'你做过的选择',finalH:'最终属性',backDex:'返回图鉴',chip:(n,k)=>`第 ${n} 世 ${k>0?'+':''}${k}`,keep5:'每种生物保存最近 5 世',hint:'点开已解锁的生物，回顾你那一世的选择',
+ whiff:'你隐约闻到了下辈子的味道……',again:'再投一次胎',dexS:'图鉴',copied:'已复制，去发给朋友吧',
+ dexLine:(n,l,k)=>`已解锁 ${n} 种 · 共转世 ${l} 次 · 累计功德 ${k}`,times:n=>`${n} 次`,back:'回到老虎机',
+ lifeNo:n=>`你的第 ${n} 世`,noHist:'这一世发生在开始存档之前，只留下了名字。',choicesH:'你做过的选择',finalH:'最终属性',backDex:'返回图鉴',chip:(n,k)=>`第 ${n} 世 ${k>0?'+':''}${k}`,keep5:'每种生物保存最近 5 世',hint:'点开已解锁的生物，回顾你那一世的选择',
  pick:'选一个你想打开的补充包',slotHint:'按住拉杆往下拉，转出你的下一世',pull:'拉一下！',tearHere:'⟵ 沿虚线撕开 ⟶',packTitle:'下辈子补充包',packSub:'内含 1 次人生 · 概不退换',packBack:['成分：87% 命运，13% 随机。','本办事处不对转世结果负责。拆封后概不退换。','请在阴凉干燥处保存你的灵魂。'],
  tearHint:'手指沿顶部虚线横划，撕开卡包 · 左右拖动可以翻面',flipHint:'左右滑动或点一下，翻开你的下一世',fateShort:'宿命',oback:'← 换一包',
  sum:(n,e,m,t)=>`你作为${n}，活到了${e}。这一生你做了 ${m} 个选择，最后${t}。`,
- share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，死因：${t}。墓志铭：「${ep}」——转世办事处`},
-en:{rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'The Afterlife DMV',dex:'Past Lives',fine:'All statistics made up by the DMV.',
+ share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，死因：${t}。墓志铭：「${ep}」——命中注定`,
+ copy:'分享卡片',cardSub:'我的上辈子',cardCta:'扫码转转你的下一世',cardTitle:'你的转世卡片',shareBtn:'分享',linkBtn:'复制链接',backBtn:'返回',making:'正在生成卡片……',saveHint:'长按图片保存，或者截图发给朋友',shareHint:'点「分享」发给朋友，也可以长按图片保存'},
+en:{rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'Reincarnation Slots',dex:'Past Lives',fine:'All statistics made up by the DMV.',
  none:'You just died. Don’t worry, the window’s still open.',last:(n,t)=>`Last life: ${n}. ${t.replace(/[.!]$/,'')}.`,
  pills:(l,k,n)=>`<span class="pill">Lives <b>${l}</b></span><span class="pill">Karma <b>${k}</b></span><span class="pill">Unlocked <b>${n}</b></span>`,
  reborn:'You’ve been reborn as',fate:'Fate: the way you died sent you here',born:'Get born',birth:'Birth',meta:(r,n)=>`${r} · Life #${n}`,
  keep:'Keep living',then:'And then…',face:'Face death',chose:'You chose: ',rip:'R.I.P.',lived:'Lived to',cause:'Cause of death',kThis:'Karma this life',kAll:'Total karma',kNote:' (higher = better odds next time)',
- whiff:'You catch a faint whiff of your next life…',again:'Reincarnate again',copy:'Copy epitaph',dexS:'Past lives',copied:'Copied. Go send it to someone.',
- dexLine:(n,l,k)=>`${n} unlocked · ${l} lives lived · ${k} karma`,times:n=>`${n}×`,back:'Back to the DMV',
- lifeNo:n=>`Your life #${n}`,noHist:'This life happened before the DMV started keeping records. Only the name survived.',choicesH:'Your choices',finalH:'Final stats',backDex:'Back to Past Lives',chip:(n,k)=>`#${n} · ${k>0?'+':''}${k}`,keep5:'The last 5 lives of each are kept',hint:'Tap an unlocked life to see how it went',
+ whiff:'You catch a faint whiff of your next life…',again:'Reincarnate again',dexS:'Past lives',copied:'Copied. Go send it to someone.',
+ dexLine:(n,l,k)=>`${n} unlocked · ${l} lives lived · ${k} karma`,times:n=>`${n}×`,back:'Back to the slots',
+ lifeNo:n=>`Your life #${n}`,noHist:'This life happened before records were kept. Only the name survived.',choicesH:'Your choices',finalH:'Final stats',backDex:'Back to Past Lives',chip:(n,k)=>`#${n} · ${k>0?'+':''}${k}`,keep5:'The last 5 lives of each are kept',hint:'Tap an unlocked life to see how it went',
  pick:'Pick a booster pack to open',slotHint:'Drag the lever down to spin your next life',pull:'Pull!',tearHere:'⟵ Tear along the line ⟶',packTitle:'Next Life Booster',packSub:'Contains 1 life · No refunds',packBack:['Ingredients: 87% fate, 13% chaos.','The DMV is not responsible for your next life. No returns once opened.','Store your soul in a cool, dry place.'],
  tearHint:'Swipe across the dotted line to tear it open · Drag sideways to flip',flipHint:'Swipe or tap to flip over your next life',fateShort:'Fate',oback:'← Pick another',
  sum:(n,e,m,t)=>`As ${n.replace(/^(A|An|The) /,s=>s.toLowerCase())}, you lived to ${e} and made ${m} choices along the way. How it ended: ${t.replace(/[.!]$/,'')}.`,
- share:(n,e,t,ep)=>`In my past life I was ${n}. Lived to ${e}. Cause of death: ${t}. Epitaph: “${ep}” — The Afterlife DMV`}
+ share:(n,e,t,ep)=>`In my past life I was ${n}. Lived to ${e}. Cause of death: ${t}. Epitaph: “${ep}” — Reincarnation Slots`,
+ copy:'Share card',cardSub:'My past life',cardCta:'Scan to spin your next life',cardTitle:'Your reincarnation card',shareBtn:'Share',linkBtn:'Copy link',backBtn:'Back',making:'Making your card…',saveHint:'Long-press the image to save it, or take a screenshot.',shareHint:'Tap Share to send it, or long-press the image to save it.'}
 };
 const locC=(c,e)=>({...c,n:e.n,end:e.end,pop:e.pop,intro:e.intro,st:c.st.map((x,i)=>[e.st[i],x[1]]),
  ev:c.ev.map((v,i)=>({...v,a:e.ev[i][0],t:e.ev[i][1],c:v.c&&v.c.map((o,j)=>({...o,t:e.ev[i][2][j][0],r:e.ev[i][2][j][1]}))})),
@@ -2091,18 +2095,84 @@ function die(){
   const k=d.k+Math.round(Math.random()*6-3);
   S.karma+=k;S.lives++;S.lid=c.id;S.ld=c.d.indexOf(d);delete S.last;S.nx=d.nx||null;
   {const H=(S.hist=S.hist||{}),a=hl(c.id);a.unshift({ch:L.ch,d:S.ld,k,s:L.s.slice(),no:S.lives});H[c.id]=a.slice(0,5);}save();
-  const share=tx('share')(c.n,c.end,d.t,d.ep);
+  $('act').innerHTML='';
+  showDeath(c,d,k);
+}
+function showDeath(c,d,k){
   $('box').innerHTML=`<div class="tomb"><div class="rip">${tx('rip')}</div><div class="art">${art(c.id)}</div><h2>${c.n}</h2><q>${d.ep}</q></div>
   <dl class="dl"><dt>${tx('lived')}</dt><dd>${c.end}</dd><dt>${tx('cause')}</dt><dd>${d.t}</dd><dt>${tx('kThis')}</dt><dd class="karma" style="color:${k<0?'#c8102e':'#0a7a3f'}">${k>0?'+':''}${k}</dd><dt>${tx('kAll')}</dt><dd>${S.karma}${tx('kNote')}</dd></dl>
   ${d.nx?`<p class="fate">${tx('whiff')}</p>`:''}
   <div class="row"><button class="btn" id="again">${tx('again')}</button><button class="btn ghost" id="copy">${tx('copy')}</button><button class="btn ghost" id="dex2">${tx('dexS')}</button></div>
   <p class="toast" id="toast"></p>`;
-  $('act').innerHTML='';
-  $('veil').classList.add('on');
+  $('veil').classList.add('on');$('box').scrollTop=0;
   $('again').onclick=home;
   $('dex2').onclick=dex;
-  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(share);$('toast').textContent=tx('copied')}catch(e){$('toast').textContent=share}};
+  $('copy').onclick=()=>shareCard(c,d,k);
 }
+
+// ============ 分享卡片 ============
+const GAME_URL='https://yushanjiang17.github.io/afterlife-dmv/';
+function wrapLines(x,text,maxW){
+  const parts=lang==='en'?text.split(/(\s+)/):[...text],out=[];let cur='';
+  for(const p of parts){const t=cur+p;if(x.measureText(t).width>maxW&&cur.trim()&&!/^[。，、」』）！？；：…,.!?”]/.test(p)){out.push(cur.trim());cur=p.trimStart()}else cur=t}
+  if(cur.trim())out.push(cur.trim());return out;
+}
+function rrect(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+const loadArt=id=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="600" height="600">${ART[id]||''}</svg>`)});
+async function makeCard(c,d,k){
+  const en=lang==='en',TF=en?'"Lilita One","Fredoka",sans-serif':'"ZCOOL QingKe HuangYou","ZCOOL KuaiLe",sans-serif',BF=en?'"Nunito Sans",system-ui,sans-serif':'"Noto Sans SC",system-ui,sans-serif';
+  try{await Promise.race([Promise.all([document.fonts.load('80px '+TF.split(',')[0]),document.fonts.load('700 40px '+BF.split(',')[0])]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+  const W=1080,cv=document.createElement('canvas'),x=cv.getContext('2d'),RC=['#7f8f9b','#3d7fe0','#c27c00','#d6246e'][c.r];
+  const q=en?['“','”']:['「','」'],cardX=70,cardW=W-140,inX=130,valX=en?400:330,valW=cardX+cardW-60-valX;
+  // 先量好每段文字的行数，算出卡片高度
+  x.font=`66px ${TF}`;const nameL=wrapLines(x,c.n,cardW-120);
+  x.font=`52px ${TF}`;const epL=wrapLines(x,q[0]+d.ep+q[1],cardW-140);
+  x.font=`700 34px ${BF}`;const causeL=wrapLines(x,d.t,valW),livedL=wrapLines(x,c.end,valW);
+  const top=230,artC=top+190,nameY=artC+215,pillY=nameY+nameL.length*76+6,epY=pillY+100,rowsY=epY+epL.length*66+40;
+  const cardH=rowsY-top+(livedL.length+causeL.length+1)*48+3*22+50,H=top+cardH+330;
+  cv.width=W;cv.height=H;
+  x.fillStyle='#fbf3e6';x.fillRect(0,0,W,H);
+  x.fillStyle='#ef4b5f';x.fillRect(0,0,W,300);
+  x.textAlign='center';x.textBaseline='middle';
+  x.fillStyle='#fff';x.font=`100px ${TF}`;x.fillText(tx('plate'),W/2,112);
+  x.font=`700 36px ${BF}`;x.fillStyle='rgba(255,255,255,.88)';x.fillText(tx('cardSub'),W/2,192);
+  x.save();x.shadowColor='rgba(58,42,46,.16)';x.shadowBlur=44;x.shadowOffsetY=14;x.fillStyle='#fffaf2';rrect(x,cardX,top,cardW,cardH,48);x.fill();x.restore();
+  x.fillStyle=['#e7ebee','#d6e9ff','#ffecb0','#ffdcf2'][c.r];x.beginPath();x.arc(W/2,artC,150,0,Math.PI*2);x.fill();
+  const img=await loadArt(c.id);if(img)x.drawImage(img,W/2-130,artC-130,260,260);
+  x.fillStyle='#3a2a2e';x.font=`66px ${TF}`;nameL.forEach((l,i)=>x.fillText(l,W/2,nameY+i*76));
+  x.font=`800 32px ${BF}`;const rt=tx('rar')[c.r],pw=x.measureText(rt).width+48;
+  x.strokeStyle=RC;x.lineWidth=5;rrect(x,W/2-pw/2,pillY,pw,56,14);x.stroke();x.fillStyle=RC;x.fillText(rt,W/2,pillY+29);
+  x.fillStyle='#c2335b';x.font=`52px ${TF}`;epL.forEach((l,i)=>x.fillText(l,W/2,epY+i*66));
+  x.strokeStyle='#efe2cf';x.lineWidth=3;x.beginPath();x.moveTo(inX,rowsY-20);x.lineTo(cardX+cardW-60,rowsY-20);x.stroke();
+  x.textAlign='left';x.textBaseline='top';let y=rowsY;
+  const row=(label,lines,color)=>{x.font=`32px ${BF}`;x.fillStyle='#8a7478';x.fillText(label,inX,y+2);x.font=`700 34px ${BF}`;x.fillStyle=color||'#3a2a2e';lines.forEach((l,i)=>x.fillText(l,valX,y+i*48));y+=lines.length*48+22};
+  row(tx('lived'),livedL);row(tx('cause'),causeL);row(tx('kThis'),[(k>0?'+':'')+k],k<0?'#c8102e':'#0a7a3f');
+  // 底部：二维码 + 链接
+  const fy=top+cardH+60;let tx0=W/2,align='center';
+  if(window.qrcode){try{const qr=qrcode(0,'M');qr.addData(GAME_URL);qr.make();const n=qr.getModuleCount(),s=Math.floor(196/n),qs=s*n,qx=110,qy=fy+(220-qs)/2;
+    x.fillStyle='#fff';rrect(x,qx-14,qy-14,qs+28,qs+28,18);x.fill();x.fillStyle='#3a2a2e';
+    for(let r=0;r<n;r++)for(let cc=0;cc<n;cc++)if(qr.isDark(r,cc))x.fillRect(qx+cc*s,qy+r*s,s,s);
+    tx0=qx+qs+60;align='left'}catch(e){}}
+  x.textAlign=align;x.textBaseline='middle';x.fillStyle='#3a2a2e';x.font=`48px ${TF}`;x.fillText(tx('cardCta'),tx0,fy+80);
+  x.font=`28px ${BF}`;x.fillStyle='#8a7478';x.fillText(GAME_URL.replace('https://',''),tx0,fy+148);
+  return cv;
+}
+async function shareCard(c,d,k){
+  const share=tx('share')(c.n,c.end,d.t,d.ep);
+  $('box').innerHTML=`<h2>${tx('cardTitle')}</h2><p class="pop">${tx('making')}</p>`;
+  const cv=await makeCard(c,d,k);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  const file=blob&&new File([blob],'reincarnation-card.png',{type:'image/png'});
+  let can=false;try{can=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+  const url=blob?URL.createObjectURL(blob):cv.toDataURL();
+  $('box').innerHTML=`<h2>${tx('cardTitle')}</h2><img class="shot" src="${url}" alt="${tx('cardTitle')}"><p class="pop">${tx(can?'shareHint':'saveHint')}</p>
+  <div class="row">${can?`<button class="btn" id="sh">${tx('shareBtn')}</button>`:''}<button class="btn${can?' ghost':''}" id="cl">${tx('linkBtn')}</button><button class="btn ghost" id="bk">${tx('backBtn')}</button></div><p class="toast" id="toast"></p>`;
+  $('box').scrollTop=0;
+  $('bk').onclick=()=>showDeath(c,d,k);
+  $('cl').onclick=async()=>{try{await navigator.clipboard.writeText(share+' '+GAME_URL);$('toast').textContent=tx('copied')}catch(e){$('toast').textContent=share+' '+GAME_URL}};
+  if(can)$('sh').onclick=async()=>{try{await navigator.share({files:[file],title:tx('plate'),text:share+' '+GAME_URL})}catch(e){if(e.name!=='AbortError')$('toast').textContent=tx('saveHint')}};
+}
+
 
 // ============ 图鉴 ============
 function dex(){
@@ -2320,7 +2390,7 @@ function setLang(l){
   C=l==='en'?CZ.map(c=>EN[c.id]?locC(c,EN[c.id]):c):CZ;
   document.documentElement.lang=l==='en'?'en':'zh-CN';
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=tx(el.dataset.t);
-  $('go').setAttribute('aria-label',tx('tip'));$('slotsvg').setAttribute('aria-label',tx('slotHint'));
+  document.title=tx('plate');$('go').setAttribute('aria-label',tx('tip'));$('slotsvg').setAttribute('aria-label',tx('slotHint'));
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===l);
 }
 for(const b of document.querySelectorAll('.lang button'))b.onclick=()=>{setLang(b.dataset.l);home()};
