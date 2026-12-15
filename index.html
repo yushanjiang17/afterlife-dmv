@@ -31,7 +31,10 @@ svg{display:block}
 #home .row{margin-top:0;padding-top:6px}
 #home .last{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px auto}
 .sub{color:var(--mute);font-size:13px;margin:0}
-.lang{align-self:flex-end;display:flex;background:var(--bar);border-radius:999px;padding:3px;margin-bottom:0;flex:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex:none}
+.mute{width:44px;height:44px;border-radius:50%;background:var(--bar);color:var(--mute);display:grid;place-items:center}
+.mute svg{width:22px;height:22px}.mute .x{display:none}.mute.off .x{display:inline}.mute.off .w{display:none}
+.lang{display:flex;background:var(--bar);border-radius:999px;padding:3px;margin-bottom:0;flex:none}
 .lang button{min-width:48px;min-height:36px;border-radius:999px;padding:0 12px;font-weight:700;font-size:14px;color:var(--mute);background:none}
 .lang button[aria-pressed=true]{background:#ef4b5f;color:#fff}
 :lang(en) .plate{font-size:clamp(18px,5.4vw,24px)}
@@ -282,7 +285,8 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 <div id="app">
 
 <section class="scr on" id="home"><div class="in">
-  <div class="lang" role="group" aria-label="Language"><button data-l="zh">中</button><button data-l="en">EN</button></div>
+  <div class="topbar"><button class="mute" id="mute" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="lang" role="group" aria-label="Language"><button data-l="zh">中</button><button data-l="en">EN</button></div></div>
   <h1 class="ptl" id="ptl" data-t="plate" hidden>命中注定</h1>
   <p class="tip" id="pick" data-t="pick" hidden>选一个你想打开的补充包</p>
   <p class="tip" id="shint" data-t="slotHint" hidden>拉下拉杆，转出你的下一世</p>
@@ -1893,7 +1897,7 @@ zh:{rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈
  whiff:'你隐约闻到了下辈子的味道……',again:'再投一次胎',dexS:'图鉴',copied:'已复制，去发给朋友吧',
  dexLine:(n,l,k)=>`已解锁 ${n} 种 · 共转世 ${l} 次 · 累计功德 ${k}`,times:n=>`${n} 次`,back:'回到老虎机',
  lifeNo:n=>`你的第 ${n} 世`,noHist:'这一世发生在开始存档之前，只留下了名字。',choicesH:'你做过的选择',finalH:'最终属性',backDex:'返回图鉴',chip:(n,k)=>`第 ${n} 世 ${k>0?'+':''}${k}`,keep5:'每种生物保存最近 5 世',hint:'点开已解锁的生物，回顾你那一世的选择',
- pick:'选一个你想打开的补充包',slotHint:'按住拉杆往下拉，转出你的下一世',pull:'拉一下！',tearHere:'⟵ 沿虚线撕开 ⟶',packTitle:'下辈子补充包',packSub:'内含 1 次人生 · 概不退换',packBack:['成分：87% 命运，13% 随机。','本办事处不对转世结果负责。拆封后概不退换。','请在阴凉干燥处保存你的灵魂。'],
+ pick:'选一个你想打开的补充包',soundOn:'声音：开',soundOff:'声音：关',slotHint:'按住拉杆往下拉，转出你的下一世',pull:'拉一下！',tearHere:'⟵ 沿虚线撕开 ⟶',packTitle:'下辈子补充包',packSub:'内含 1 次人生 · 概不退换',packBack:['成分：87% 命运，13% 随机。','本办事处不对转世结果负责。拆封后概不退换。','请在阴凉干燥处保存你的灵魂。'],
  tearHint:'手指沿顶部虚线横划，撕开卡包 · 左右拖动可以翻面',flipHint:'左右滑动或点一下，翻开你的下一世',fateShort:'宿命',oback:'← 换一包',
  sum:(n,e,m,t)=>`你作为${n}，活到了${e}。这一生你做了 ${m} 个选择，最后${t}。`,
  share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，死因：${t}。墓志铭：「${ep}」——命中注定`,
@@ -1906,7 +1910,7 @@ en:{rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next liv
  whiff:'You catch a faint whiff of your next life…',again:'Reincarnate again',dexS:'Past lives',copied:'Copied. Go send it to someone.',
  dexLine:(n,l,k)=>`${n} unlocked · ${l} lives lived · ${k} karma`,times:n=>`${n}×`,back:'Back to the slots',
  lifeNo:n=>`Your life #${n}`,noHist:'This life happened before records were kept. Only the name survived.',choicesH:'Your choices',finalH:'Final stats',backDex:'Back to Past Lives',chip:(n,k)=>`#${n} · ${k>0?'+':''}${k}`,keep5:'The last 5 lives of each are kept',hint:'Tap an unlocked life to see how it went',
- pick:'Pick a booster pack to open',slotHint:'Drag the lever down to spin your next life',pull:'Pull!',tearHere:'⟵ Tear along the line ⟶',packTitle:'Next Life Booster',packSub:'Contains 1 life · No refunds',packBack:['Ingredients: 87% fate, 13% chaos.','The DMV is not responsible for your next life. No returns once opened.','Store your soul in a cool, dry place.'],
+ pick:'Pick a booster pack to open',soundOn:'Sound on',soundOff:'Sound off',slotHint:'Drag the lever down to spin your next life',pull:'Pull!',tearHere:'⟵ Tear along the line ⟶',packTitle:'Next Life Booster',packSub:'Contains 1 life · No refunds',packBack:['Ingredients: 87% fate, 13% chaos.','The DMV is not responsible for your next life. No returns once opened.','Store your soul in a cool, dry place.'],
  tearHint:'Swipe across the dotted line to tear it open · Drag sideways to flip',flipHint:'Swipe or tap to flip over your next life',fateShort:'Fate',oback:'← Pick another',
  sum:(n,e,m,t)=>`As ${n.replace(/^(A|An|The) /,s=>s.toLowerCase())}, you lived to ${e} and made ${m} choices along the way. How it ended: ${t.replace(/[.!]$/,'')}.`,
  share:(n,e,t,ep)=>`In my past life I was ${n}. Lived to ${e}. Cause of death: ${t}. Epitaph: “${ep}” — Reincarnation Slots`,
@@ -2041,7 +2045,7 @@ function reveal(c,fated){
   <p class="intro">${c.intro}</p>
   <button class="btn" id="born" style="width:100%">${tx('born')}</button>`;
   $('veil').classList.add('on');
-  $('born').onclick=()=>{S.seen[c.id]=(S.seen[c.id]||0)+1;save();startLife()};
+  $('born').onclick=()=>{sfx.tap();S.seen[c.id]=(S.seen[c.id]||0)+1;save();startLife()};
   $('born').focus();
 }
 
@@ -2079,17 +2083,18 @@ function next(){
   if(e.c){
     act.innerHTML=e.c.map((o,j)=>`<button class="ch" data-j="${j}"><i>${'AB'[j]}</i>${o.t}</button>`).join('');
     act.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{
-      const o=e.c[+b.dataset.j];L.ch[ei]=+b.dataset.j;
+      const o=e.c[+b.dataset.j];L.ch[ei]=+b.dataset.j;sfx.tap();
       d.insertAdjacentHTML('beforeend',`<div class="res"><b>${tx('chose')}${o.t}</b>${o.r}${apply(o.fx)}</div>`);
       requestAnimationFrame(()=>$('feed').scrollTop=$('feed').scrollHeight);
       cont();
     });
   }else{d.insertAdjacentHTML('beforeend',apply(e.fx));cont()}
 }
-function cont(){$('act').innerHTML=`<button class="btn" id="nxt">${L.i>=L.c.ev.length?tx('then'):tx('keep')}</button>`;$('nxt').onclick=next;$('nxt').focus({preventScroll:true})}
+function cont(){$('act').innerHTML=`<button class="btn" id="nxt">${L.i>=L.c.ev.length?tx('then'):tx('keep')}</button>`;$('nxt').onclick=()=>{sfx.tap();next()};$('nxt').focus({preventScroll:true})}
 
 // ============ 死亡 ============
 function die(){
+  sfx.death();
   const c=L.c;
   const d=c.d.find(x=>!x.w||(x.w[1]=='>'?L.s[x.w[0]]>x.w[2]:L.s[x.w[0]]<x.w[2]));
   const k=d.k+Math.round(Math.random()*6-3);
@@ -2168,7 +2173,7 @@ async function shareCard(c,d,k){
   $('box').innerHTML=`<h2>${tx('cardTitle')}</h2><img class="shot" src="${url}" alt="${tx('cardTitle')}"><p class="pop">${tx(can?'shareHint':'saveHint')}</p>
   <div class="row">${can?`<button class="btn" id="sh">${tx('shareBtn')}</button>`:''}<button class="btn${can?' ghost':''}" id="cl">${tx('linkBtn')}</button><button class="btn ghost" id="bk">${tx('backBtn')}</button></div><p class="toast" id="toast"></p>`;
   $('box').scrollTop=0;
-  $('bk').onclick=()=>showDeath(c,d,k);
+  sfx.card();$('bk').onclick=()=>showDeath(c,d,k);
   $('cl').onclick=async()=>{try{await navigator.clipboard.writeText(share+' '+GAME_URL);$('toast').textContent=tx('copied')}catch(e){$('toast').textContent=share+' '+GAME_URL}};
   if(can)$('sh').onclick=async()=>{try{await navigator.share({files:[file],title:tx('plate'),text:share+' '+GAME_URL})}catch(e){if(e.name!=='AbortError')$('toast').textContent=tx('saveHint')}};
 }
@@ -2332,6 +2337,48 @@ $('born2').onclick=()=>{const c=O.c;S.seen[c.id]=(S.seen[c.id]||0)+1;save();O=nu
 $('oback').onclick=()=>{O=null;home()};
 
 
+// ============ 音效：Kenney.nl 的 CC0 素材 + 代码合成 ============
+const SFX={},SFX_FILES=['win0','win1','win2','win3','death','coin1','coin2','coin3','stop','card'];
+let AC=null,muted=false,tkr=0;
+try{muted=localStorage.getItem('zsb-mute')==='1'}catch(e){}
+function audioOn(){
+  if(AC)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  try{AC=new A()}catch(e){return}
+  SFX_FILES.forEach(n=>fetch('sfx/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{SFX[n]=buf}).catch(()=>{}));
+}
+function unlockAudio(){audioOn();if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
+addEventListener('pointerdown',unlockAudio,{capture:true});addEventListener('keydown',unlockAudio,{capture:true});
+function play(n,vol=1,rate=1,when=0){
+  if(muted||!AC||!SFX[n])return false;
+  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SFX[n];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(AC.destination);s.start(AC.currentTime+when);return true;
+}
+function tone(f,d,type,vol,when=0,f2){
+  if(muted||!AC)return;const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03);
+}
+let NB=null;
+function noise(d,vol,hp,when=0){
+  if(muted||!AC)return;
+  if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  const t=AC.currentTime+when,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();
+  s.buffer=NB;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  s.connect(f);f.connect(g);g.connect(AC.destination);s.start(t);s.stop(t+d+.02);
+}
+const sfx={
+  ratchet:()=>{tone(1500,.03,'square',.05);noise(.02,.08,3500)},
+  lever:()=>{noise(.07,.2,600);tone(190,.14,'triangle',.28,0,80)},
+  tick:()=>noise(.018,.07,2800),
+  stop:()=>{if(!play('stop',.9))tone(240,.08,'triangle',.25,0,120)},
+  tap:()=>tone(720,.06,'sine',.09,0,980),
+  win:r=>{if(!play('win'+r,.75))[523,659,784,1047].slice(0,r+1).forEach((f,i)=>tone(f,.16,'square',.07,i*.1))},
+  coins:n=>{for(let i=0;i<n;i++)play('coin'+(1+i%3),.4,.9+Math.random()*.35,.12+i*.07)},
+  death:()=>{if(!play('death',.6))[392,370,349,294].forEach((f,i)=>tone(f,.35,'triangle',.12,i*.32))},
+  card:()=>{if(!play('card',.8))noise(.18,.12,1500)}
+};
+function setMute(m){muted=m;try{localStorage.setItem('zsb-mute',m?'1':'0')}catch(e){}const b=$('mute');b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',tx(m?'soundOff':'soundOn'));b.classList.toggle('off',m)}
+$('mute').onclick=()=>{setMute(!muted);if(!muted){unlockAudio();sfx.tap()}};
+
 // ============ 老虎机（当前模式） ============
 const CH=74,RX=[138,192,246];
 let cur=[],spinning=false;
@@ -2346,10 +2393,10 @@ function slotSpin(dragged){
   if(spinning)return;spinning=true;askGyro();
   const svg=$('slotsvg'),fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
   svg.classList.remove('won','lr0','lr1','lr2','lr3');buzz(15);
-  if(!dragged){setLever(128);setTimeout(()=>setLever(0),170)}
+  if(!dragged){sfx.lever();setLever(128);setTimeout(()=>setLever(0),170)}
   const [c,fated]=draw();
   setTimeout(()=>{
-    svg.classList.add('spinning');
+    svg.classList.add('spinning');clearInterval(tkr);tkr=setInterval(sfx.tick,65);
     let left=3;
     [0,1,2].forEach(i=>{
       const ids=[cur[i]];for(let k=0;k<12+i*5;k++)ids.push(rnd(C).id);ids.push(c.id);
@@ -2358,14 +2405,14 @@ function slotSpin(dragged){
       void g.getBoundingClientRect();
       const d=(fast?.5:1.1)+i*(fast?.25:.45);
       requestAnimationFrame(()=>{g.style.setProperty('--d',d+'s');g.style.transform=`translateY(${-(ids.length-1)*CH}px)`});
-      setTimeout(()=>{buzz(18);g.style.setProperty('--d','0s');g.style.transform='translateY(0)';g.innerHTML=cell(c.id,212,RX[i]);if(--left===0)slotWin(c,fated)},d*1000+60);
+      setTimeout(()=>{buzz(18);sfx.stop();g.style.setProperty('--d','0s');g.style.transform='translateY(0)';g.innerHTML=cell(c.id,212,RX[i]);if(--left===0)slotWin(c,fated)},d*1000+60);
     });
     cur=[c.id,c.id,c.id];
   },200);
 }
 function slotWin(c,fated){
-  const svg=$('slotsvg');svg.classList.remove('spinning');svg.classList.add('won','lr'+c.r);
-  buzz([[20],[20,50,25],[30,40,30,40,70],[40,30,40,30,80,40,140]][c.r]);
+  clearInterval(tkr);const svg=$('slotsvg');svg.classList.remove('spinning');svg.classList.add('won','lr'+c.r);
+  buzz([[20],[20,50,25],[30,40,30,40,70],[40,30,40,30,80,40,140]][c.r]);sfx.win(c.r);sfx.coins([2,4,8,14][c.r]);
   const n=[3,8,18,32][c.r],box=$('slot');
   for(let i=0;i<n;i++){const s=document.createElement('i'),a=-Math.PI/2+(Math.random()-.5)*2.2,r=90+Math.random()*(70+c.r*50);s.className='coin';const sr=svg.getBoundingClientRect(),br=box.getBoundingClientRect();s.style.cssText=`left:${sr.left-br.left+sr.width*219/360}px;top:${sr.top-br.top+sr.height*330/400}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${i*25}ms`;box.appendChild(s);setTimeout(()=>s.remove(),1400+i*25)}
   if(c.r===3){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');svg.classList.remove('shake');void svg.getBoundingClientRect();svg.classList.add('shake')}
@@ -2378,8 +2425,8 @@ $('lvhit').onpointerdown=e=>{
   const lv=$('lvhit'),svg=$('slotsvg'),k=400/svg.getBoundingClientRect().height,y0=e.clientY;let t=0,tick=0;
   try{lv.setPointerCapture(e.pointerId)}catch(x){}
   svg.classList.add('dragging');
-  lv.onpointermove=ev=>{t=Math.max(0,Math.min(128,(ev.clientY-y0)*k));setLever(t);const q=Math.floor(t/32);if(q>tick){tick=q;buzz(8)}};
-  lv.onpointerup=lv.onpointercancel=()=>{lv.onpointermove=lv.onpointerup=lv.onpointercancel=null;svg.classList.remove('dragging');setLever(0);if(t>=96)slotSpin(true)};
+  lv.onpointermove=ev=>{t=Math.max(0,Math.min(128,(ev.clientY-y0)*k));setLever(t);const q=Math.floor(t/32);if(q>tick){tick=q;buzz(8);sfx.ratchet()}};
+  lv.onpointerup=lv.onpointercancel=()=>{lv.onpointermove=lv.onpointerup=lv.onpointercancel=null;svg.classList.remove('dragging');setLever(0);if(t>=96){sfx.lever();slotSpin(true)}};
 };
 
 $('dexBtn').onclick=dex;
@@ -2390,7 +2437,7 @@ function setLang(l){
   C=l==='en'?CZ.map(c=>EN[c.id]?locC(c,EN[c.id]):c):CZ;
   document.documentElement.lang=l==='en'?'en':'zh-CN';
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=tx(el.dataset.t);
-  document.title=tx('plate');$('go').setAttribute('aria-label',tx('tip'));$('slotsvg').setAttribute('aria-label',tx('slotHint'));
+  document.title=tx('plate');if(typeof setMute==='function')setMute(muted);$('go').setAttribute('aria-label',tx('tip'));$('slotsvg').setAttribute('aria-label',tx('slotHint'));
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===l);
 }
 for(const b of document.querySelectorAll('.lang button'))b.onclick=()=>{setLang(b.dataset.l);home()};

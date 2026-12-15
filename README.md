@@ -9,3 +9,6 @@ An absurd reincarnation game for your phone. Pull the slot machine lever, hit th
 - 图鉴可回顾每种生物最近 5 世的选择
 
 整个游戏就是一个 `index.html`，直接用浏览器打开即可。
+
+音效：[Kenney.nl](https://kenney.nl) 的 Casino Audio 与 Music Jingles（CC0），其余为代码合成。
+Sound effects: Casino Audio and Music Jingles by [Kenney.nl](https://kenney.nl) (CC0); the rest are synthesized in code.
