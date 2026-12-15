@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>转世办事处</title>
-<meta name="claude:search" content="一个荒诞的转世投胎网页小游戏，竖屏手机友好，首页是一台绿色和淡紫色的复古算命机转盘，可在中文和英文之间切换。投币后随机转世成臭袜子、屁、痔疮、金毛、异形、日落、黑洞、水豚、螺蛳粉、鸽子、香菜、NPC、宜家多出来的螺丝、本杰明·巴顿、陀思妥耶夫斯基、外星人、汽车人、电竞选手、萨卡班甲鱼、尼斯湖水怪、远古巨龙、按了五亿年按钮的人等离谱生物，经历一连串人生事件并做选择，最后得到死因、墓志铭和功德，功德影响下一世的稀有度。类似人生模拟器、文字冒险和抽卡图鉴收集。">
+<meta name="claude:search" content="一个荒诞的转世投胎网页小游戏，竖屏手机友好，首页是一排有塑料反光质感的补充包，手指横划撕开，抽出一张代表下一世的卡片，按稀有度有不同的全息质感和揭晓特效，可在中文和英文之间切换。投币后随机转世成臭袜子、屁、痔疮、金毛、异形、日落、黑洞、水豚、螺蛳粉、鸽子、香菜、NPC、宜家多出来的螺丝、本杰明·巴顿、陀思妥耶夫斯基、外星人、汽车人、电竞选手、萨卡班甲鱼、尼斯湖水怪、远古巨龙、按了五亿年按钮的人等离谱生物，经历一连串人生事件并做选择，最后得到死因、墓志铭和功德，功德影响下一世的稀有度。类似人生模拟器、文字冒险和抽卡图鉴收集。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -143,11 +143,108 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 .tomb.mini{border-radius:60px 60px 12px 12px;padding:18px 16px 14px;margin-top:16px}
 .tomb.mini q{margin-top:6px;font-size:17px}
 
+
+/* ============ 卡包模式 ============ */
+.ptl{font-size:clamp(30px,9vw,40px);margin:10px 0 2px}
+.packs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 16px 22px;margin:0 -14px;perspective:900px;flex:none}
+.packs button{flex:none;scroll-snap-align:center;background:none;padding:0;border-radius:6px}
+.packs button:first-child{margin-left:auto}.packs button:last-child{margin-right:auto}
+.packs .pk{--w:min(46vw,200px);pointer-events:none}
+.packs button:nth-child(1) .pk3{transform:rotateY(14deg)}.packs button:nth-child(3) .pk3{transform:rotateY(-14deg)}
+.packs button:active .pk3{transform:scale(.96)}
+.pk{--w:min(66vw,290px);position:relative;width:var(--w);aspect-ratio:.58;touch-action:none;user-select:none;-webkit-user-select:none}
+.pk3,.cd3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--ty,0deg)))}
+.snap{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.pb,.cb{transform:rotateY(180deg)}
+.pf,.pb{background:linear-gradient(165deg,var(--a) 0%,var(--b) 62%,var(--a) 100%);color:#fff;box-shadow:inset 7px 0 14px rgba(255,255,255,.22),inset -8px 0 16px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.3)}
+.strip{position:absolute;left:0;right:0;top:0;height:12%;z-index:2;display:grid;place-items:center;font-size:calc(var(--w)*.04);font-weight:700;letter-spacing:.04em;color:rgba(255,255,255,.85);background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 5px) 0 0/100% 38% no-repeat,linear-gradient(var(--c),var(--a));border-bottom:2px dashed rgba(255,255,255,.75);transition:transform .75s cubic-bezier(.3,.6,.3,1),opacity .75s}
+.crimp{position:absolute;left:0;right:0;bottom:0;height:6%;z-index:2;background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 5px),var(--c)}
+.pmain{position:absolute;top:12%;bottom:6%;left:0;right:0;display:flex;flex-direction:column;align-items:center;padding:6% 8% 4%;text-align:center}
+.pbrand{font-family:"ZCOOL KuaiLe",sans-serif;font-size:calc(var(--w)*.075);line-height:1;background:rgba(0,0,0,.22);padding:4px 12px;border-radius:999px}
+.pcover{position:relative;flex:1;width:100%;margin:5% 0 4%;border-radius:10px;background:radial-gradient(circle at 50% 42%,var(--c),transparent 68%),rgba(0,0,0,.16);overflow:hidden}
+.pa{position:absolute;width:44%;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+.pa svg{width:100%;height:auto}
+.a0{left:2%;top:6%;transform:rotate(-12deg)}.a1{right:2%;top:26%;transform:rotate(10deg)}.a2{left:27%;bottom:2%;transform:rotate(-4deg)}
+.pq{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(var(--w)*.34)/1 "ZCOOL KuaiLe",sans-serif;color:rgba(255,255,255,.9);text-shadow:0 5px 0 rgba(0,0,0,.25)}
+.ptitle2{font-family:"ZCOOL KuaiLe","Fredoka",sans-serif;font-size:calc(var(--w)*.095);line-height:1.05;text-shadow:0 3px 0 var(--b)}
+.psub{font-size:calc(var(--w)*.042);opacity:.9;margin-top:4px}
+.pbody{position:absolute;top:16%;bottom:10%;left:10%;right:10%;display:flex;flex-direction:column;gap:6%;font-size:calc(var(--w)*.043);line-height:1.4;text-align:start}
+.pbody svg{width:38%;align-self:center}
+.bar2{height:12%;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px);border:6px solid #fff;border-radius:3px;width:70%;align-self:center}
+.grain,.irid,.foil,.holo{position:absolute;inset:0;pointer-events:none;z-index:3}
+.holo{-webkit-mask:linear-gradient(#000 0 50%,rgba(0,0,0,.35) 60% 92%,#000 97%);mask:linear-gradient(#000 0 50%,rgba(0,0,0,.35) 60% 92%,#000 97%)}
+.grain{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='520'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.045' numOctaves='3' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/100% 100%;mix-blend-mode:overlay;opacity:.5}
+.irid{background:linear-gradient(calc(110deg + var(--mx,50)*1.4deg),transparent 15%,hsla(190,100%,75%,.4) 35%,hsla(300,100%,78%,.4) 50%,hsla(55,100%,75%,.35) 65%,transparent 85%);mix-blend-mode:color-dodge;opacity:.4}
+.foil{background:linear-gradient(100deg,transparent calc(var(--mx,50)*1% - 18%),rgba(255,255,255,.5) calc(var(--mx,50)*1%),transparent calc(var(--mx,50)*1% + 12%)),linear-gradient(100deg,transparent calc(var(--mx,50)*1% + 8%),rgba(255,255,255,.3) calc(var(--mx,50)*1% + 12%),transparent calc(var(--mx,50)*1% + 16%));mix-blend-mode:screen}
+.tguide{position:absolute;left:0;right:0;top:12%;height:2px;margin-top:-1px;background:#ff4fc8;box-shadow:0 0 6px #ff4fc8;z-index:5;opacity:0;transition:opacity .3s;pointer-events:none}
+.pk.ready .tguide{opacity:.85}
+.tline{position:absolute;top:12%;height:7px;width:0;margin-top:-3.5px;border-radius:7px;background:linear-gradient(90deg,#fff,#ffe1f6);box-shadow:0 0 10px 3px #ff8be0,0 0 26px 9px rgba(255,110,215,.55);z-index:6;pointer-events:none}
+.tline.back{transition:width .25s ease-out}
+.pk.torn .strip{transform:translate(calc(var(--td,1)*70%),-190%) rotate(calc(var(--td,1)*16deg));opacity:0}
+.pk.torn .tline{width:100%!important;left:0!important;opacity:0;transition:opacity .6s .15s}
+.pk.drop{transform:translateY(75%) scale(.92);opacity:0;transition:transform .8s cubic-bezier(.5,0,.75,0) .25s,opacity .5s .55s}
+/* 开包界面 */
+#open{background:radial-gradient(circle at 50% 42%,#2f7563,#0b2620 55%,#06120f);color:var(--on);text-align:center;overflow:hidden}
+.otop{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.otop button{min-height:44px;padding:0 10px;background:none;color:#cfd8d4;font-size:15px}
+.ohint{color:#a9e8ff;font-size:14px;margin:4px 0 0;min-height:2.8em}
+.stage{position:relative;flex:1;display:grid;place-items:center;perspective:1100px}
+.stage>*{grid-area:1/1}
+.stage.shake{animation:shake .5s}
+.cd{--cw:min(66vw,290px);position:relative;width:var(--cw);aspect-ratio:63/88;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .75s cubic-bezier(.2,.9,.25,1),opacity .45s}
+.cd.pre{transform:translateY(40%) scale(.82);opacity:0}
+.cf,.cb{border-radius:5%}
+.cf{padding:4.5%;color:#1d1416}
+.cf.r0{background:linear-gradient(160deg,#f3f5f7,#b7c1c9)}
+.cf.r1{background:linear-gradient(160deg,#cfe6ff,#3d7fe0)}
+.cf.r2{background:linear-gradient(135deg,#fff3b0,#e0a400 30%,#fff1a8 55%,#b87d00 80%,#ffe58a)}
+.cf.r3{background:conic-gradient(from calc(var(--mx,50)*3.6deg),#ff6b9a,#ffd36b,#8bff9a,#6bd8ff,#b48bff,#ff6b9a)}
+.ci{position:relative;height:100%;background:#fffaf0;border-radius:3.5%;display:flex;flex-direction:column;overflow:hidden}
+.chd{display:flex;align-items:center;gap:6px;padding:4% 5% 3%;text-align:start}
+.chd b{flex:1;font-size:calc(var(--cw)*.058);line-height:1.15}
+.chd i{font-style:normal;font-size:calc(var(--cw)*.04);font-weight:900;border:2px solid currentColor;border-radius:6px;padding:0 5px;flex:none}
+.cart{margin:0 5%;aspect-ratio:1.3;border-radius:6px;display:grid;place-items:center;border:2px solid rgba(0,0,0,.12)}
+.cart svg{width:68%;height:auto}
+.cf.r0 .cart{background:radial-gradient(circle,#fff,#dfe5ea)}
+.cf.r1 .cart{background:radial-gradient(circle,#fff,#bcdcff)}
+.cf.r2 .cart{background:radial-gradient(circle,#fffbe6,#ffd76b)}
+.cf.r3 .cart{background:radial-gradient(circle,#fff,#ffc6f0 60%,#c6e7ff)}
+.ctx{flex:1;margin:4% 6% 0;font-size:calc(var(--cw)*.042);line-height:1.45;text-align:start;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cft{display:flex;justify-content:space-between;padding:2% 6% 4%;font-size:calc(var(--cw)*.036);color:#6b5a5d}
+.cfate{position:absolute;top:31%;left:50%;transform:translateX(-50%);background:var(--acc);color:#0b1f19;font-size:calc(var(--cw)*.038);font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;z-index:2}
+.cb{background:repeating-conic-gradient(#245a4a 0 25%,#1f5446 0 50%) 0 0/18px 18px;border:calc(var(--cw)*.045) solid #9d9bff;display:grid;place-items:center;align-content:center;gap:6%;color:#e9fbff;box-shadow:inset 0 0 0 3px #a9e8ff}
+.cb svg{width:48%}
+.cb b{font-family:"ZCOOL KuaiLe","Fredoka",sans-serif;font-size:calc(var(--cw)*.085);background:#9d9bff;color:#e9fbff;padding:2px 14px;border-radius:999px;text-shadow:0 2px 0 #4a45c9}
+.holo.r0{background:linear-gradient(115deg,transparent calc(var(--mx,50)*1% - 20%),rgba(255,255,255,.35) calc(var(--mx,50)*1%),transparent calc(var(--mx,50)*1% + 20%));mix-blend-mode:screen}
+.holo.r1{background:linear-gradient(115deg,transparent calc(var(--mx,50)*1% - 30%),rgba(120,190,255,.7) calc(var(--mx,50)*1% - 6%),rgba(255,255,255,.8) calc(var(--mx,50)*1%),rgba(120,190,255,.7) calc(var(--mx,50)*1% + 6%),transparent calc(var(--mx,50)*1% + 30%));mix-blend-mode:color-dodge;opacity:.6}
+.holo.r2{background:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.6px) calc(var(--mx,50)*.3px) 0/9px 9px,radial-gradient(circle,rgba(255,236,150,.9) 0 1px,transparent 1.8px) calc(var(--mx,50)*-.5px) 4px/13px 11px,linear-gradient(115deg,transparent calc(var(--mx,50)*1% - 35%),rgba(255,200,60,.75) calc(var(--mx,50)*1%),transparent calc(var(--mx,50)*1% + 35%));mix-blend-mode:color-dodge;opacity:.6}
+.holo.r3{background:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,transparent 1.7px) calc(var(--mx,50)*.4px) 0/10px 10px,repeating-linear-gradient(calc(60deg + var(--mx,50)*.6deg),hsl(0 100% 70%) 0,hsl(50 100% 70%) 6%,hsl(120 100% 70%) 12%,hsl(190 100% 70%) 18%,hsl(260 100% 75%) 24%,hsl(320 100% 72%) 30%,hsl(360 100% 70%) 36%) calc(var(--mx,50)*2%) 0/300% 300%;mix-blend-mode:color-dodge;opacity:.3}
+.cd.aura1 .cb{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 24px 6px rgba(90,160,255,.7)}.cd.aura2 .cb{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 30px 9px rgba(255,200,60,.8)}.cd.aura3 .cb{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 34px 10px #ff6b9a}
+.cd.aura1 .cb{animation:aura1 1.2s ease-in-out infinite}
+.cd.aura2 .cb{animation:aura2 1s ease-in-out infinite}
+.cd.aura3 .cb{animation:aura3 1.4s linear infinite}
+.burst{position:absolute;inset:0;margin:auto;width:min(110vw,460px);height:min(110vw,460px);border-radius:50%;background:radial-gradient(circle,var(--c,#fff) 0,transparent 62%);opacity:0;pointer-events:none;transform:scale(.2)}
+.burst.go{animation:burst 1s ease-out}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+.flash.go{animation:flash .6s ease-out}
+.pt{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--c);left:50%;top:50%;margin:-4.5px;pointer-events:none;animation:pt 1s cubic-bezier(.15,.7,.3,1) forwards}
+.obot{min-height:64px;display:grid;place-items:center;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+.obot .btn{min-width:60%}
+.hap{position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden}
+@keyframes burst{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+@keyframes pt{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-8px,4px)}40%{transform:translate(7px,-5px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(4px,3px)}}
+@keyframes aura1{50%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 34px 10px rgba(90,160,255,.85)}}
+@keyframes aura2{50%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 44px 14px rgba(255,200,60,.95)}}
+@keyframes aura3{0%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #ff6b9a}25%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #ffd36b}50%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #6bd8ff}75%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #b48bff}100%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #ff6b9a}}
+
 @keyframes rot{to{transform:rotate(360deg)}}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 @keyframes in{from{transform:translateY(12px);opacity:0}}
 @keyframes hit{50%{transform:scale(1.5)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#feed{scroll-behavior:auto}#needle{transition:transform .8s cubic-bezier(.2,.6,.3,1)!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#feed{scroll-behavior:auto}#needle{transition:transform .8s cubic-bezier(.2,.6,.3,1)!important}.snap{transition:transform .35s ease-out!important}.strip{transition:transform .5s,opacity .5s!important}.pk.drop{transition:transform .5s .2s,opacity .4s .3s!important}.cd{transition:transform .5s,opacity .35s!important}.tline.back{transition:width .2s!important}}
 </style>
 </head>
 <body>
@@ -156,7 +253,11 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 <section class="scr on" id="home"><div class="in">
   <div class="lang" role="group" aria-label="Language"><button data-l="zh">中</button><button data-l="en">EN</button></div>
   <p class="sub" data-t="sub">地府第 18 窗口 · 下辈子随机发放 · 概不退换</p>
-  <div class="mach">
+  <h1 class="ptl" id="ptl" data-t="plate" hidden>转世办事处</h1>
+  <p class="tip" id="pick" data-t="pick" hidden>选一个你想打开的补充包</p>
+  <div class="packs" id="packs" hidden></div>
+  <!-- 算命机：卡包模式下隐藏，代码保留 -->
+  <div class="mach" id="mach">
     <div class="cab">
       <svg class="eye e1" viewBox="-50 -50 100 100"><use href="#eye" x="-50" y="-50" width="100" height="100"/></svg>
       <svg class="eye e2" viewBox="-50 -50 100 100"><use href="#eye" x="-50" y="-50" width="100" height="100"/></svg>
@@ -179,6 +280,19 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
   <p class="fine" data-t="fine">所有统计数据均为本办事处瞎编</p>
 </div></section>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="eye" viewBox="-50 -50 100 100"><polygon id="spike" fill="#a9e8ff"/><path d="M-30 0Q0-26 30 0Q0 26-30 0z" fill="#fff" stroke="#1f5446" stroke-width="4"/><circle r="11" fill="#6d68ff"/><circle r="5" fill="#0b1f19"/></symbol></defs></svg>
+
+<section class="scr" id="open">
+  <div class="otop"><button id="oback" data-t="oback">← 换一包</button><span></span></div>
+  <p class="ohint" id="ohint"></p>
+  <div class="stage" id="stage">
+    <div class="burst" id="burst"></div>
+    <div class="pk" id="pk"></div>
+    <div class="cd pre" id="cd" hidden></div>
+  </div>
+  <div class="obot"><button class="btn" id="born2" hidden></button></div>
+</section>
+<div class="flash" id="flash"></div>
+<label class="hap" id="hapl" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
 
 <section class="scr" id="life">
   <header class="top" id="top"></header>
@@ -1695,6 +1809,8 @@ zh:{rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈
  whiff:'你隐约闻到了下辈子的味道……',again:'再投一次胎',copy:'复制墓志铭',dexS:'图鉴',copied:'已复制，去发给朋友吧',
  dexLine:(n,l,k)=>`已解锁 ${n} 种 · 共转世 ${l} 次 · 累计功德 ${k}`,times:n=>`${n} 次`,back:'回到办事处',
  lifeNo:n=>`你的第 ${n} 世`,noHist:'这一世发生在办事处开始存档之前，只留下了名字。',choicesH:'你做过的选择',finalH:'最终属性',backDex:'返回图鉴',chip:(n,k)=>`第 ${n} 世 ${k>0?'+':''}${k}`,keep5:'每种生物保存最近 5 世',hint:'点开已解锁的生物，回顾你那一世的选择',
+ pick:'选一个你想打开的补充包',tearHere:'⟵ 沿虚线撕开 ⟶',packTitle:'下辈子补充包',packSub:'内含 1 次人生 · 概不退换',packBack:['成分：87% 命运，13% 随机。','本办事处不对转世结果负责。拆封后概不退换。','请在阴凉干燥处保存你的灵魂。'],
+ tearHint:'手指沿顶部虚线横划，撕开卡包 · 左右拖动可以翻面',flipHint:'左右滑动或点一下，翻开你的下一世',fateShort:'宿命',oback:'← 换一包',
  sum:(n,e,m,t)=>`你作为${n}，活到了${e}。这一生你做了 ${m} 个选择，最后${t}。`,
  share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，死因：${t}。墓志铭：「${ep}」——转世办事处`},
 en:{rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'The Afterlife DMV',dex:'Past Lives',fine:'All statistics made up by the DMV.',
@@ -1705,6 +1821,8 @@ en:{rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next liv
  whiff:'You catch a faint whiff of your next life…',again:'Reincarnate again',copy:'Copy epitaph',dexS:'Past lives',copied:'Copied. Go send it to someone.',
  dexLine:(n,l,k)=>`${n} unlocked · ${l} lives lived · ${k} karma`,times:n=>`${n}×`,back:'Back to the DMV',
  lifeNo:n=>`Your life #${n}`,noHist:'This life happened before the DMV started keeping records. Only the name survived.',choicesH:'Your choices',finalH:'Final stats',backDex:'Back to Past Lives',chip:(n,k)=>`#${n} · ${k>0?'+':''}${k}`,keep5:'The last 5 lives of each are kept',hint:'Tap an unlocked life to see how it went',
+ pick:'Pick a booster pack to open',tearHere:'⟵ Tear along the line ⟶',packTitle:'Next Life Booster',packSub:'Contains 1 life · No refunds',packBack:['Ingredients: 87% fate, 13% chaos.','The DMV is not responsible for your next life. No returns once opened.','Store your soul in a cool, dry place.'],
+ tearHint:'Swipe across the dotted line to tear it open · Drag sideways to flip',flipHint:'Swipe or tap to flip over your next life',fateShort:'Fate',oback:'← Pick another',
  sum:(n,e,m,t)=>`As ${n.replace(/^(A|An|The) /,s=>s.toLowerCase())}, you lived to ${e} and made ${m} choices along the way. How it ended: ${t.replace(/[.!]$/,'')}.`,
  share:(n,e,t,ep)=>`In my past life I was ${n}. Lived to ${e}. Cause of death: ${t}. Epitaph: “${ep}” — The Afterlife DMV`}
 };
@@ -1782,7 +1900,8 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 // ============ 首页 ============
 function home(){
   show('home');
-  wheel();
+  if(MODE==='pack'){$('mach').hidden=true;$('ptl').hidden=$('pick').hidden=$('packs').hidden=false;renderPacks()}
+  else{$('mach').hidden=false;$('ptl').hidden=$('pick').hidden=$('packs').hidden=true;wheel()}
   const n=Object.keys(S.seen).length;
   $('hstats').innerHTML=tx('pills')(S.lives,S.karma,n);
   const lc=S.lid&&byId(S.lid);
@@ -1936,6 +2055,129 @@ function life(id,ix=0){
   $('box').scrollTop=0;$('bdex').onclick=dex;
   for(const b of document.querySelectorAll('.chips button'))b.onclick=()=>life(id,+b.dataset.i);
 }
+
+// ============ 卡包模式（算命机的代码都还在，MODE 改成 'wheel' 就换回去） ============
+const MODE='pack';
+const THEMES=[['#a19dff','#4d3fd1','#ff9be0'],['#63e0b8','#17705a','#b5f0ff'],['#ffb86b','#d1491f','#ffe68a']];
+const zig=(n,d)=>{const p=[];for(let i=0;i<=n;i++)p.push(`${(i/n*100).toFixed(2)}% ${i%2?d:0}%`);for(let i=n;i>=0;i--)p.push(`${(i/n*100).toFixed(2)}% ${100-(i%2?d:0)}%`);return `polygon(${p.join(',')})`};
+const ZIG=zig(28,1.1);
+function packHTML(t,arts){
+  const v=`--a:${t[0]};--b:${t[1]};--c:${t[2]};clip-path:${ZIG}`;
+  return `<div class="pk3"><div class="face pf" style="${v}"><div class="strip">${tx('tearHere')}</div>
+  <div class="pmain"><div class="pbrand">${tx('plate')}</div><div class="pcover">${arts.map((id,i)=>`<i class="pa a${i}">${art(id)}</i>`).join('')}<b class="pq">?</b></div><div class="ptitle2">${tx('packTitle')}</div><div class="psub">${tx('packSub')}</div></div>
+  <div class="crimp"></div><i class="grain"></i><i class="irid"></i><i class="foil"></i></div>
+  <div class="face pb" style="${v}"><div class="strip"></div><div class="pbody"><svg viewBox="-50 -50 100 100"><use href="#eye" x="-50" y="-50" width="100" height="100"/></svg>${tx('packBack').map(x=>`<span>${x}</span>`).join('')}<div class="bar2"></div></div><div class="crimp"></div><i class="grain"></i><i class="irid"></i><i class="foil"></i></div></div>
+  <i class="tguide"></i><i class="tline" id="tline"></i>`;
+}
+function cardHTML(c,fated){
+  const no=String(CZ.findIndex(x=>x.id===c.id)+1).padStart(2,'0');
+  return `<div class="cd3"><div class="face cf r${c.r}"><div class="ci"><div class="chd"><b>${c.n}</b><i class="r${c.r}">${tx('rar')[c.r]}</i></div><div class="cart">${art(c.id)}</div>${fated?`<span class="cfate">${tx('fateShort')}</span>`:''}<div class="ctx">${c.pop}</div><div class="cft"><span>No.${no}</span><span>${tx('plate')}</span></div></div><i class="holo r${c.r}"></i></div>
+  <div class="face cb"><svg viewBox="-50 -50 100 100"><use href="#eye" x="-50" y="-50" width="100" height="100"/></svg><b>${tx('plate')}</b></div></div>`;
+}
+function renderPacks(){
+  $('packs').innerHTML=THEMES.map((t,i)=>`<button data-i="${i}" aria-label="${tx('packTitle')} ${i+1}"><div class="pk">${packHTML(t,[...C].sort(()=>Math.random()-.5).slice(0,3).map(c=>c.id))}</div></button>`).join('');
+  for(const b of $('packs').querySelectorAll('button'))b.onclick=()=>{askGyro();buzz(12);openPack(+b.dataset.i)};
+  requestAnimationFrame(()=>{const m=$('packs').children[1];if(m)$('packs').scrollLeft=m.offsetLeft-($('packs').clientWidth-m.clientWidth)/2});
+}
+
+// ---- 震动：安卓用 vibrate；iPhone 用 Safari 的开关控件触发系统触感（iOS 18 起） ----
+function buzz(p){
+  try{if(navigator.vibrate&&navigator.vibrate(p))return}catch(e){}
+  const n=Array.isArray(p)?Math.ceil(p.length/2):1,l=$('hapl');
+  for(let i=0;i<Math.min(n,4);i++)setTimeout(()=>{try{l.click()}catch(e){}},i*90);
+}
+// ---- 陀螺仪：手机倾斜时反光跟着动 ----
+let gyro=false,G={x:0,y:0};
+function askGyro(){
+  if(gyro)return;gyro=true;
+  const D=window.DeviceOrientationEvent,on=()=>addEventListener('deviceorientation',e=>{G.x=Math.max(-30,Math.min(30,e.gamma||0));G.y=Math.max(-30,Math.min(30,(e.beta||0)-45));tilt()});
+  try{if(D&&typeof D.requestPermission==='function')D.requestPermission().then(s=>{if(s==='granted')on()}).catch(()=>{});else if(D)on()}catch(e){}
+}
+
+// ---- 开包 ----
+let O=null;
+const curEl=()=>O&&(O.phase==='pack'?$('pk'):$('cd'));
+function setRot(el,ry){
+  O.ry=ry;el.style.setProperty('--ry',ry+'deg');
+  const a=((ry%360)+540)%360-180,loc=Math.abs(a)<=90?a:(a>0?a-180:a+180);
+  el.style.setProperty('--mx',(50+loc*.55+G.x*1.2).toFixed(1));
+}
+function tilt(){const el=curEl();if(!el||O.drag)return;el.style.setProperty('--ty',(G.x*.35)+'deg');el.style.setProperty('--rx',(-G.y*.25)+'deg');setRot(el,O.ry)}
+const front=ry=>Math.cos(ry*Math.PI/180)>0;
+function hint(t){$('ohint').textContent=t}
+
+function openPack(i){
+  show('open');
+  O={phase:'pack',ry:0,theme:i};
+  const pk=$('pk');pk.className='pk ready';pk.innerHTML=packHTML(THEMES[i],[...C].sort(()=>Math.random()-.5).slice(0,3).map(c=>c.id));pk.hidden=false;
+  pk.style.cssText='';$('cd').hidden=true;$('cd').className='cd pre';$('born2').hidden=true;$('oback').hidden=false;
+  hint(tx('tearHint'));setRot(pk,0);
+  $('stage').onpointerdown=e=>{if(O&&O.phase==='pack')packDown(e)};
+}
+function packDown(e){
+  if(O.phase!=='pack')return;
+  const pk=$('pk'),st=$('stage'),r=pk.getBoundingClientRect(),y=(e.clientY-r.top)/r.height,x=e.clientX-r.left;
+  const inX=x>=0&&x<=r.width,nearX=x>-80&&x<r.width+80;
+  const tear=front(O.ry)&&y>-.06&&y<.22&&nearX;
+  if(!tear&&!(inX&&y>=0&&y<=1))return;
+  try{st.setPointerCapture(e.pointerId)}catch(x){}
+  O.drag={x:e.clientX,ry:O.ry,tear,r,ticks:0,moved:0};
+  pk.querySelector('.pk3').classList.remove('snap');
+  st.onpointermove=packMove;st.onpointerup=st.onpointercancel=packUp;
+}
+function packMove(e){
+  const d=O.drag;if(!d)return;const dx=e.clientX-d.x;d.moved=Math.max(d.moved,Math.abs(dx));
+  if(d.tear){
+    const p=Math.min(1,Math.abs(dx)/d.r.width*1.1),tl=$('tline');tl.classList.remove('back');
+    tl.style.width=(p*100)+'%';tl.style.left=dx>=0?'0':((1-p)*100)+'%';
+    const k=Math.floor(p*8);if(k>d.ticks){d.ticks=k;buzz(8)}
+    if(p>=.92)tearDone(dx>=0?1:-1);
+  }else setRot($('pk'),d.ry+dx*.55);
+}
+function packUp(){
+  const d=O.drag;O.drag=null;const pk=$('pk'),st=$('stage');st.onpointermove=st.onpointerup=st.onpointercancel=null;
+  if(!d||O.phase!=='pack')return;
+  if(d.tear){const tl=$('tline');tl.classList.add('back');tl.style.width='0'}
+  else{pk.querySelector('.pk3').classList.add('snap');const s=Math.round(O.ry/180)*180;setRot(pk,s);if(s!==Math.round(d.ry/180)*180)buzz(15)}
+}
+function tearDone(dir){
+  if(O.phase!=='pack')return;
+  O.phase='torn';O.drag=null;$('oback').hidden=true;{const st=$('stage');st.onpointermove=st.onpointerup=st.onpointercancel=null}
+  const pk=$('pk');pk.style.setProperty('--td',dir);pk.classList.remove('ready');pk.classList.add('torn');buzz([25,30,60]);
+  const [c,fated]=draw();
+  O.c=c;O.fated=fated;
+  L={c,s:c.st.map(([,v])=>clamp(v+Math.round(Math.random()*30-15))),i:0,ch:[]};
+  const cd=$('cd');cd.innerHTML=cardHTML(c,fated);cd.hidden=false;
+  setTimeout(()=>pk.classList.add('drop'),350);
+  setTimeout(()=>{cd.classList.remove('pre');if(c.r)cd.classList.add('aura'+c.r);O.phase='card';O.ry=180;setRot(cd,180);hint(tx('flipHint'));cd.onpointerdown=cardDown},700);
+  setTimeout(()=>{pk.hidden=true},1500);
+}
+function cardDown(e){
+  const cd=$('cd');try{cd.setPointerCapture(e.pointerId)}catch(x){}
+  O.drag={x:e.clientX,ry:O.ry,moved:0};cd.querySelector('.cd3').classList.remove('snap');
+  cd.onpointermove=ev=>{const d=O.drag;if(!d)return;const dx=ev.clientX-d.x;d.moved=Math.max(d.moved,Math.abs(dx));setRot(cd,d.ry+dx*.6)};
+  cd.onpointerup=cd.onpointercancel=()=>{
+    const d=O.drag;O.drag=null;cd.onpointermove=cd.onpointerup=cd.onpointercancel=null;if(!d)return;
+    cd.querySelector('.cd3').classList.add('snap');
+    let s=Math.round(O.ry/180)*180;if(d.moved<6)s=Math.round(d.ry/180)*180+180;
+    setRot(cd,s);if(s!==Math.round(d.ry/180)*180)buzz(15);
+    if(front(s)&&!O.shown)setTimeout(cardReveal,260);
+  };
+}
+function cardReveal(){
+  O.shown=true;const c=O.c,cd=$('cd');cd.classList.remove('aura1','aura2','aura3');
+  const col=['#ffffff','#6fb2ff','#ffcc33','#ff7ad9'][c.r];
+  const b=$('burst');b.style.setProperty('--c',col);b.classList.remove('go');void b.offsetWidth;b.classList.add('go');
+  const n=[8,18,30,46][c.r],cols=c.r===3?['#ff6b9a','#ffd36b','#8bff9a','#6bd8ff','#b48bff']:[col,'#fff'];
+  for(let i=0;i<n;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,r=120+Math.random()*(80+c.r*60);s.className='pt';s.style.cssText=`--c:${cols[i%cols.length]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;$('stage').appendChild(s);setTimeout(()=>s.remove(),1100)}
+  if(c.r===3){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');const st=$('stage');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake')}
+  buzz([[20],[20,50,25],[30,40,30,40,70],[40,30,40,30,80,40,140]][c.r]);
+  hint(`${tx('reborn')} ${lang==='en'?c.n.replace(/^(A|An|The) /,w=>w.toLowerCase()):c.n}`);
+  const bn=$('born2');bn.textContent=tx('born');bn.hidden=false;
+}
+$('born2').onclick=()=>{const c=O.c;S.seen[c.id]=(S.seen[c.id]||0)+1;save();O=null;startLife()};
+$('oback').onclick=()=>{O=null;home()};
+
 $('dexBtn').onclick=dex;
 
 // ============ 中/英切换 ============
