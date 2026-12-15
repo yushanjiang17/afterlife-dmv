@@ -2007,7 +2007,7 @@ function home(){
   const lc=S.lid&&byId(S.lid);
   $('hlast').textContent=lc?tx('last')(lc.n,lc.d[S.ld]?.t||''):(S.last&&lang==='zh'?`上辈子：${S.last}`:tx('none'));
 }
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('veil').classList.remove('on')}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('veil').classList.remove('on');if(typeof musicOn==='function'){if(id==='home')musicOn();else musicOff()}}
 
 // 抽卡：功德越高，越容易抽到稀有生物
 function draw(){
@@ -2382,7 +2382,7 @@ function audioOn(){
   try{AC=new A()}catch(e){return}
   SFX_FILES.forEach(n=>fetch('sfx/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{SFX[n]=buf}).catch(()=>{}));
 }
-function unlockAudio(){audioOn();if(AC&&AC.state==='suspended')AC.resume().catch(()=>{})}
+function unlockAudio(){audioOn();if(!AC)return;if(AC.state==='suspended')AC.resume().then(()=>{if(onHome())musicOn()}).catch(()=>{});else if(onHome())musicOn()}
 addEventListener('pointerdown',unlockAudio,{capture:true});addEventListener('keydown',unlockAudio,{capture:true});
 function play(n,vol=1,rate=1,when=0){
   if(muted||!AC||!SFX[n])return false;
@@ -2412,7 +2412,46 @@ const sfx={
   death:()=>{if(!play('death',.6))[392,370,349,294].forEach((f,i)=>tone(f,.35,'triangle',.12,i*.32))},
   card:()=>{if(!play('card',.8))noise(.18,.12,1500)}
 };
-function setMute(m){muted=m;try{localStorage.setItem('zsb-mute',m?'1':'0')}catch(e){}const b=$('mute');b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',tx(m?'soundOff':'soundOn'));b.classList.toggle('off',m)}
+
+// ============ 圣诞背景音乐：8-bit《Jingle Bells》（曲子是公共领域），代码合成 ============
+const BPM=132,SPB=60/BPM,LOOP=64;
+const L1=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4]];
+const MEL=[...L1,[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],
+  ...L1,[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
+const CHORD=[48,48,48,48,53,48,50,43,48,48,48,48,53,48,43,48];
+const EV=(()=>{const e=[];let b=0;for(const [m,d] of MEL){e.push({b,k:'lead',m,d});b+=d}
+  CHORD.forEach((r,i)=>{for(let q=0;q<4;q++)e.push({b:i*4+q,k:'bass',m:q%2?r+7:r,d:.5})});
+  for(let h=0;h<LOOP*2;h++)e.push({b:h/2,k:'bell',a:h%2===0});
+  return e.sort((a,c)=>a.b-c.b)})();
+const hz=m=>440*2**((m-69)/12);
+let mus=null;
+function musVoice(t,f,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(vol*.55,t+d*.6);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mus.g);o.start(t);o.stop(t+d+.02)}
+function musBell(t,acc){if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;f.type='highpass';f.frequency.value=7000;
+  g.gain.setValueAtTime(acc?.06:.03,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);s.connect(f);f.connect(g);g.connect(mus.g);s.start(t,Math.random()*.2);s.stop(t+.09)}
+function musTick(){
+  const now=AC.currentTime,ahead=now+.4;
+  for(;;){const ev=EV[mus.i],t=mus.t0+(mus.loop*LOOP+ev.b)*SPB;if(t>ahead)break;
+    if(t>=now-.02){if(ev.k==='lead')musVoice(t,hz(ev.m),ev.d*SPB*.92,'square',.055);else if(ev.k==='bass')musVoice(t,hz(ev.m),ev.d*SPB,'triangle',.11);else musBell(t,ev.a)}
+    if(++mus.i>=EV.length){mus.i=0;mus.loop++}}
+}
+function musicOn(){
+  if(!XMAS||muted||!AC||AC.state!=='running')return;
+  if(!mus){mus={g:AC.createGain(),timer:0};mus.g.gain.value=0;mus.g.connect(AC.destination)}
+  if(mus.timer)return;
+  mus.t0=AC.currentTime+.15;mus.i=0;mus.loop=0;
+  const g=mus.g.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.9,t+1.5);
+  musTick();mus.timer=setInterval(musTick,100);
+}
+function musicOff(fast){
+  if(!mus||!mus.timer)return;clearInterval(mus.timer);mus.timer=0;
+  const g=mus.g.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+(fast?.15:1.2));
+}
+function musicDuck(){if(!mus||!mus.timer)return;const g=mus.g.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.3,t+.08);g.setValueAtTime(.3,t+1.4);g.linearRampToValueAtTime(.9,t+2.4)}
+const onHome=()=>$('home').classList.contains('on');
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else AC.resume().catch(()=>{})});
+
+function setMute(m){muted=m;try{localStorage.setItem('zsb-mute',m?'1':'0')}catch(e){}const b=$('mute');b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',tx(m?'soundOff':'soundOn'));b.classList.toggle('off',m);if(m)musicOff(true);else if(onHome())musicOn()}
 $('mute').onclick=()=>{setMute(!muted);if(!muted){unlockAudio();sfx.tap()}};
 
 // ============ 老虎机（当前模式） ============
@@ -2448,7 +2487,7 @@ function slotSpin(dragged){
 }
 function slotWin(c,fated){
   clearInterval(tkr);const svg=$('slotsvg');svg.classList.remove('spinning');svg.classList.add('won','lr'+c.r);
-  buzz([[20],[20,50,25],[30,40,30,40,70],[40,30,40,30,80,40,140]][c.r]);sfx.win(c.r);sfx.coins([2,4,8,14][c.r]);
+  buzz([[20],[20,50,25],[30,40,30,40,70],[40,30,40,30,80,40,140]][c.r]);musicDuck();sfx.win(c.r);sfx.coins([2,4,8,14][c.r]);
   const n=[3,8,18,32][c.r],box=$('slot');
   for(let i=0;i<n;i++){const s=document.createElement('i'),a=-Math.PI/2+(Math.random()-.5)*2.2,r=90+Math.random()*(70+c.r*50);s.className='coin';const sr=svg.getBoundingClientRect(),br=box.getBoundingClientRect();s.style.cssText=`left:${sr.left-br.left+sr.width*219/360}px;top:${sr.top-br.top+sr.height*330/400}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${i*25}ms`;box.appendChild(s);setTimeout(()=>s.remove(),1400+i*25)}
   if(c.r===3){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');svg.classList.remove('shake');void svg.getBoundingClientRect();svg.classList.add('shake')}
