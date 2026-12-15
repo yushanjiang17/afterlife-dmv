@@ -17,6 +17,7 @@ html,body{height:100%;margin:0}
 body{background:var(--bg2);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button{font:inherit;cursor:pointer;border:0;color:inherit}
 button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(min-width:600px) and (min-height:640px){body{display:grid;place-items:center;background:#efe4d2}#app{width:100%;max-width:420px!important;height:min(calc(100vh - 48px),880px)!important;border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(58,42,46,.18);background:var(--bg2)}}
 #app{height:100%;max-width:520px;margin:0 auto;position:relative;
 padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 .scr{position:absolute;inset:0;display:none;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
@@ -26,9 +27,11 @@ svg{display:block}
 
 /* home：算命机 */
 #home{color:var(--ink);text-align:center;padding:0;background:var(--bg2)}
-#home .in{flex:1;background:var(--bg2);overflow-y:auto;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 14px 14px}
+#home .in{flex:1;background:var(--bg2);overflow:hidden;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+#home .row{margin-top:0;padding-top:6px}
+#home .last{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px auto}
 .sub{color:var(--mute);font-size:13px;margin:0}
-.lang{align-self:flex-end;display:flex;background:var(--bar);border-radius:999px;padding:3px;margin-bottom:8px}
+.lang{align-self:flex-end;display:flex;background:var(--bar);border-radius:999px;padding:3px;margin-bottom:0;flex:none}
 .lang button{min-width:48px;min-height:36px;border-radius:999px;padding:0 12px;font-weight:700;font-size:14px;color:var(--mute);background:none}
 .lang button[aria-pressed=true]{background:#ef4b5f;color:#fff}
 :lang(en) .plate{font-size:clamp(18px,5.4vw,24px)}
@@ -140,7 +143,7 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 
 
 /* ============ 卡包模式 ============ */
-.ptl{font-size:clamp(30px,9vw,40px);margin:10px 0 2px}
+.ptl{font-size:clamp(30px,9vw,40px);margin:2px 0 2px}
 .packs{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 16px 22px;margin:0 -14px;perspective:900px;flex:none}
 .packs button{flex:none;scroll-snap-align:center;background:none;padding:0;border-radius:6px}
 .packs button:first-child{margin-left:auto}.packs button:last-child{margin-right:auto}
@@ -236,15 +239,21 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 @keyframes aura3{0%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #ff6b9a}25%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #ffd36b}50%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #6bd8ff}75%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #b48bff}100%{box-shadow:inset 0 0 0 3px #a9e8ff,0 0 46px 14px #ff6b9a}}
 
 /* ============ 老虎机 ============ */
-.jack{position:relative;width:min(88vw,380px);margin:4px auto 0;flex:none}
-#slotsvg{width:100%;height:auto;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent}
+.jack{position:relative;flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;margin:4px 0}
+#slotsvg{height:100%;width:auto;max-width:min(92vw,390px);max-height:100%;aspect-ratio:360/400;cursor:default;overflow:visible;-webkit-tap-highlight-color:transparent}
 #slotsvg:focus-visible{outline:3px solid #ef4b5f;outline-offset:4px;border-radius:12px}
 #slotsvg.shake{animation:shake .5s}
-#pull{display:block;margin:6px auto 0;min-width:60%}
+#lvhit{cursor:grab;touch-action:none;pointer-events:all}
+.dragging #lvhit{cursor:grabbing}
+.dragging #shaft,.dragging #knob{transition:none!important}
+#arrow{animation:bob 1.6s ease-in-out infinite;transition:opacity .3s}
+.spinning #arrow,.dragging #arrow{opacity:0}
+@keyframes bob{0%,100%{transform:translateY(-4px);opacity:.55}50%{transform:translateY(8px);opacity:1}}
 #lamp{fill:#9aa0a6}
 .halo{fill:#ffd34d;opacity:0}
-.face{fill:#5a3a2a;stroke:#5a3a2a;stroke-linecap:round;stroke-linejoin:round}
-.face circle,.face .m-win{stroke:none}.face path{fill:none;stroke-width:4}.face .m-win{fill:#5a3a2a}
+.face{fill:#c2335b;stroke:#c2335b;stroke-linecap:round;stroke-linejoin:round}
+.face .blush{stroke:none}
+.face circle,.face .m-win{stroke:none}.face path{fill:none;stroke-width:4}.face .m-idle{stroke-width:3.2}.face .m-win{fill:#c2335b}
 .e-spin,.m-spin,.m-win{display:none}
 .spinning .e-idle,.spinning .m-idle{display:none}.spinning .e-spin,.spinning .m-spin{display:inline}
 .won .m-idle{display:none}.won .m-win{display:inline}
@@ -253,8 +262,6 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 .rstrip{transition:transform var(--d,0s) cubic-bezier(.2,.75,.25,1.04)}
 #shaft{transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 #knob{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-.pulling #shaft{transform:scaleY(.2);transition-duration:.16s;transition-timing-function:ease-in}
-.pulling #knob{transform:translateY(128px);transition-duration:.16s;transition-timing-function:ease-in}
 .spinning #lamp{animation:blink .3s steps(1) infinite}
 .lr0 #lamp{fill:#fff4c2}.lr1 #lamp{fill:#6fc6e8}.lr2 #lamp{fill:#ffd34d}.lr3 #lamp{animation:rain 1s linear infinite}
 .lr1 .halo{fill:#6fc6e8;opacity:.35}.lr2 .halo{opacity:.45}.lr3 .halo{opacity:.4;animation:rainh 1s linear infinite}
@@ -275,14 +282,13 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 
 <section class="scr on" id="home"><div class="in">
   <div class="lang" role="group" aria-label="Language"><button data-l="zh">中</button><button data-l="en">EN</button></div>
-  <p class="sub" data-t="sub">地府第 18 窗口 · 下辈子随机发放 · 概不退换</p>
   <h1 class="ptl" id="ptl" data-t="plate" hidden>转世办事处</h1>
   <p class="tip" id="pick" data-t="pick" hidden>选一个你想打开的补充包</p>
   <p class="tip" id="shint" data-t="slotHint" hidden>拉下拉杆，转出你的下一世</p>
   <div class="packs" id="packs" hidden></div>
   <!-- 老虎机（当前模式） -->
   <div class="jack" id="slot" hidden>
-    <svg id="slotsvg" viewBox="0 0 360 400" role="button" tabindex="0" aria-labelledby="pull">
+    <svg id="slotsvg" viewBox="0 0 360 400" role="button" tabindex="0" aria-label="拉下拉杆，转出你的下一世">
       <defs>
         <clipPath id="topc"><path d="M110 176V108Q110 92 126 92H262Q290 92 290 120V176Z"/></clipPath>
         <clipPath id="hoodc"><path d="M110 198V180Q110 160 130 160H300Q322 160 322 182V198Z"/></clipPath>
@@ -303,10 +309,10 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
       <g class="face">
         <g class="e-idle"><circle cx="172" cy="128" r="5"/><circle cx="208" cy="128" r="5"/></g>
         <g class="e-spin"><path d="M166 123l8 5-8 5M214 123l-8 5 8 5"/></g>
-        <ellipse cx="160" cy="140" rx="8" ry="5" fill="#f9a8a0"/><ellipse cx="220" cy="140" rx="8" ry="5" fill="#f9a8a0"/>
-        <path class="m-idle" d="M181 138Q190 147 199 138"/>
-        <circle class="m-spin" cx="190" cy="143" r="5"/>
-        <path class="m-win" d="M178 136Q190 158 202 136Z"/>
+        <ellipse class="blush" cx="160" cy="139" rx="8" ry="5" fill="#f9a8a0"/><ellipse class="blush" cx="220" cy="139" rx="8" ry="5" fill="#f9a8a0"/>
+        <path class="m-idle" d="M185.5 134.5Q190 139.5 194.5 134.5"/>
+        <circle class="m-spin" cx="190" cy="137.5" r="3.5"/>
+        <path class="m-win" d="M183.5 133Q190 145 196.5 133Z"/>
       </g>
       <path d="M58 176Q58 162 72 162H128V198H58Z" fill="#4fa6cf"/>
       <g clip-path="url(#hoodc)"><path d="M110 198V180Q110 160 130 160H300Q322 160 322 182V198Z" fill="#6fc6e8"/><path d="M110 170H322M110 176H322M110 182H322M110 188H322M110 194H322" stroke="#5cb6dc" stroke-width="1.6"/></g>
@@ -322,13 +328,15 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
       </g>
       <rect class="tube" x="126" y="306" width="14" height="58" rx="7"/><rect class="tube" x="294" y="306" width="14" height="58" rx="7"/>
       <rect x="160" y="304" width="118" height="64" rx="8" fill="#c23a50"/><rect x="160" y="304" width="118" height="10" rx="6" fill="#b03349"/><rect x="160" y="334" width="118" height="4" fill="#a52b42"/>
+      <linearGradient id="arrg" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="232"><stop offset="0" stop-color="#ef4b5f" stop-opacity="0"/><stop offset="1" stop-color="#ef4b5f" stop-opacity=".55"/></linearGradient>
+      <g id="arrow"><path d="M40 112V228M30 216l10 12 10-12" stroke="url(#arrg)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
       <g id="lever">
         <g id="shaft"><rect x="85" y="96" width="14" height="162" rx="7" fill="#ffc93c"/><rect x="93" y="100" width="4" height="152" rx="2" fill="#f0b030"/></g>
         <circle cx="92" cy="258" r="15" fill="#f0a920"/><circle cx="92" cy="258" r="11" fill="#ffc93c"/>
         <g id="knob"><circle cx="92" cy="96" r="17" fill="#ffb52e"/><circle cx="92" cy="96" r="13" fill="#ffc93c"/><ellipse cx="87" cy="90" rx="5" ry="3.5" fill="#ffe59a"/></g>
       </g>
+      <rect id="lvhit" x="56" y="66" width="74" height="220" fill="transparent"/>
     </svg>
-    <button class="btn" id="pull" data-t="pull">拉一下！</button>
   </div>
 
   <!-- 算命机：卡包模式下隐藏，代码保留 -->
@@ -352,7 +360,6 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
   <div class="row">
     <button class="btn ghost" id="dexBtn" data-t="dex">转世图鉴</button>
   </div>
-  <p class="fine" data-t="fine">所有统计数据均为本办事处瞎编</p>
 </div></section>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="eye" viewBox="-50 -50 100 100"><polygon id="spike" fill="#a9e8ff"/><path d="M-30 0Q0-26 30 0Q0 26-30 0z" fill="#fff" stroke="#1f5446" stroke-width="4"/><circle r="11" fill="#6d68ff"/><circle r="5" fill="#0b1f19"/></symbol></defs></svg>
 
@@ -1884,7 +1891,7 @@ zh:{rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈
  whiff:'你隐约闻到了下辈子的味道……',again:'再投一次胎',copy:'复制墓志铭',dexS:'图鉴',copied:'已复制，去发给朋友吧',
  dexLine:(n,l,k)=>`已解锁 ${n} 种 · 共转世 ${l} 次 · 累计功德 ${k}`,times:n=>`${n} 次`,back:'回到办事处',
  lifeNo:n=>`你的第 ${n} 世`,noHist:'这一世发生在办事处开始存档之前，只留下了名字。',choicesH:'你做过的选择',finalH:'最终属性',backDex:'返回图鉴',chip:(n,k)=>`第 ${n} 世 ${k>0?'+':''}${k}`,keep5:'每种生物保存最近 5 世',hint:'点开已解锁的生物，回顾你那一世的选择',
- pick:'选一个你想打开的补充包',slotHint:'拉下拉杆，转出你的下一世',pull:'拉一下！',tearHere:'⟵ 沿虚线撕开 ⟶',packTitle:'下辈子补充包',packSub:'内含 1 次人生 · 概不退换',packBack:['成分：87% 命运，13% 随机。','本办事处不对转世结果负责。拆封后概不退换。','请在阴凉干燥处保存你的灵魂。'],
+ pick:'选一个你想打开的补充包',slotHint:'按住拉杆往下拉，转出你的下一世',pull:'拉一下！',tearHere:'⟵ 沿虚线撕开 ⟶',packTitle:'下辈子补充包',packSub:'内含 1 次人生 · 概不退换',packBack:['成分：87% 命运，13% 随机。','本办事处不对转世结果负责。拆封后概不退换。','请在阴凉干燥处保存你的灵魂。'],
  tearHint:'手指沿顶部虚线横划，撕开卡包 · 左右拖动可以翻面',flipHint:'左右滑动或点一下，翻开你的下一世',fateShort:'宿命',oback:'← 换一包',
  sum:(n,e,m,t)=>`你作为${n}，活到了${e}。这一生你做了 ${m} 个选择，最后${t}。`,
  share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，死因：${t}。墓志铭：「${ep}」——转世办事处`},
@@ -1896,7 +1903,7 @@ en:{rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next liv
  whiff:'You catch a faint whiff of your next life…',again:'Reincarnate again',copy:'Copy epitaph',dexS:'Past lives',copied:'Copied. Go send it to someone.',
  dexLine:(n,l,k)=>`${n} unlocked · ${l} lives lived · ${k} karma`,times:n=>`${n}×`,back:'Back to the DMV',
  lifeNo:n=>`Your life #${n}`,noHist:'This life happened before the DMV started keeping records. Only the name survived.',choicesH:'Your choices',finalH:'Final stats',backDex:'Back to Past Lives',chip:(n,k)=>`#${n} · ${k>0?'+':''}${k}`,keep5:'The last 5 lives of each are kept',hint:'Tap an unlocked life to see how it went',
- pick:'Pick a booster pack to open',slotHint:'Pull the lever to spin your next life',pull:'Pull!',tearHere:'⟵ Tear along the line ⟶',packTitle:'Next Life Booster',packSub:'Contains 1 life · No refunds',packBack:['Ingredients: 87% fate, 13% chaos.','The DMV is not responsible for your next life. No returns once opened.','Store your soul in a cool, dry place.'],
+ pick:'Pick a booster pack to open',slotHint:'Drag the lever down to spin your next life',pull:'Pull!',tearHere:'⟵ Tear along the line ⟶',packTitle:'Next Life Booster',packSub:'Contains 1 life · No refunds',packBack:['Ingredients: 87% fate, 13% chaos.','The DMV is not responsible for your next life. No returns once opened.','Store your soul in a cool, dry place.'],
  tearHint:'Swipe across the dotted line to tear it open · Drag sideways to flip',flipHint:'Swipe or tap to flip over your next life',fateShort:'Fate',oback:'← Pick another',
  sum:(n,e,m,t)=>`As ${n.replace(/^(A|An|The) /,s=>s.toLowerCase())}, you lived to ${e} and made ${m} choices along the way. How it ended: ${t.replace(/[.!]$/,'')}.`,
  share:(n,e,t,ep)=>`In my past life I was ${n}. Lived to ${e}. Cause of death: ${t}. Epitaph: “${ep}” — The Afterlife DMV`}
@@ -2264,11 +2271,12 @@ function slotIdle(){
   if(!cur.length)cur=[0,1,2].map(()=>rnd(C).id);
   cur.forEach((id,i)=>{const g=$('rs'+i);g.style.setProperty('--d','0s');g.style.transform='translateY(0)';g.innerHTML=cell(id,212,RX[i])});
 }
-function slotSpin(){
+function setLever(t){$('knob').style.transform=`translateY(${t}px)`;$('shaft').style.transform=`scaleY(${((162-t)/162).toFixed(3)})`}
+function slotSpin(dragged){
   if(spinning)return;spinning=true;askGyro();
   const svg=$('slotsvg'),fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  svg.classList.remove('won','lr0','lr1','lr2','lr3');svg.classList.add('pulling');buzz(15);
-  setTimeout(()=>svg.classList.remove('pulling'),180);
+  svg.classList.remove('won','lr0','lr1','lr2','lr3');buzz(15);
+  if(!dragged){setLever(128);setTimeout(()=>setLever(0),170)}
   const [c,fated]=draw();
   setTimeout(()=>{
     svg.classList.add('spinning');
@@ -2289,13 +2297,20 @@ function slotWin(c,fated){
   const svg=$('slotsvg');svg.classList.remove('spinning');svg.classList.add('won','lr'+c.r);
   buzz([[20],[20,50,25],[30,40,30,40,70],[40,30,40,30,80,40,140]][c.r]);
   const n=[3,8,18,32][c.r],box=$('slot');
-  for(let i=0;i<n;i++){const s=document.createElement('i'),a=-Math.PI/2+(Math.random()-.5)*2.2,r=90+Math.random()*(70+c.r*50);s.className='coin';s.style.cssText=`left:${219/3.6}%;top:${330/4}%;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${i*25}ms`;box.appendChild(s);setTimeout(()=>s.remove(),1400+i*25)}
+  for(let i=0;i<n;i++){const s=document.createElement('i'),a=-Math.PI/2+(Math.random()-.5)*2.2,r=90+Math.random()*(70+c.r*50);s.className='coin';const sr=svg.getBoundingClientRect(),br=box.getBoundingClientRect();s.style.cssText=`left:${sr.left-br.left+sr.width*219/360}px;top:${sr.top-br.top+sr.height*330/400}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${i*25}ms`;box.appendChild(s);setTimeout(()=>s.remove(),1400+i*25)}
   if(c.r===3){const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');svg.classList.remove('shake');void svg.getBoundingClientRect();svg.classList.add('shake')}
   setTimeout(()=>{spinning=false;reveal(c,fated)},c.r>=2?1300:850);
 }
-$('slotsvg').onclick=slotSpin;
 $('slotsvg').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();slotSpin()}};
-$('pull').onclick=slotSpin;
+// 拉杆：手指按住往下拖，拉到底松手就开转
+$('lvhit').onpointerdown=e=>{
+  if(spinning)return;e.preventDefault();
+  const lv=$('lvhit'),svg=$('slotsvg'),k=400/svg.getBoundingClientRect().height,y0=e.clientY;let t=0,tick=0;
+  try{lv.setPointerCapture(e.pointerId)}catch(x){}
+  svg.classList.add('dragging');
+  lv.onpointermove=ev=>{t=Math.max(0,Math.min(128,(ev.clientY-y0)*k));setLever(t);const q=Math.floor(t/32);if(q>tick){tick=q;buzz(8)}};
+  lv.onpointerup=lv.onpointercancel=()=>{lv.onpointermove=lv.onpointerup=lv.onpointercancel=null;svg.classList.remove('dragging');setLever(0);if(t>=96)slotSpin(true)};
+};
 
 $('dexBtn').onclick=dex;
 
@@ -2305,7 +2320,7 @@ function setLang(l){
   C=l==='en'?CZ.map(c=>EN[c.id]?locC(c,EN[c.id]):c):CZ;
   document.documentElement.lang=l==='en'?'en':'zh-CN';
   for(const el of document.querySelectorAll('[data-t]'))el.textContent=tx(el.dataset.t);
-  $('go').setAttribute('aria-label',tx('tip'));
+  $('go').setAttribute('aria-label',tx('tip'));$('slotsvg').setAttribute('aria-label',tx('slotHint'));
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===l);
 }
 for(const b of document.querySelectorAll('.lang button'))b.onclick=()=>{setLang(b.dataset.l);home()};
