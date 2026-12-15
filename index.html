@@ -27,10 +27,17 @@ svg{display:block}
 
 /* home：算命机 */
 #home{color:var(--ink);text-align:center;padding:0;background:var(--bg2)}
-#home .in{flex:1;background:var(--bg2);overflow:hidden;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+#home .in{flex:1;background:var(--bg2);overflow:hidden;position:relative;isolation:isolate;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
 #home .row{margin-top:0;padding-top:6px}
 #home .last{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px auto}
 .sub{color:var(--mute);font-size:13px;margin:0}
+svg .xmas,.snow{display:none}
+:root.xmas-on svg .xmas{display:inline}:root.xmas-on .snow{display:block}
+.snow{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-24px;width:var(--s);height:var(--s);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cg stroke='%23b9cbdc' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M-8 0H8M-4 -6.9L4 6.9M-4 6.9L4 -6.9'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.8;animation:fall var(--t) linear var(--dl) infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),110vh) rotate(240deg)}}
+.bulb{animation:tw 1.4s ease-in-out infinite}.bulb.t1{animation-delay:.45s}.bulb.t2{animation-delay:.9s}
+@keyframes tw{50%{opacity:.45}}
 .topbar{display:flex;justify-content:space-between;align-items:center;flex:none}
 .mute{width:44px;height:44px;border-radius:50%;background:var(--bar);color:var(--mute);display:grid;place-items:center}
 .mute svg{width:22px;height:22px}.mute .x{display:none}.mute.off .x{display:inline}.mute.off .w{display:none}
@@ -278,13 +285,14 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 @keyframes in{from{transform:translateY(12px);opacity:0}}
 @keyframes hit{50%{transform:scale(1.5)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#feed{scroll-behavior:auto}#needle{transition:transform .8s cubic-bezier(.2,.6,.3,1)!important}.snap{transition:transform .35s ease-out!important}.strip{transition:transform .5s,opacity .5s!important}.pk.drop{transition:transform .5s .2s,opacity .4s .3s!important}.cd{transition:transform .5s,opacity .35s!important}.tline.back{transition:width .2s!important}.rstrip{transition:transform var(--d,0s) cubic-bezier(.2,.75,.25,1.04)!important}#shaft,#knob{transition:transform .25s!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#feed{scroll-behavior:auto}#needle{transition:transform .8s cubic-bezier(.2,.6,.3,1)!important}.snap{transition:transform .35s ease-out!important}.strip{transition:transform .5s,opacity .5s!important}.pk.drop{transition:transform .5s .2s,opacity .4s .3s!important}.cd{transition:transform .5s,opacity .35s!important}.tline.back{transition:width .2s!important}.rstrip{transition:transform var(--d,0s) cubic-bezier(.2,.75,.25,1.04)!important}#shaft,#knob{transition:transform .25s!important}.flake{top:var(--y)}}
 </style>
 </head>
 <body>
 <div id="app">
 
 <section class="scr on" id="home"><div class="in">
+  <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="topbar"><button class="mute" id="mute" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div class="lang" role="group" aria-label="Language"><button data-l="zh">中</button><button data-l="en">EN</button></div></div>
   <h1 class="ptl" id="ptl" data-t="plate" hidden>命中注定</h1>
@@ -322,6 +330,7 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
       <path d="M58 176Q58 162 72 162H128V198H58Z" fill="#4fa6cf"/>
       <g clip-path="url(#hoodc)"><path d="M110 198V180Q110 160 130 160H300Q322 160 322 182V198Z" fill="#6fc6e8"/><path d="M110 170H322M110 176H322M110 182H322M110 188H322M110 194H322" stroke="#5cb6dc" stroke-width="1.6"/></g>
       <g fill="#fff"><circle cx="165" cy="188" r="5"/><circle cx="217" cy="188" r="5"/><circle cx="269" cy="188" r="5"/></g>
+      <g class="xmas" aria-hidden="true"><path d="M112 161Q164 177 216 163Q268 177 320 161" stroke="#55604f" stroke-width="1.4" fill="none"/><g transform="translate(132.8 166.2) rotate(11)"><rect x="-2.2" y="-1" width="4.4" height="3.2" rx="1" fill="#55604f"/><ellipse class="bulb t0" cy="6" rx="3.6" ry="5.2" fill="#e23b3b"/></g><g transform="translate(153.6 169.0) rotate(4)"><rect x="-2.2" y="-1" width="4.4" height="3.2" rx="1" fill="#55604f"/><ellipse class="bulb t1" cy="6" rx="3.6" ry="5.2" fill="#ffc93c"/></g><g transform="translate(174.4 169.4) rotate(-2)"><rect x="-2.2" y="-1" width="4.4" height="3.2" rx="1" fill="#55604f"/><ellipse class="bulb t2" cy="6" rx="3.6" ry="5.2" fill="#3f9a55"/></g><g transform="translate(195.2 167.4) rotate(-9)"><rect x="-2.2" y="-1" width="4.4" height="3.2" rx="1" fill="#55604f"/><ellipse class="bulb t0" cy="6" rx="3.6" ry="5.2" fill="#5aa7e8"/></g><g transform="translate(236.8 167.4) rotate(9)"><rect x="-2.2" y="-1" width="4.4" height="3.2" rx="1" fill="#55604f"/><ellipse class="bulb t1" cy="6" rx="3.6" ry="5.2" fill="#ff8fc1"/></g><g transform="translate(257.6 169.4) rotate(2)"><rect x="-2.2" y="-1" width="4.4" height="3.2" rx="1" fill="#55604f"/><ellipse class="bulb t2" cy="6" rx="3.6" ry="5.2" fill="#e23b3b"/></g><g transform="translate(278.4 169.0) rotate(-4)"><rect x="-2.2" y="-1" width="4.4" height="3.2" rx="1" fill="#55604f"/><ellipse class="bulb t0" cy="6" rx="3.6" ry="5.2" fill="#ffc93c"/></g><g transform="translate(299.2 166.2) rotate(-11)"><rect x="-2.2" y="-1" width="4.4" height="3.2" rx="1" fill="#55604f"/><ellipse class="bulb t1" cy="6" rx="3.6" ry="5.2" fill="#3f9a55"/></g><g transform="translate(134 99)"><path d="M0 0Q13 -10 26 0Q13 10 0 0Z" fill="#2f7a43" transform="rotate(-150)"/><path d="M0 0Q13 -10 26 0Q13 10 0 0Z" fill="#3f9a55" transform="rotate(-35)"/><path d="M0 0Q13 -10 26 0Q13 10 0 0Z" fill="#2f7a43" transform="rotate(-95) scale(.85)"/><circle cx="-3" cy="2" r="4.4" fill="#e23b3b"/><circle cx="5" cy="4" r="4.4" fill="#e23b3b"/><circle cx="1" cy="-5" r="4.4" fill="#e23b3b"/><circle cx="-4.5" cy=".5" r="1.3" fill="#fff" opacity=".7"/><circle cx="3.5" cy="2.5" r="1.3" fill="#fff" opacity=".7"/></g><g transform="translate(272 100)"><path d="M-2 2L-12 22L-6 21L-2 27L2 4ZM2 2L12 22L6 21L2 27L-2 4Z" fill="#c92f33"/><ellipse cx="-10" cy="-2" rx="11" ry="6.5" fill="#e23b3b" transform="rotate(-20 -10 -2)"/><ellipse cx="10" cy="-2" rx="11" ry="6.5" fill="#e23b3b" transform="rotate(20 10 -2)"/><ellipse cx="-9" cy="-2" rx="5" ry="2.6" fill="#b8282c" transform="rotate(-20 -9 -2)"/><ellipse cx="9" cy="-2" rx="5" ry="2.6" fill="#b8282c" transform="rotate(20 9 -2)"/><circle r="4.6" fill="#c92f33"/></g><g transform="translate(92 322)"><circle r="16" fill="none" stroke="#2f7a43" stroke-width="9"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#3f9a55" transform="rotate(0) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#2f7a43" transform="rotate(26) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#3f9a55" transform="rotate(51) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#2f7a43" transform="rotate(77) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#3f9a55" transform="rotate(103) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#2f7a43" transform="rotate(129) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#3f9a55" transform="rotate(154) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#2f7a43" transform="rotate(180) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#3f9a55" transform="rotate(206) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#2f7a43" transform="rotate(231) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#3f9a55" transform="rotate(257) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#2f7a43" transform="rotate(283) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#3f9a55" transform="rotate(309) translate(13 -3) rotate(70)"/><path d="M0 0Q6 -5 12 0Q6 5 0 0Z" fill="#2f7a43" transform="rotate(334) translate(13 -3) rotate(70)"/><circle cx="-16.0" cy="-5.8" r="2.6" fill="#e23b3b"/><circle cx="-5.8" cy="-16.0" r="2.6" fill="#e23b3b"/><circle cx="14.7" cy="-8.5" r="2.6" fill="#e23b3b"/><circle cx="16.0" cy="5.8" r="2.6" fill="#e23b3b"/><circle cx="3.0" cy="16.7" r="2.6" fill="#e23b3b"/><path d="M-1 15L-7 27L-3 26L-1 30L1 16ZM1 15L7 27L3 26L1 30L-1 16Z" fill="#c92f33"/><ellipse cx="-5.5" cy="14" rx="6" ry="3.6" fill="#e23b3b" transform="rotate(-20 -5.5 14)"/><ellipse cx="5.5" cy="14" rx="6" ry="3.6" fill="#e23b3b" transform="rotate(20 5.5 14)"/><circle cy="14.5" r="2.6" fill="#c92f33"/></g></g>
       <rect x="132" y="206" width="170" height="86" rx="7" fill="#fff"/>
       <g id="reels">
         <rect x="138" y="212" width="50" height="74" fill="#f3f3f3"/><rect x="192" y="212" width="50" height="74" fill="#f3f3f3"/><rect x="246" y="212" width="50" height="74" fill="#f3f3f3"/>
@@ -1897,7 +1906,7 @@ zh:{rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈
  whiff:'你隐约闻到了下辈子的味道……',again:'再投一次胎',dexS:'图鉴',copied:'已复制，去发给朋友吧',
  dexLine:(n,l,k)=>`已解锁 ${n} 种 · 共转世 ${l} 次 · 累计功德 ${k}`,times:n=>`${n} 次`,back:'回到老虎机',
  lifeNo:n=>`你的第 ${n} 世`,noHist:'这一世发生在开始存档之前，只留下了名字。',choicesH:'你做过的选择',finalH:'最终属性',backDex:'返回图鉴',chip:(n,k)=>`第 ${n} 世 ${k>0?'+':''}${k}`,keep5:'每种生物保存最近 5 世',hint:'点开已解锁的生物，回顾你那一世的选择',
- pick:'选一个你想打开的补充包',soundOn:'声音：开',soundOff:'声音：关',slotHint:'按住拉杆往下拉，转出你的下一世',pull:'拉一下！',tearHere:'⟵ 沿虚线撕开 ⟶',packTitle:'下辈子补充包',packSub:'内含 1 次人生 · 概不退换',packBack:['成分：87% 命运，13% 随机。','本办事处不对转世结果负责。拆封后概不退换。','请在阴凉干燥处保存你的灵魂。'],
+ pick:'选一个你想打开的补充包',xmasLine:'圣诞快乐，下辈子见',soundOn:'声音：开',soundOff:'声音：关',slotHint:'按住拉杆往下拉，转出你的下一世',pull:'拉一下！',tearHere:'⟵ 沿虚线撕开 ⟶',packTitle:'下辈子补充包',packSub:'内含 1 次人生 · 概不退换',packBack:['成分：87% 命运，13% 随机。','本办事处不对转世结果负责。拆封后概不退换。','请在阴凉干燥处保存你的灵魂。'],
  tearHint:'手指沿顶部虚线横划，撕开卡包 · 左右拖动可以翻面',flipHint:'左右滑动或点一下，翻开你的下一世',fateShort:'宿命',oback:'← 换一包',
  sum:(n,e,m,t)=>`你作为${n}，活到了${e}。这一生你做了 ${m} 个选择，最后${t}。`,
  share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，死因：${t}。墓志铭：「${ep}」——命中注定`,
@@ -1910,7 +1919,7 @@ en:{rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next liv
  whiff:'You catch a faint whiff of your next life…',again:'Reincarnate again',dexS:'Past lives',copied:'Copied. Go send it to someone.',
  dexLine:(n,l,k)=>`${n} unlocked · ${l} lives lived · ${k} karma`,times:n=>`${n}×`,back:'Back to the slots',
  lifeNo:n=>`Your life #${n}`,noHist:'This life happened before records were kept. Only the name survived.',choicesH:'Your choices',finalH:'Final stats',backDex:'Back to Past Lives',chip:(n,k)=>`#${n} · ${k>0?'+':''}${k}`,keep5:'The last 5 lives of each are kept',hint:'Tap an unlocked life to see how it went',
- pick:'Pick a booster pack to open',soundOn:'Sound on',soundOff:'Sound off',slotHint:'Drag the lever down to spin your next life',pull:'Pull!',tearHere:'⟵ Tear along the line ⟶',packTitle:'Next Life Booster',packSub:'Contains 1 life · No refunds',packBack:['Ingredients: 87% fate, 13% chaos.','The DMV is not responsible for your next life. No returns once opened.','Store your soul in a cool, dry place.'],
+ pick:'Pick a booster pack to open',xmasLine:'Merry Christmas. See you in your next life.',soundOn:'Sound on',soundOff:'Sound off',slotHint:'Drag the lever down to spin your next life',pull:'Pull!',tearHere:'⟵ Tear along the line ⟶',packTitle:'Next Life Booster',packSub:'Contains 1 life · No refunds',packBack:['Ingredients: 87% fate, 13% chaos.','The DMV is not responsible for your next life. No returns once opened.','Store your soul in a cool, dry place.'],
  tearHint:'Swipe across the dotted line to tear it open · Drag sideways to flip',flipHint:'Swipe or tap to flip over your next life',fateShort:'Fate',oback:'← Pick another',
  sum:(n,e,m,t)=>`As ${n.replace(/^(A|An|The) /,s=>s.toLowerCase())}, you lived to ${e} and made ${m} choices along the way. How it ended: ${t.replace(/[.!]$/,'')}.`,
  share:(n,e,t,ep)=>`In my past life I was ${n}. Lived to ${e}. Cause of death: ${t}. Epitaph: “${ep}” — Reincarnation Slots`,
@@ -2115,6 +2124,29 @@ function showDeath(c,d,k){
   $('copy').onclick=()=>shareCard(c,d,k);
 }
 
+// ============ 圣诞季（12 月 1 日到 1 月 6 日自动出现） ============
+const XMAS=(()=>{const d=new Date(),m=d.getMonth();return m===11||(m===0&&d.getDate()<=6)})();
+document.documentElement.classList.toggle('xmas-on',XMAS);
+if(XMAS){let h='';for(let i=0;i<18;i++)h+=`<i class="flake" style="left:${(i*37+11)%100}%;--y:${(i*53+7)%95}%;--s:${8+(i*7)%10}px;--t:${9+(i*5)%9}s;--dl:-${(i*13)%17}s;--dx:${(i%2?1:-1)*(10+(i*3)%30)}px"></i>`;$('snow').innerHTML=h}
+// ---- 圣诞装饰（卡片用） ----
+function cLeaf(x,len,w,col){x.fillStyle=col;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len/2,-w,len,0);x.quadraticCurveTo(len/2,w,0,0);x.fill()}
+function cBerry(x,X,Y,r){x.fillStyle='#e23b3b';x.beginPath();x.arc(X,Y,r,0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(X-r*.35,Y-r*.35,r*.3,0,7);x.fill()}
+function cHolly(x,X,Y,s,flip){x.save();x.translate(X,Y);x.scale(flip?-s:s,s);
+  [[-2.5,'#2f7a43'],[-0.6,'#3f9a55'],[-1.6,'#2f7a43']].forEach(([a,c],i)=>{x.save();x.rotate(a);cLeaf(x,i===2?44:52,i===2?14:17,c);x.restore()});
+  cBerry(x,-6,4,9);cBerry(x,10,8,9);cBerry(x,2,-9,9);x.restore()}
+function cBow(x,X,Y,s){x.save();x.translate(X,Y);x.scale(s,s);
+  x.fillStyle='#c92f33';[1,-1].forEach(d=>{x.beginPath();x.moveTo(-2*d,2);x.lineTo(-14*d,30);x.lineTo(-7*d,29);x.lineTo(-2*d,36);x.lineTo(3*d,4);x.fill()});
+  [[-1,'#e23b3b',13,8],[1,'#e23b3b',13,8],[-1,'#b8282c',6,3.2],[1,'#b8282c',6,3.2]].forEach(([d,c,rx,ry])=>{x.fillStyle=c;x.beginPath();x.ellipse(12*d,-2,rx,ry,.35*d,0,7);x.fill()});
+  x.fillStyle='#c92f33';x.beginPath();x.arc(0,0,5.5,0,7);x.fill();x.restore()}
+function cLights(x,x1,x2,Y,sag,n){
+  const cols=['#e23b3b','#ffc93c','#3f9a55','#5aa7e8','#ff8fc1'],mx=(x1+x2)/2;
+  x.strokeStyle='#55604f';x.lineWidth=3;x.beginPath();x.moveTo(x1,Y);x.quadraticCurveTo(mx,Y+sag*2,x2,Y);x.stroke();
+  for(let i=1;i<n;i++){const t=i/n,px=(1-t)**2*x1+2*(1-t)*t*mx+t*t*x2,py=(1-t)**2*Y+2*(1-t)*t*(Y+sag*2)+t*t*Y,ang=Math.atan2(2*(1-t)*(sag*2)+2*t*(-sag*2),x2-x1);
+    x.save();x.translate(px,py);x.rotate(ang);x.fillStyle='#55604f';x.fillRect(-6,-3,12,9);x.fillStyle=cols[i%5];x.beginPath();x.ellipse(0,18,10,15,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.ellipse(-3,13,3,5,0,0,7);x.fill();x.restore()}}
+function cFlake(x,X,Y,r,col){x.save();x.translate(X,Y);x.strokeStyle=col;x.lineWidth=r*.16;x.lineCap='round';for(let i=0;i<3;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(-r,0);x.lineTo(r,0);x.moveTo(r*.55,0);x.lineTo(r*.8,-r*.22);x.moveTo(r*.55,0);x.lineTo(r*.8,r*.22);x.moveTo(-r*.55,0);x.lineTo(-r*.8,-r*.22);x.moveTo(-r*.55,0);x.lineTo(-r*.8,r*.22);x.stroke()}x.restore()}
+function cWreath(x,X,Y,R){x.strokeStyle='#2a6b3b';x.lineWidth=26;x.beginPath();x.arc(X,Y,R,0,7);x.stroke();for(let i=0;i<40;i++){const a=i/40*Math.PI*2,rr=R+(i%2?9:-9);x.save();x.translate(X+Math.cos(a)*rr,Y+Math.sin(a)*rr);x.rotate(a+Math.PI/2+(i%2?.55:-.55));x.translate(-23,0);cLeaf(x,46,15,i%3?'#2f7a43':'#3f9a55');x.restore()}
+  [0.3,1.1,1.9,2.7,3.5,4.3,5.1,5.9].forEach(a=>{cBerry(x,X+Math.cos(a)*(R+6),Y+Math.sin(a)*(R+6),8);cBerry(x,X+Math.cos(a+.12)*(R-8),Y+Math.sin(a+.12)*(R-8),7)})}
+
 // ============ 分享卡片 ============
 const GAME_URL='https://yushanjiang17.github.io/afterlife-dmv/';
 function wrapLines(x,text,maxW){
@@ -2133,16 +2165,19 @@ async function makeCard(c,d,k){
   x.font=`66px ${TF}`;const nameL=wrapLines(x,c.n,cardW-120);
   x.font=`52px ${TF}`;const epL=wrapLines(x,q[0]+d.ep+q[1],cardW-140);
   x.font=`700 34px ${BF}`;const causeL=wrapLines(x,d.t,valW),livedL=wrapLines(x,c.end,valW);
-  const top=230,artC=top+190,nameY=artC+215,pillY=nameY+nameL.length*76+6,epY=pillY+100,rowsY=epY+epL.length*66+40;
-  const cardH=rowsY-top+(livedL.length+causeL.length+1)*48+3*22+50,H=top+cardH+330;
+  const XO=XMAS?46:0,top=230,artC=top+190+XO,nameY=artC+215,pillY=nameY+nameL.length*76+6,epY=pillY+100,rowsY=epY+epL.length*66+40;
+  const cardH=rowsY-top+(livedL.length+causeL.length+1)*48+3*22+50,H=top+cardH+330+(XMAS?50:0);
   cv.width=W;cv.height=H;
   x.fillStyle='#fbf3e6';x.fillRect(0,0,W,H);
   x.fillStyle='#ef4b5f';x.fillRect(0,0,W,300);
+  if(XMAS){[[90,60,16],[220,210,10],[860,48,12],[990,200,18],[640,40,9],[400,250,8]].forEach(([a,b,r])=>cFlake(x,a,b,r,'rgba(255,255,255,.55)'));cHolly(x,118,128,1.3);cHolly(x,W-118,128,1.3,true)}
   x.textAlign='center';x.textBaseline='middle';
   x.fillStyle='#fff';x.font=`100px ${TF}`;x.fillText(tx('plate'),W/2,112);
   x.font=`700 36px ${BF}`;x.fillStyle='rgba(255,255,255,.88)';x.fillText(tx('cardSub'),W/2,192);
   x.save();x.shadowColor='rgba(58,42,46,.16)';x.shadowBlur=44;x.shadowOffsetY=14;x.fillStyle='#fffaf2';rrect(x,cardX,top,cardW,cardH,48);x.fill();x.restore();
+  if(XMAS){cLights(x,cardX+30,W/2-20,top+4,18,6);cLights(x,W/2+20,cardX+cardW-30,top+4,18,6);cBow(x,W/2,top+6,2.2)}
   x.fillStyle=['#e7ebee','#d6e9ff','#ffecb0','#ffdcf2'][c.r];x.beginPath();x.arc(W/2,artC,150,0,Math.PI*2);x.fill();
+  if(XMAS)cWreath(x,W/2,artC,160);
   const img=await loadArt(c.id);if(img)x.drawImage(img,W/2-130,artC-130,260,260);
   x.fillStyle='#3a2a2e';x.font=`66px ${TF}`;nameL.forEach((l,i)=>x.fillText(l,W/2,nameY+i*76));
   x.font=`800 32px ${BF}`;const rt=tx('rar')[c.r],pw=x.measureText(rt).width+48;
@@ -2160,6 +2195,7 @@ async function makeCard(c,d,k){
     tx0=qx+qs+60;align='left'}catch(e){}}
   x.textAlign=align;x.textBaseline='middle';x.fillStyle='#3a2a2e';x.font=`48px ${TF}`;x.fillText(tx('cardCta'),tx0,fy+80);
   x.font=`28px ${BF}`;x.fillStyle='#8a7478';x.fillText(GAME_URL.replace('https://',''),tx0,fy+148);
+  if(XMAS){x.textAlign='center';x.fillStyle='#2f7a43';x.font=`40px ${TF}`;x.fillText(tx('xmasLine'),W/2,fy+262)}
   return cv;
 }
 async function shareCard(c,d,k){
