@@ -2375,8 +2375,8 @@ $('oback').onclick=()=>{O=null;home()};
 
 // ============ 音效：Kenney.nl 的 CC0 素材 + 代码合成 ============
 const SFX={},SFX_FILES=['win0','win1','win2','win3','death','coin1','coin2','coin3','stop','card'];
-let AC=null,muted=false,tkr=0;
-try{muted=localStorage.getItem('zsb-mute')==='1'}catch(e){}
+// 声音默认关闭：手机浏览器要玩家亲手点一下才肯出声，所以每次进来都从静音开始，点喇叭打开
+let AC=null,muted=true,tkr=0;
 function audioOn(){
   if(AC)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
   try{AC=new A()}catch(e){return}
@@ -2461,7 +2461,7 @@ const onHome=()=>$('home').classList.contains('on');
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else AC.resume().catch(()=>{})});
 addEventListener('pageshow',e=>{if(e.persisted&&AC)AC.resume().catch(()=>{})});
 
-function setMute(m){muted=m;try{localStorage.setItem('zsb-mute',m?'1':'0')}catch(e){}const b=$('mute');b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',tx(m?'soundOff':'soundOn'));b.classList.toggle('off',m);if(m)musicOff(true);else if(onHome())musicOn()}
+function setMute(m){muted=m;const b=$('mute');b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',tx(m?'soundOff':'soundOn'));b.classList.toggle('off',m);if(m)musicOff(true);else if(onHome())musicOn()}
 $('mute').onclick=()=>{setMute(!muted);if(!muted){unlockAudio();sfx.tap()}};
 
 // ============ 老虎机（当前模式） ============
