@@ -2382,8 +2382,17 @@ function audioOn(){
   try{AC=new A()}catch(e){return}
   SFX_FILES.forEach(n=>fetch('sfx/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{SFX[n]=buf}).catch(()=>{}));
 }
-function unlockAudio(){audioOn();if(!AC)return;if(AC.state==='suspended')AC.resume().then(()=>{if(onHome())musicOn()}).catch(()=>{});else if(onHome())musicOn()}
-addEventListener('pointerdown',unlockAudio,{capture:true});addEventListener('keydown',unlockAudio,{capture:true});
+// iPhone 的 Safari 只认 touchend / click 这种"完整的点击"来解锁声音，pointerdown 不算，
+// 所以几种事件都监听；解锁时再放一段静音，确保音频真正启动。
+function unlockAudio(){
+  audioOn();if(!AC)return;
+  if(!AC._sc){AC._sc=1;AC.addEventListener('statechange',()=>{if(AC.state==='running'&&onHome())musicOn()})}
+  if(AC.state!=='running'){
+    try{const b=AC.createBuffer(1,1,22050),s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.start(0)}catch(e){}
+    AC.resume().then(()=>{if(onHome())musicOn()}).catch(()=>{});
+  }else if(onHome())musicOn();
+}
+['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,unlockAudio,{capture:true}));
 function play(n,vol=1,rate=1,when=0){
   if(muted||!AC||!SFX[n])return false;
   const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SFX[n];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g);g.connect(AC.destination);s.start(AC.currentTime+when);return true;
@@ -2450,6 +2459,7 @@ function musicOff(fast){
 function musicDuck(){if(!mus||!mus.timer)return;const g=mus.g.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.3,t+.08);g.setValueAtTime(.3,t+1.4);g.linearRampToValueAtTime(.9,t+2.4)}
 const onHome=()=>$('home').classList.contains('on');
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else AC.resume().catch(()=>{})});
+addEventListener('pageshow',e=>{if(e.persisted&&AC)AC.resume().catch(()=>{})});
 
 function setMute(m){muted=m;try{localStorage.setItem('zsb-mute',m?'1':'0')}catch(e){}const b=$('mute');b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',tx(m?'soundOff':'soundOn'));b.classList.toggle('off',m);if(m)musicOff(true);else if(onHome())musicOn()}
 $('mute').onclick=()=>{setMute(!muted);if(!muted){unlockAudio();sfx.tap()}};
