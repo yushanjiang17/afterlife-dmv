@@ -152,6 +152,7 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 .stamp.mini{font-size:12px;padding:0 6px;border-width:2px;margin-right:6px;transform:rotate(-3deg)}
 .soup{background:var(--bar);border-radius:16px;padding:12px 14px 4px;margin:14px 0 4px}.soup p{margin:0 0 4px;font-weight:700}
 .stories li{display:flex;justify-content:space-between;gap:10px;align-items:center}.stories small{color:var(--mute);font-weight:700;white-space:nowrap}
+.rptH{margin:14px 0 6px;text-align:start}.rpt{font-weight:700;color:#c2335b;margin:8px 0 4px;text-align:start}
 .hidtag{margin:0 0 6px;text-align:center}.hidtag .stamp{font-size:18px;animation:pop .5s ease-out both}
 .picks .age{font-size:13px;color:var(--mute);font-weight:700}
 .picks p{margin:2px 0}.picks b{display:block;margin-top:6px}.picks .r2{color:var(--mute);font-size:15px}
@@ -2368,7 +2369,7 @@ for(const s of STORY){const c=CZ.find(x=>x.id===s.steps[s.steps.length-1]);c.d.p
 
 // ============ 界面文字（中/英） ============
 const T={
-zh:{memAge:'前世记忆',soupQ:'孟婆递来一碗汤。喝了，就会忘掉这一世。',drink:'喝掉，去投胎',pour:'偷偷倒掉（功德 -3）',storyTease:'你隐约觉得，这个故事还没讲完……',storyEnd:'连续剧结局',unkStory:'？？？（连续剧结局）',storyH:'投胎连续剧',storyHint:'死后偷偷倒掉孟婆汤，带着记忆投胎，也许会开启一段连续剧。',storyProg:(n,m)=>`${n}/${m} 世`,storyDone:'已完成',gAge:a=>a+' · 插播',karmaW:'功德',hidTag:'隐藏结局',endsH:(n,m)=>`结局收集 ${n}/${m}`,unk:'？？？',unkHid:'？？？（隐藏结局）',rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈子随机发放 · 概不退换',tip:'投币投胎',plate:'命中注定',dex:'转世图鉴',fine:'所有统计数据均为本办事处瞎编',
+zh:{rptH:'人生报告',memAge:'前世记忆',soupQ:'孟婆递来一碗汤。喝了，就会忘掉这一世。',drink:'喝掉，去投胎',pour:'偷偷倒掉（功德 -3）',storyTease:'你隐约觉得，这个故事还没讲完……',storyEnd:'连续剧结局',unkStory:'？？？（连续剧结局）',storyH:'投胎连续剧',storyHint:'死后偷偷倒掉孟婆汤，带着记忆投胎，也许会开启一段连续剧。',storyProg:(n,m)=>`${n}/${m} 世`,storyDone:'已完成',gAge:a=>a+' · 插播',karmaW:'功德',hidTag:'隐藏结局',endsH:(n,m)=>`结局收集 ${n}/${m}`,unk:'？？？',unkHid:'？？？（隐藏结局）',rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈子随机发放 · 概不退换',tip:'投币投胎',plate:'命中注定',dex:'转世图鉴',fine:'所有统计数据均为本办事处瞎编',
  none:'你刚刚死了。别难过，窗口还开着。',last:(n,t)=>`上辈子：${n}，${t}`,
  pills:(l,k,n)=>`<span class="pill">已转世 <b>${l}</b> 次</span><span class="pill">累计功德 <b>${k}</b></span><span class="pill">图鉴已解锁 <b>${n}</b> 种</span>`,
  reborn:'你转世成了',fate:'宿命：上辈子的死法把你送到了这里',born:'出生！',birth:'出生',meta:(r,n)=>`${r} · 本次转世第 ${n} 世`,
@@ -2381,7 +2382,7 @@ zh:{memAge:'前世记忆',soupQ:'孟婆递来一碗汤。喝了，就会忘掉�
  sum:(n,e,m,t)=>`你作为${n}，活到了${e}。这一生你做了 ${m} 个选择，最后${t}。`,
  share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，结局：${t}。墓志铭：「${ep}」——命中注定`,
  copy:'分享卡片',cardSub:'我的上辈子',cardCta:'扫码转转你的下一世',cardTitle:'你的转世卡片',shareBtn:'分享',linkBtn:'复制链接',backBtn:'返回',making:'正在生成卡片……',saveHint:'长按图片保存，或者截图发给朋友',shareHint:'点「分享」发给朋友，也可以长按图片保存'},
-en:{memAge:'Past-life memory',soupQ:'The clerk hands you a paper cup from the water cooler. The label says “LETHE.”',drink:'Drink it and move on',pour:'Pour it out (−3 karma)',storyTease:'Something tells you this story isn’t over yet…',storyEnd:'Story ending',unkStory:'??? (story ending)',storyH:'Multi-life stories',storyHint:'Pour out the Lethe water after you die and carry your memories into the next life. You might start a story.',storyProg:(n,m)=>`${n}/${m} lives`,storyDone:'Complete',gAge:a=>a+' · Meanwhile',karmaW:'Karma',hidTag:'Secret ending',endsH:(n,m)=>`Endings found ${n}/${m}`,unk:'???',unkHid:'??? (secret ending)',rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'Reincarnation Slots',dex:'Past Lives',fine:'All statistics made up by the DMV.',
+en:{rptH:'Life report',memAge:'Past-life memory',soupQ:'The clerk hands you a paper cup from the water cooler. The label says “LETHE.”',drink:'Drink it and move on',pour:'Pour it out (−3 karma)',storyTease:'Something tells you this story isn’t over yet…',storyEnd:'Story ending',unkStory:'??? (story ending)',storyH:'Multi-life stories',storyHint:'Pour out the Lethe water after you die and carry your memories into the next life. You might start a story.',storyProg:(n,m)=>`${n}/${m} lives`,storyDone:'Complete',gAge:a=>a+' · Meanwhile',karmaW:'Karma',hidTag:'Secret ending',endsH:(n,m)=>`Endings found ${n}/${m}`,unk:'???',unkHid:'??? (secret ending)',rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'Reincarnation Slots',dex:'Past Lives',fine:'All statistics made up by the DMV.',
  none:'You just died. Don’t worry, the window’s still open.',last:(n,t)=>`Last life: ${n}. ${t.replace(/[.!]$/,'')}.`,
  pills:(l,k,n)=>`<span class="pill">Lives <b>${l}</b></span><span class="pill">Karma <b>${k}</b></span><span class="pill">Unlocked <b>${n}</b></span>`,
  reborn:'You’ve been reborn as',fate:'Fate: the way you died sent you here',born:'Get born',birth:'Birth',meta:(r,n)=>`${r} · Life #${n}`,
@@ -2630,11 +2631,21 @@ function die(){
   S.karma+=k;S.lives++;S.lid=c.id;S.ld=c.d.indexOf(d);delete S.last;{const E=(S.ends=S.ends||{}),a=E[c.id]=E[c.id]||[];if(!a.includes(S.ld))a.push(S.ld)}S.nx=d.nx||null;
   {const H=(S.hist=S.hist||{}),a=hl(c.id);a.unshift({ch:L.ch,d:S.ld,k,s:L.s.slice(),no:S.lives,ev:L.refs,pv:L.pv});H[c.id]=a.slice(0,5);}save();
   $('act').innerHTML='';
+  L.rpt=lifeReport(c,L.s);
   showDeath(c,d,k);
+}
+// 人生报告：三项数值 + 一句短评（挑离 50 最远的那一项，百分比是瞎编的）
+function lifeReport(c,s){
+  let i=0;s.forEach((v,j)=>{if(Math.abs(v-50)>Math.abs(s[i]-50))i=j});
+  const v=s[i],pct=Math.max(1,Math.min(99,Math.round(v*.98+Math.random()*4-2)));
+  const short=c.n.replace(/^一(只|个|颗|瓶|根|条|把|张|碗|辆|名)/,'');
+  const t=lang==='en'?`${c.st[i][0]}: ${v}/100. That beats ${pct}% of everyone who’s ever been ${lowName(c.n)}.`:`${c.st[i][0]} ${v}/100，超过了全国 ${pct}% 的${short}。`;
+  return {s:s.slice(),t};
 }
 function showDeath(c,d,k){
   const tease=STORY.some(st=>{const p=(S.story||{})[st.id]||0;return st.steps[p]===c.id&&p<st.steps.length-1||st.steps[0]===c.id});
   $('box').innerHTML=`${d.hid||d.story?`<p class="hidtag"><span class="stamp r3">${tx(d.story?'storyEnd':'hidTag')}</span></p>`:''}<div class="tomb"><div class="rip">${tx('rip')}</div><div class="art">${art(c.id)}</div><h2>${c.n}</h2><q>${d.ep}</q></div>
+  ${L&&L.rpt?`<h3 class="rptH">${tx('rptH')}</h3><div class="bars lb">${c.st.map(([n],i)=>`<div class="bar">${n}<em>${L.rpt.s[i]}</em><div><span style="width:${L.rpt.s[i]}%"></span></div></div>`).join('')}</div><p class="rpt">${L.rpt.t}</p>`:''}
   <dl class="dl"><dt>${tx('lived')}</dt><dd>${c.end}</dd><dt>${tx('cause')}</dt><dd>${d.t}</dd><dt>${tx('kThis')}</dt><dd class="karma" style="color:${k<0?'#c8102e':'#0a7a3f'}">${k>0?'+':''}${k}</dd><dt>${tx('kAll')}</dt><dd>${S.karma}${tx('kNote')}</dd></dl>
   ${d.nx?`<p class="fate">${tx('whiff')}</p>`:''}${tease?`<p class="fate">${tx('storyTease')}</p>`:''}
   <div class="soup"><p>${tx('soupQ')}</p><div class="row"><button class="btn" id="again">${tx('drink')}</button><button class="btn ghost" id="pour">${tx('pour')}</button></div></div>
@@ -2695,9 +2706,9 @@ async function makeCard(c,d,k){
   // 先量好每段文字的行数，算出卡片高度
   x.font=`66px ${TF}`;const nameL=wrapLines(x,c.n,cardW-120);
   x.font=`52px ${TF}`;const epL=wrapLines(x,q[0]+d.ep+q[1],cardW-140);
-  x.font=`700 34px ${BF}`;const causeL=wrapLines(x,d.t,valW),livedL=wrapLines(x,c.end,valW);
+  x.font=`700 34px ${BF}`;const causeL=wrapLines(x,d.t,valW),livedL=wrapLines(x,c.end,valW),R=L&&L.rpt,rptL=R?wrapLines(x,R.t,cardW-120):[];
   const XO=XMAS?46:0,top=230,artC=top+190+XO,nameY=artC+215,pillY=nameY+nameL.length*76+6,epY=pillY+100,rowsY=epY+epL.length*66+40;
-  const cardH=rowsY-top+(livedL.length+causeL.length+1)*48+3*22+50,H=top+cardH+330+(XMAS?50:0);
+  const cardH=rowsY-top+(livedL.length+causeL.length+1)*48+3*22+50+(R?3*70+rptL.length*48+40:0),H=top+cardH+330+(XMAS?50:0);
   cv.width=W;cv.height=H;
   x.fillStyle='#fbf3e6';x.fillRect(0,0,W,H);
   x.fillStyle='#ef4b5f';x.fillRect(0,0,W,300);
@@ -2718,6 +2729,9 @@ async function makeCard(c,d,k){
   x.textAlign='left';x.textBaseline='top';let y=rowsY;
   const row=(label,lines,color)=>{x.font=`32px ${BF}`;x.fillStyle='#8a7478';x.fillText(label,inX,y+2);x.font=`700 34px ${BF}`;x.fillStyle=color||'#3a2a2e';lines.forEach((l,i)=>x.fillText(l,valX,y+i*48));y+=lines.length*48+22};
   row(tx('lived'),livedL);row(tx('cause'),causeL);row(tx('kThis'),[(k>0?'+':'')+k],k<0?'#c8102e':'#0a7a3f');
+  if(R){y+=6;c.st.forEach(([n],i)=>{const v=R.s[i];x.font=`32px ${BF}`;x.fillStyle='#8a7478';x.fillText(n,inX,y);x.font=`700 32px ${BF}`;x.fillStyle='#3a2a2e';x.textAlign='right';x.fillText(v+'/100',cardX+cardW-60,y);x.textAlign='left';
+    x.fillStyle='#efe2cf';rrect(x,inX,y+42,cardX+cardW-60-inX,14,7);x.fill();x.fillStyle=RC;if(v>0){rrect(x,inX,y+42,(cardX+cardW-60-inX)*v/100,14,7);x.fill()}y+=70});
+    y+=10;x.font=`700 34px ${BF}`;x.fillStyle='#c2335b';rptL.forEach((l,i)=>x.fillText(l,inX,y+i*48))}
   // 底部：二维码 + 链接
   const fy=top+cardH+60;let tx0=W/2,align='center';
   if(window.qrcode){try{const qr=qrcode(0,'M');qr.addData(GAME_URL);qr.make();const n=qr.getModuleCount(),s=Math.floor(196/n),qs=s*n,qx=110,qy=fy+(220-qs)/2;
