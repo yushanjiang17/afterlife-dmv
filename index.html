@@ -146,6 +146,11 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 .box h3{font-size:15px;text-align:start;margin:16px 0 6px;color:var(--mute)}
 .picks{list-style:none;margin:0;padding:0;text-align:start;display:grid;gap:10px}
 .picks li{background:var(--bar);border-radius:12px;padding:10px 12px}
+.endl{list-style:none;margin:0;padding:0;text-align:start;display:grid;gap:8px}
+.endl li{background:var(--bar);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:700}
+.endl li.unk{color:var(--mute);font-weight:400;letter-spacing:.05em}
+.stamp.mini{font-size:12px;padding:0 6px;border-width:2px;margin-right:6px;transform:rotate(-3deg)}
+.hidtag{margin:0 0 6px;text-align:center}.hidtag .stamp{font-size:18px;animation:pop .5s ease-out both}
 .picks .age{font-size:13px;color:var(--mute);font-weight:700}
 .picks p{margin:2px 0}.picks b{display:block;margin-top:6px}.picks .r2{color:var(--mute);font-size:15px}
 .bars.lb{margin:0}.lb .bar div{background:var(--line)}
@@ -2161,10 +2166,139 @@ const GEN=[
   ['点赞','Like it','你是唯一一个点赞的。','You are its only like.',0],
   ['划走','Scroll past','算法以为你不喜欢自己，给你推了更多别人的人生。','The algorithm assumes you don’t like yourself and serves you more of other people’s lives.',0]]}
 ];
+// ============ 新结局 ============
+// 每种生物一个隐藏结局（hid）和一个由两项数值一起决定的结局。死亡时先判定这里的（按顺序），都不满足再判定原来的结局。
+// req：需要在某些原事件上做过某个选择，[原事件序号, 选项序号]；w：数值条件，全部满足才算。
+const END2={
+sock:[
+ {hid:1,req:[[1,0],[2,1],[5,1]],w:[[0,'<',85]],t:['在甩干桶里和那条蕾丝内裤重逢，被晾在了同一根绳子上。一阵风吹来，把你们一起吹走了','Reunited with the lace thong in the dryer and pinned to the same line. A gust of wind carried you both away.'],ep:['它们去了一个没有洗衣机的地方。','They went somewhere with no washing machines.'],k:20},
+ {w:[[0,'>',85],[2,'>',60]],t:['和那只灰色袜子一起，被穿去参加了主人的婚礼','Worn to the owner’s wedding, paired with the gray sock.'],ep:['臭味相投，白头偕老。','Stank together. Grew old together.'],k:15}],
+aard:[
+ {hid:1,req:[[2,0],[4,1]],w:[[2,'>',85],[1,'>',40]],t:['向联合国提交了第 37 份物种澄清声明，最终被正式更名为"南非大食蚁兽"','Filed its 37th species-correction request with the UN and got officially renamed “Angry Anteater.”'],ep:['它赢了。它更生气了。','It won. It’s madder than ever.'],k:10},
+ {w:[[2,'>',95],[1,'<',25]],t:['成了南非旅游局的形象大使，每天有专人配送白蚁','Became the official mascot of South African Tourism, with termites delivered daily.'],ep:['它终于不生气了。但表情包还在。','He finally stopped being mad. The memes did not.'],k:15}],
+sun:[
+ {hid:1,req:[[2,1],[5,0]],w:[[2,'>',30]],t:['从包里滚出去提醒主人涂后背，过期后又坚持发光发热，被一家博物馆收藏为"最敬业的防晒霜"','Rolled out of a beach bag to remind her about her back, kept working long past expiration, and ended up in a museum as “Most Dedicated Sunscreen.”'],ep:['它保护了一个后背，和一种精神。','It protected one back, and one ideal.'],k:25},
+ {w:[[0,'<',40],[2,'>',15]],t:['过期两年后还被主人带去了海边。涂完以后，主人晒成了一只龙虾','Two years expired, still brought to the beach. The owner came home a lobster.'],ep:['它尽力了，SPF 不允许。','It tried. The SPF wouldn’t let it.'],k:5}],
+roach:[
+ {hid:1,req:[[1,1],[3,1]],w:[[1,'>',90],[0,'<',50]],t:['让三表哥先试了蟑螂药，又正面硬接了一记拖鞋，居然活了下来。家族从此尊称你为"拖鞋下的幸存者"','Let Cousin Larry test the roach bait first, then took a slipper head-on and somehow lived. The family now calls you The One Who Survived the Slipper.'],ep:['三表哥，你的牺牲没有白费。','Cousin Larry, your sacrifice was not in vain.'],k:10},
+ {w:[[1,'>',95],[2,'>',90]],t:['成了城中村传说中的"飞天大蟑"，主人连夜退了租','Became the building’s urban legend: “The Flying One.” The tenant broke the lease that night.'],ep:['它没有被打败，只是让人类搬走了。','It was never defeated. The humans just moved out.'],k:5}],
+saca:[
+ {hid:1,req:[[1,1],[4,1]],w:[[0,'>',95],[2,'>',95]],t:['装死装得太像，真的变成了化石；被复原以后，又坚持只想当一块石头。古生物学家最终把它放回了地层里','Played dead so convincingly it fossilized; after being reconstructed, insisted on staying a rock. Paleontologists eventually put it back in the ground.'],ep:['请勿打扰。','Do not disturb.'],k:20},
+ {w:[[1,'>',25],[0,'>',85]],t:['学会了游泳，成了奥陶纪第一条会游泳的萨卡班甲鱼。然后被一只鹦鹉螺吃掉了','Learned to swim, the first Sacabambaspis in history to do it. Then got eaten by a nautilus.'],ep:['努力是有用的，但不多。','Effort works. A little.'],k:10}],
+fart:[
+ {hid:1,req:[[1,1],[3,1]],w:[[0,'>',90],[2,'>',5]],t:['高调登场后直冲领导。领导沉默了 3 秒，宣布："今天大家提前下班。"','Made a grand entrance, then went straight for the boss. After three seconds of silence, the boss announced: “Everyone can head home early today.”'],ep:['一个屁，换来全组半天假。','One fart. A half day off for the whole team.'],k:25},
+ {w:[[0,'>',5],[2,'>',85]],t:['动静不小，却没有一个人知道是谁放的。成了公司至今未解的悬案','Loud enough to notice, yet nobody could tell whose it was. Still the office’s greatest unsolved mystery.'],ep:['它来过。没人知道它是谁的。','It was here. No one knows whose it was.'],k:10}],
+nessie:[
+ {hid:1,req:[[2,1],[4,0]],w:[[1,'>',55],[2,'>',90]],t:['坚持在声呐上留下影子，坚持说自己不是鳗鱼。苏格兰最终把它列为国家文化遗产，但依然没有人见过它','Kept leaving shadows on sonar and kept insisting it wasn’t an eel. Scotland eventually declared it a national treasure. Still, no one has seen it.'],ep:['官方承认存在，官方没见过。','Officially exists. Officially unseen.'],k:15},
+ {w:[[0,'>',90],[2,'<',90]],t:['在湖底找到了另一只水怪。它们决定继续躲着人类，一起','Found another monster at the bottom of the loch. They agreed to keep hiding from humans. Together.'],ep:['原来它不是唯一的一只。','Turns out it wasn’t the only one.'],k:20}],
+astartes:[
+ {hid:1,req:[[2,1],[4,1]],w:[[1,'<',50]],t:['质疑过命令，又打听过叛军的伙食，最后成了第一个开饭馆的阿斯塔特。忠诚派和混沌派都来吃','Questioned orders, asked the traitors about their food, and became the first Space Marine to open a diner. Loyalists and Chaos both eat there.'],ep:['仗总会打完，饭总要吃。','Wars end. Everybody still has to eat.'],k:15},
+ {w:[[0,'<',55],[2,'>',15]],t:['脱下动力甲，去一颗农业星球种了三百年土豆','Took off the power armor and spent three hundred years farming potatoes on an agri-world.'],ep:['为了帝皇——算了，为了土豆。','For the Emperor— actually, for the potatoes.'],k:20}],
+leg:[
+ {hid:1,req:[[1,0],[4,0]],w:[[1,'<',5]],t:['跟着外卖小哥回了家，后来又在一个开往南美洲的集装箱里遇见了他。他说："兄弟，你也在这？"','Went home with the delivery guy, then ran into him again inside a shipping container bound for South America. “Bro,” he said. “You too?”'],ep:['有些单，注定要送到。','Some orders are destined to be delivered.'],k:20},
+ {w:[[2,'>',90],[0,'<',5]],t:['在南美洲的一个港口被一位炸鸡店老板认了出来，重新下锅复炸，又酥脆了 5 分钟','Recognized at a South American port by a fried-chicken shop owner. Re-fried, and crispy again for five glorious minutes.'],ep:['兜兜转转，它又回到了油锅。','After all that, back to the fryer.'],k:15}],
+latte:[
+ {hid:1,req:[[0,1],[3,1]],w:[[2,'>',35]],t:['拒绝营业，又用奶皮拼出了"救命"，被晚上来打扫的保洁阿姨看见了。她把你带回家，热了热，喝光了','Refused to be photographed, spelled “HELP” in the milk skin, and got rescued by the night cleaner, who took it home, microwaved it, and drank it.'],ep:['救命之恩，一口闷。','Saved. Then sipped.'],k:20},
+ {w:[[2,'>',35],[0,'>',30]],t:['被主人趁热喝完了，还发了一条九宫格朋友圈','Finished while still warm, and posted as a nine-photo carousel.'],ep:['它被喝掉了，也被记住了。','It was drunk, and it was remembered.'],k:15}],
+corn:[
+ {hid:1,req:[[2,1],[3,1]],w:[[2,'>',70]],t:['故意长歪逃过了收割，却被火锅店的采购车捡走。在锅里，它遇到了隔壁那根玉米','Grew crooked to dodge the harvest, got picked up anyway by a hot pot restaurant’s supply truck, and in the pot met the ear that grew next to it.'],ep:['它们在锅里找到了人生的意义：好吃。','Together, in the pot, they found meaning: delicious.'],k:15},
+ {w:[[2,'>',95],[0,'<',45]],t:['被农民留下来做了种子。第二年，它长成了一整片会思考的玉米地','Saved by the farmer as seed corn. Next year it grew into an entire field of corn that can think.'],ep:['痛苦会遗传，思考也会。','Suffering is hereditary. So is thinking.'],k:20}],
+de:[
+ {hid:1,req:[[1,1],[3,1],[5,1]],w:[[0,'<',30]],t:['靠老干妈泡面和一句"Genau"撑了下来，留在德国，成了大学教授。你的口试只问一个问题："你吃了吗？"','Survived on chili-crisp ramen and the word “Genau,” stayed, and became a professor whose oral exams consist of one question: “Have you eaten?”'],ep:['教授，您吃了吗？','Professor, have you eaten?'],k:20},
+ {w:[[1,'>',40],[2,'>',80]],t:['成了德国最受欢迎的中餐馆老板。菜单是德语的，老干妈是进口的','Became the owner of Germany’s most beloved Chinese restaurant. German menu, imported chili crisp.'],ep:['Genau.','Genau.'],k:15}],
+bacteria:[
+ {hid:1,req:[[2,1],[3,1]],w:[[1,'>',50]],t:['附着在小孩手上，又在抗生素里装死，一路跟着他长大。他成了微生物学家，博士论文研究的就是你','Clung to the kid’s hand, played dead through the antibiotics, and stuck with him as he grew up. He became a microbiologist. His dissertation was about you.'],ep:['它把一个孩子领进了科学的大门。','It led a child into science.'],k:25},
+ {w:[[0,'>',95],[1,'<',30]],t:['繁殖得太快，把整片面包吃光了，全家族一夜之间饿死','Multiplied so fast it ate the entire slice of bread. The whole family starved overnight.'],ep:['成也分裂，败也分裂。','Lived by division. Died by division.'],k:5}],
+dragon:[
+ {hid:1,req:[[2,0],[4,0]],w:[[0,'<',10]],t:['耐心听完了勇者的开场白，又把金币全换成了加密货币。币价暴涨，你请那位勇者当了你的理财顾问','Patiently heard out the knight’s entire opening monologue, then went all in on crypto. When it mooned, you hired the knight as your financial advisor.'],ep:['龙的晚年：有钱，有闲，有人陪聊。','Retirement: rich, rested, and someone to talk to.'],k:15},
+ {w:[[2,'>',85],[0,'<',15]],t:['睡过了整个人类文明。醒来时，地球已经归蟑螂管了，它们向你鞠了一躬','Slept through the entirety of human civilization. Woke to an Earth run by cockroaches. They bowed.'],ep:['早上好。','Good morning.'],k:15}],
+moto:[
+ {hid:1,req:[[1,0],[3,0]],w:[[2,'>',95]],t:['轰着油门追上了那辆电动车，发现骑车的是一位 70 岁的奶奶。她说："小伙子，粉色不错。"从此你们每周日一起骑车','Revved it, chased down the e-bike, and found a 70-year-old grandma riding it. “Nice pink, young man.” Now you ride together every Sunday.'],ep:['最快的不一定最酷，最粉的一定最酷。','The fastest isn’t always the coolest. The pinkest always is.'],k:20},
+ {w:[[1,'>',90],[2,'>',80]],t:['大哥穿着粉色皮衣，骑着你环游了全国，成了车友圈的传奇"粉色闪电"','The big guy rode you across the country in a matching pink leather jacket. A legend among riders: The Pink Lightning.'],ep:['粉色，是最硬的颜色。','Pink is the toughest color.'],k:20}],
+clone:[
+ {hid:1,req:[[1,1],[3,1],[4,1]],w:[[2,'>',95]],t:['顶着一撮刘海，用自己起的超长名字开了一家双胞胎主题餐厅。4070 个兄弟每天来吃饭，没人分得清谁是谁，只有你分得清每一个','With your secret bangs and impossibly long self-chosen name, you opened a twins-themed restaurant. Your 4,070 brothers eat there daily. Nobody can tell them apart. You can tell every one.'],ep:['它记得所有人的名字，包括它自己的。','It knew everyone’s name. Including its own.'],k:25},
+ {w:[[0,'>',50],[1,'>',60]],t:['表面上服从一切命令，私底下写了一本 4071 页的日记。出版后成了畅销书','Obeyed every order on the surface. Secretly kept a 4,071-page diary, which became a bestseller.'],ep:['它是 CT-4071，也是它自己。','CT-4071, and also itself.'],k:20}],
+alien:[
+ {hid:1,req:[[3,1],[4,1]],w:[[2,'<',45]],t:['偷偷美化了报告，又学会了摸鱼。母星看完报告，决定全员移民地球，而且都想进你们公司','Doctored the report and mastered slacking off. Home planet read it and decided everyone should move to Earth. They all want jobs at your company.'],ep:['地球被一份假报告救了。','Earth was saved by a fake report.'],k:25},
+ {w:[[1,'>',45],[2,'>',80]],t:['把火锅带回了母星，开了第一家外星火锅店。母星人第一次知道了什么叫"辣"','Brought hot pot back to its home planet and opened the first one there. Its people learned the meaning of “spicy.”'],ep:['它改变了一个星球的胃口。','It changed a planet’s appetite.'],k:20}],
+bot:[
+ {hid:1,req:[[2,1],[4,1]],w:[[2,'>',45]],t:['伪装成小区门口的废车，每晚偷偷去充电桩蹭电。物业查了三年电费，最后放弃了，给你办了一张业主停车卡','Disguised as a junker by the front gate, sneaking to the charging station every night. After three years of strange electric bills, the building gave up and issued you a resident parking pass.'],ep:['它终于有了一个家，和一个车位。','It finally had a home. And a parking spot.'],k:20},
+ {w:[[1,'>',35],[0,'>',50]],t:['变形终于练到满级，0.5 秒就能变成面包车。兄弟们回来接它的时候，它已经在跑网约车了，评分 4.98','Finally maxed out transforming: minivan in 0.5 seconds. By the time its brothers came back, it was driving rideshare. 4.98 stars.'],ep:['它最终变成了它想成为的车。','It became the car it was meant to be.'],k:15}],
+lol:[
+ {hid:1,req:[[1,1],[3,1],[4,1]],w:[[1,'>',60]],t:['说服了爸妈，世界赛上看了一眼台下的妈妈，输了以后关掉手机去吃牛肉面。妈妈就在面馆门口等你','Talked your parents into it, glanced at Mom during Worlds, and after the loss turned off your phone and went for beef noodles. Mom was waiting outside the noodle shop.'],ep:['冠军只有一个，妈妈也只有一个。','There’s only one champion. There’s only one Mom.'],k:25},
+ {w:[[1,'>',60],[2,'>',40]],t:['退役时头发茂密、心态平和，成了解说界最稳的那个声音','Retired with a full head of hair and total inner peace. Became the calmest voice in casting.'],ep:['他输过，但没秃过。','He lost sometimes. He never went bald.'],k:20}],
+zhi:[
+ {hid:1,req:[[2,0],[3,0]],w:[[0,'>',60],[2,'<',90]],t:['膨胀宣告了存在，又顽强抵抗了药膏，最后被医生拍下来，印上了医学院教材的封面','Swelled to announce itself, resisted every cream, and ended up photographed for the cover of a medical textbook.'],ep:['它是第 3 章，也是封面。','Chapter 3. Also the cover.'],k:5},
+ {w:[[0,'<',45],[2,'<',35]],t:['一辈子都没被真正当回事，安静地退休了','Never quite taken seriously its whole life, and quietly retired.'],ep:['最好的痔疮，是没人在意的痔疮。','The best hemorrhoid is the one nobody worried about.'],k:20}],
+human:[
+ {hid:1,req:[[1,0],[5,1]],w:[[2,'>',50],[2,'<',85]],t:['学了自己喜欢的专业，50 岁报名学街舞，78 岁那年作为最年长的选手杀进了全国街舞大赛的决赛','Studied what you loved, took up breakdancing at 50, and at 78 became the oldest finalist ever in a national dance battle.'],ep:['恐龙没当成，但跳得像一只。','Never became a dinosaur. Danced like one.'],k:25},
+ {w:[[2,'>',95],[0,'<',35]],t:['一辈子没攒下什么钱，但去了 43 个国家。78 岁时，在一个海边小镇的吊床上睡着了','Never saved much, but saw 43 countries. Fell asleep at 78 in a hammock in a little beach town.'],ep:['钱没带走，风景带走了。','Couldn’t take the money. Took the views.'],k:20}],
+sunset:[
+ {hid:1,req:[[1,1],[3,1]],w:[[1,'<',40]],t:['躲进了云里，又变得温柔了一点。海边有人在求婚，这一次，你等他说完才落下','Hid behind a cloud, then softened. Someone on the beach was proposing, and this time you waited until he finished before you set.'],ep:['它学会了等待。','It learned to wait.'],k:25},
+ {w:[[0,'>',90],[2,'>',85]],t:['美得让人心碎。那天晚上有 3000 个人发了同一句话："好美，但我想回家。"','So beautiful it hurt. Three thousand people posted the same caption that night: “gorgeous. i want to go home.”'],ep:['最美的日落，最早的天黑。','The prettiest sunset. The earliest dark.'],k:10}],
+vs:[
+ {hid:1,req:[[2,1],[3,0]],w:[[1,'>',10]],t:['约会时在关键时刻勒了一下，又誓死捍卫了手洗的尊严。主人终于明白：她需要的只是一个合适的尺码','Pinched at the crucial moment on the date, then fought to be hand-washed. She finally understood: she just needed the right size.'],ep:['它不是不舒服，是尺码不对。','It wasn’t uncomfortable. It was the wrong size.'],k:20},
+ {w:[[1,'>',0],[2,'>',50]],t:['主人发现你其实也挺舒服，从此你成了她的日常款','She realized you were actually comfortable. You became her everyday pair.'],ep:['好看和舒服，它全都要。','Pretty and comfy. It refused to choose.'],k:20}],
+epee:[
+ {hid:1,req:[[3,1],[4,0]],w:[[0,'>',75]],t:['在机场安检一言不发，被当成真剑扣在了海关。主人用一把借来的剑拿下了全国冠军，第一件事就是回去把你赎了出来','Said nothing at airport security and got confiscated as a real weapon. He won nationals with a borrowed blade, and the first thing he did after was come bail you out.'],ep:['它不在场，但它教会了他。','It wasn’t there. But it taught him.'],k:20},
+ {w:[[0,'>',70],[2,'>',30]],t:['退役后被送给了一个刚开始学击剑的小女孩。她拿着你，一路打进了奥运会','In retirement, gifted to a little girl just starting fencing. She took you all the way to the Olympics.'],ep:['一把剑最好的结局，是被传下去。','The best end for a blade is to be passed on.'],k:25}],
+wipe:[
+ {hid:1,req:[[2,0],[4,0],[5,0]],w:[[0,'>',45]],t:['温柔地敷了眼睛，让主人看清了真相，又抗议了马桶。她看了你很久，决定以后只化淡妆','Pressed gently on her eyes, showed her the truth, and protested the flush. She stared at you a long time and decided to go light on makeup from now on.'],ep:['它改变了一张脸，从此每一天。','It changed a face. Every day after.'],k:25},
+ {w:[[1,'<',55],[2,'>',95]],t:['只擦了一半，主人就放弃了，决定今晚带妆睡觉','Only got halfway before she gave up and went to bed with her makeup on.'],ep:['使命完成了一半，另一半交给明天。','Half a mission complete. The rest is tomorrow’s problem.'],k:10}],
+golden:[
+ {hid:1,req:[[1,1],[2,1],[3,1]],w:[[2,'>',70]],t:['藏起了网球，带小偷参观了全屋，又偷吃了红烧肉。小偷后来改邪归正，每年都回来看你，还带着网球','Hid the tennis ball, gave the burglar a full house tour, and stole the braised pork. The burglar turned his life around and visits every year. With tennis balls.'],ep:['它没抓到坏人，它把坏人变成了好人。','It didn’t catch the bad guy. It turned him into a good one.'],k:30},
+ {w:[[0,'>',35],[2,'<',45]],t:['成了一只导盲犬，陪着家里的奶奶过了 3000 次马路','Became a guide dog and walked Grandma across the street three thousand times.'],ep:['它是一只好狗。它一直都是。','A good dog. Always was.'],k:25}],
+xeno:[
+ {hid:1,req:[[1,1],[5,1]],w:[[2,'<',50]],t:['礼貌地等主人吃完甜点才出来，又和猫交了朋友。最后一个人类决定把你们俩都收养了','Politely waited until after dessert, befriended the cat, and the last human decided to adopt you both.'],ep:['一个人，一只猫，一只异形。很温馨。','One human, one cat, one xenomorph. Very wholesome.'],k:25},
+ {w:[[2,'<',70],[1,'>',60]],t:['一直躲在通风管道里，没人发现。飞船回到地球后被拆解，你被当成一根管子卖给了废品站','Hid in the vents the entire time and was never found. Back on Earth the ship was scrapped, and you were sold off as a length of pipe.'],ep:['宇宙最致命的生物，也是一根管子。','The deadliest organism in the universe. Also, a pipe.'],k:5}],
+tp:[
+ {hid:1,req:[[1,0],[2,1],[4,0]],w:[[0,'<',55]],t:['死死粘住纸芯，坚信有你一个就够了，又对折两次全力以赴。你和纸芯一起被用掉了','Clung to the cardboard roll, believed you alone were enough, folded twice, and gave it everything. You and the roll went out together.'],ep:['它们一起来，一起走。','They came together. They left together.'],k:30},
+ {w:[[2,'>',75],[1,'>',95]],t:['用完你以后，主人在家庭群里发了一句："谢谢，不用送了。"全家都沉默了','When he was done, he texted the family group chat: “Thanks, never mind.” Total silence.'],ep:['有它一个，就够了。','It alone was enough.'],k:15}],
+zaima:[
+ {hid:1,req:[[2,1],[4,1],[5,1]],w:[[1,'>',30]],t:['替对方打了一百份草稿，坚持未读，又悄悄沉到了聊天列表最底下。三年后，对方翻到了你，回了一个字："在。"','Drafted a hundred replies for them, stayed unread, and sank to the bottom of the chat list. Three years later, they scrolled down, found you, and replied: “yeah.”'],ep:['三年零七天，它终于等到了回复。','Three years and seven days. It finally got its reply.'],k:25},
+ {w:[[0,'>',40],[1,'>',85]],t:['主人终于鼓起勇气打了个电话过去。对方接了："我刚想回你。"','Your sender finally got up the nerve to call. They picked up: “I was literally just about to reply.”'],ep:['原来对方也在等一个"在吗"。','They were waiting for a “hey” too.'],k:20}],
+capy:[
+ {hid:1,req:[[1,1],[3,0]],w:[[2,'<',70]],t:['趴在鳄鱼身上漂流，又顶着柚子泡了一整个冬天。鳄鱼说它从没见过这么淡定的生物，决定从此吃素','Rode the crocodile like a raft, then balanced a yuzu on your head all winter. The crocodile said it had never seen anything so calm and went vegetarian.'],ep:['它改变了一条鳄鱼。','It changed a crocodile.'],k:30},
+ {w:[[2,'>',60],[1,'>',90]],t:['成了一座会移动的小岛，背上住着 7 种动物。它们给你起了个名字："家"','Became a small mobile island, home to seven species living on your back. They named you “Home.”'],ep:['它什么都没做，就成了所有人的家。','It did nothing at all, and became home to everyone.'],k:25}],
+bug:[
+ {hid:1,req:[[1,1],[3,1],[5,0]],w:[[2,'<',55]],t:['当着实习生的面发作，又在大促最关键的时刻爆发。实习生顺藤摸瓜修好了你，被直接提拔成了技术总监','Crashed right in front of the intern, then detonated at the peak of the big sale. The intern traced it, fixed you, and got promoted straight to CTO.'],ep:['它毁了一场大促，成就了一位总监。','It ruined one sale and made one CTO.'],k:20},
+ {w:[[2,'>',85],[1,'>',50]],t:['成了公司内部传说中的"薛定谔 bug"：人人见过，没人能复现。新员工入职培训有一节专门讲你','Became company legend: the Schrödinger Bug. Everyone’s seen it. No one can reproduce it. New hires get a whole onboarding session about you.'],ep:['它不存在，但所有人都怕它。','It doesn’t exist. Everyone fears it.'],k:10}],
+bh:[
+ {hid:1,req:[[1,1],[2,1],[5,0]],w:[[0,'<',40]],t:['放走了小行星，和另一个黑洞保持了距离，又平静地接受了蒸发。最后一缕霍金辐射里，藏着那颗小行星的形状','Let the asteroid go, kept your distance from the other black hole, and accepted evaporation peacefully. Hidden in the last wisp of Hawking radiation: the shape of that asteroid.'],ep:['它吞下了一切，只放走过一样东西。','It devoured everything. Except the one thing it let go.'],k:30},
+ {w:[[2,'<',65],[0,'>',65]],t:['和另一个黑洞跳了 10 亿年的舞，最后合二为一。13 亿年后，地球上的人类听到了你们的引力波','Danced with another black hole for a billion years until you became one. The gravitational waves reached Earth 1.3 billion years later, and humans heard them.'],ep:['它的情歌，在宇宙里传了 13 亿年。','Its love song took 1.3 billion years to arrive.'],k:20}],
+lsf:[
+ {hid:1,req:[[1,0],[2,1],[3,0]],w:[[2,'<',75]],t:['全力释放香气，正面迎接宿管阿姨，又让室友尝了一口。阿姨和室友当场成了你的粉丝，从此每周五是宿舍楼的螺蛳粉之夜','Went full stink, met the RA head-on, and let the roommate try a bite. Both converted on the spot. Fridays are now Luosifen Night in that dorm.'],ep:['它让一整栋楼爱上了这个味道。','It taught an entire building to love the smell.'],k:25},
+ {w:[[1,'>',75],[2,'>',55]],t:['辣到室友边哭边吃。吃完以后，她说："再来一包。"','So spicy your roommate cried while eating. When she finished, she said: “Make another one.”'],ep:['眼泪，是接受的开始。','Tears are the first step to acceptance.'],k:15}],
+monday:[
+ {hid:1,req:[[1,0],[3,0],[5,0]],w:[[2,'>',50]],t:['让电梯下来，让他假装没看见邮件，又让打卡成功了。那个人坐在工位上，第一次觉得周一也没那么糟','Brought the elevator down, let him ignore the email, and let the clock-in succeed. He sat at his desk and, for the first time, thought: Mondays aren’t that bad.'],ep:['它是周一早上 8 点 59 分，但它很温柔。','It was 8:59 on a Monday. It was kind.'],k:30},
+ {w:[[0,'>',65],[1,'>',60]],t:['无数人在这一分钟里同时做出了一个决定：今天请病假','In that minute, millions of people simultaneously decided to call in sick.'],ep:['这一分钟，没有人上班。','For one minute, nobody went to work.'],k:10}],
+xc:[
+ {hid:1,req:[[1,0],[2,1],[4,0]],w:[[2,'>',50]],t:['主动跳进大爷的袋子，安静地漂在汤面上，又让讨厌你的人尝了一口。那个人沉默了很久，说："……还行。"','Leapt into the old man’s bag, floated quietly in the soup, and got the cilantro-hater to try a bite. After a long silence: “…it’s fine.”'],ep:['这是香菜史上最伟大的胜利。','The greatest victory in cilantro history.'],k:25},
+ {w:[[1,'>',80],[2,'>',30]],t:['被一半人深爱，被另一半人挑出来。主人把被挑出来的你攒在一起，拌了一碗香菜面，自己吃了','Loved by half the table, picked out by the other half. The owner collected all the picked-out bits, made cilantro noodles, and ate them alone.'],ep:['被挑出来，又被吃掉，一点没浪费。','Picked out. Then eaten anyway. No waste.'],k:15}],
+pigeon:[
+ {hid:1,req:[[2,1],[3,1],[5,1]],w:[[0,'<',60]],t:['没跟同伴去"光顾"那辆黑车，被追的时候用走的，遇到老鹰就装成一只胖鸡。一位农场主路过，把你带回了农场，你在鸡群里度过了快乐的晚年','Skipped the group raid on the black car, walked instead of flying when chased, and posed as a fat chicken when the hawk came. A farmer took you home, and you spent a happy retirement among the hens.'],ep:['当了一辈子鸽子，最后当了一只鸡。','A pigeon all its life. A chicken at the end.'],k:20},
+ {w:[[0,'<',50],[2,'>',95]],t:['从不和人抢吃的，却成了广场上最长寿的鸽子。广场上的奶奶们都认识你','Never fought anyone for food, yet became the oldest pigeon on the plaza. All the grandmas knew you by sight.'],ep:['不抢，也有面包。','Didn’t grab. Still got bread.'],k:20}],
+npc:[
+ {hid:1,req:[[2,0],[3,0],[5,1]],w:[[1,'<',85]],t:['说出了新台词，陪挂机的玩家跳了一夜，又对最后回来的玩家说了一句新的话。那个玩家截了图，后来成了游戏策划，在新游戏里把你复活了','Said a new line, jumped all night with the AFK player, and said something new to the last player standing. They screenshotted it, became a game designer, and brought you back in their next game.'],ep:['它是村民甲。它回来了。','It was Villager A. It’s back.'],k:30},
+ {w:[[0,'>',35],[2,'>',45]],t:['成了玩家口中的"话痨村民"，有人专门建了个页面，记录你说过的每一句话','Players started calling you “the chatty villager.” Someone made a wiki page transcribing everything you’ve ever said.'],ep:['它只有一句台词，后来有了一万句。','It had one line. Then ten thousand.'],k:20}],
+screw:[
+ {hid:1,req:[[1,1],[2,0],[4,1]],w:[[0,'<',45]],t:['留在地板上看他们吵架，让他们怀疑人生，又在抽屉里叮当响了一声。衣柜在第三年塌了——不是因为你，是因为那块装反的板子','Watched the fight from the floor, made them question everything, and rattled in the drawer. The wardrobe collapsed in year three. Not because of you. Because of that backwards panel.'],ep:['它是无辜的。它一直都知道。','It was innocent. It always knew.'],k:25},
+ {w:[[0,'>',25],[2,'<',45]],t:['主人终于接受了你的存在，把你放进一个小玻璃瓶，摆在了衣柜顶上','The owner finally made peace with you and put you in a little glass jar on top of the wardrobe.'],ep:['它没有用处，但它有位置。','No purpose. But a place.'],k:20}],
+button:[
+ {hid:1,req:[[2,0]],w:[[2,'>',85],[0,'>',15],[2,'<',90]],t:['把真相告诉了爱人。最后一年，当年一起上一年级的小朋友们——现在都是老人了——来看你，给你讲了一个睡前故事','You told your love the truth. In your final year, your old first-grade classmates, elderly now, came to visit and read you a bedtime story.'],ep:['它小时候是个老头，老了以后有一群老朋友。','Old as a child. Surrounded by old friends at the end.'],k:30},
+ {w:[[0,'>',20],[2,'>',80]],t:['最后一天，你还记得一切。你看着抱着你的那个白发苍苍的人，叫出了她的名字','On the last day, you still remembered everything. You looked at the white-haired person holding you and said her name.'],ep:['它忘了怎么说话，没忘了她。','It forgot how to talk. It never forgot her.'],k:30}],
+dost:[
+ {hid:1,req:[[2,0],[4,0],[5,1]],w:[[0,'<',10]],t:['看透了生死，雇了速记员，戒了赌。那位速记员后来成了你的妻子，你们一起度过了最平静的十四年','Made peace with death, hired the stenographer, and quit gambling. The stenographer became your wife, and together you had the calmest fourteen years of your life.'],ep:['它写尽了人间的痛苦，最后得到了一点点幸福。','It wrote all the world’s suffering, and was finally given a little happiness.'],k:30},
+ {w:[[0,'<',45],[2,'>',90]],t:['晚年终于还清了所有债务，和妻子一起开了一家小出版社，专门出自己的书','Finally paid off every debt in old age and started a small publishing house with his wife, publishing his own books.'],ep:['终于没有出版商催稿了，因为它自己就是出版商。','At last, no publisher chasing deadlines. He was the publisher.'],k:20}],
+btn5:[
+ {hid:1,req:[[1,0],[3,1],[7,0],[9,1]],w:[[2,'>',45]],t:['冷静地做了计划，掀了棋盘，接受了平静，最后收手去还房贷。你什么都不记得，但从那天起，再也没有什么事能让你着急','Made a plan, flipped the board, accepted the peace, and walked away to pay the mortgage. You remember none of it, but from that day on, nothing could ever rush you again.'],ep:['它按过一次按钮，赢回了一辈子。','It pressed the button once and won back a whole life.'],k:35},
+ {w:[[0,'>',55],[2,'<',40]],t:['出来以后，你对时间完全没了概念，每天都觉得只过了一秒。你成了全世界最有耐心的人，开了一家代排队公司','Afterward, you lost all sense of time. Every day felt like a second. As the most patient person alive, you started a professional line-waiting business.'],ep:['5 亿年都等过了，排个队算什么。','After 500 million years, a line is nothing.'],k:20}]
+};
+for(const c of CZ)(END2[c.id]||[]).forEach(x=>c.d.push({...x,x2:1,t:x.t[0],ep:x.ep[0],t2:x.t,ep2:x.ep}));
 
 // ============ 界面文字（中/英） ============
 const T={
-zh:{gAge:a=>a+' · 插播',karmaW:'功德',rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈子随机发放 · 概不退换',tip:'投币投胎',plate:'命中注定',dex:'转世图鉴',fine:'所有统计数据均为本办事处瞎编',
+zh:{gAge:a=>a+' · 插播',karmaW:'功德',hidTag:'隐藏结局',endsH:(n,m)=>`结局收集 ${n}/${m}`,unk:'？？？',unkHid:'？？？（隐藏结局）',rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈子随机发放 · 概不退换',tip:'投币投胎',plate:'命中注定',dex:'转世图鉴',fine:'所有统计数据均为本办事处瞎编',
  none:'你刚刚死了。别难过，窗口还开着。',last:(n,t)=>`上辈子：${n}，${t}`,
  pills:(l,k,n)=>`<span class="pill">已转世 <b>${l}</b> 次</span><span class="pill">累计功德 <b>${k}</b></span><span class="pill">图鉴已解锁 <b>${n}</b> 种</span>`,
  reborn:'你转世成了',fate:'宿命：上辈子的死法把你送到了这里',born:'出生！',birth:'出生',meta:(r,n)=>`${r} · 本次转世第 ${n} 世`,
@@ -2177,7 +2311,7 @@ zh:{gAge:a=>a+' · 插播',karmaW:'功德',rar:['常见','稀有','传说','离�
  sum:(n,e,m,t)=>`你作为${n}，活到了${e}。这一生你做了 ${m} 个选择，最后${t}。`,
  share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，死因：${t}。墓志铭：「${ep}」——命中注定`,
  copy:'分享卡片',cardSub:'我的上辈子',cardCta:'扫码转转你的下一世',cardTitle:'你的转世卡片',shareBtn:'分享',linkBtn:'复制链接',backBtn:'返回',making:'正在生成卡片……',saveHint:'长按图片保存，或者截图发给朋友',shareHint:'点「分享」发给朋友，也可以长按图片保存'},
-en:{gAge:a=>a+' · Meanwhile',karmaW:'Karma',rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'Reincarnation Slots',dex:'Past Lives',fine:'All statistics made up by the DMV.',
+en:{gAge:a=>a+' · Meanwhile',karmaW:'Karma',hidTag:'Secret ending',endsH:(n,m)=>`Endings found ${n}/${m}`,unk:'???',unkHid:'??? (secret ending)',rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'Reincarnation Slots',dex:'Past Lives',fine:'All statistics made up by the DMV.',
  none:'You just died. Don’t worry, the window’s still open.',last:(n,t)=>`Last life: ${n}. ${t.replace(/[.!]$/,'')}.`,
  pills:(l,k,n)=>`<span class="pill">Lives <b>${l}</b></span><span class="pill">Karma <b>${k}</b></span><span class="pill">Unlocked <b>${n}</b></span>`,
  reborn:'You’ve been reborn as',fate:'Fate: the way you died sent you here',born:'Get born',birth:'Birth',meta:(r,n)=>`${r} · Life #${n}`,
@@ -2193,7 +2327,7 @@ en:{gAge:a=>a+' · Meanwhile',karmaW:'Karma',rar:['Common','Rare','Legendary','A
 };
 const locC=(c,e)=>({...c,n:e.n,end:e.end,pop:e.pop,intro:e.intro,st:c.st.map((x,i)=>[e.st[i],x[1]]),
  ev:c.ev.map((v,i)=>({...v,a:e.ev[i][0],t:e.ev[i][1],c:v.c&&v.c.map((o,j)=>({...o,t:e.ev[i][2][j][0],r:e.ev[i][2][j][1]}))})),
- d:c.d.map((x,i)=>({...x,t:e.d[i][0],ep:e.d[i][1]}))});
+ d:c.d.map((x,i)=>x.x2?{...x,t:x.t2[1],ep:x.ep2[1]}:({...x,t:e.d[i][0],ep:e.d[i][1]}))});
 let lang='zh',C=CZ;
 const tx=k=>T[lang][k];
 
@@ -2254,6 +2388,8 @@ const art=id=>`<svg viewBox="0 0 120 120" aria-hidden="true">${ART[id]||''}</svg
 const KEY='zsb-v1';
 let S={karma:0,lives:0,seen:{},last:null,nx:null};
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v)S=Object.assign(S,v)}catch(e){}
+// 旧存档没有结局收集记录：从保存的几世里补上
+if(!S.ends){S.ends={};for(const [id,v] of Object.entries(S.hist||{}))(Array.isArray(v)?v:[v]).forEach(h=>{if(h&&h.d!=null){const a=S.ends[id]=S.ends[id]||[];if(!a.includes(h.d))a.push(h.d)}})}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let L=null; // 当前这辈子
 try{lang=localStorage.getItem('zsb-lang')||(/^zh/i.test(navigator.language)?'zh':'en')}catch(e){lang=/^zh/i.test(navigator.language)?'zh':'en'}
@@ -2401,15 +2537,17 @@ function cont(){$('act').innerHTML=`<button class="btn" id="nxt">${L.i>=L.seq.le
 function die(){
   sfx.death();
   const c=L.c;
-  const d=c.d.find(x=>!x.w||(x.w[1]=='>'?L.s[x.w[0]]>x.w[2]:L.s[x.w[0]]<x.w[2]));
+  // 先判定新结局（隐藏结局在前），都不满足再判定原来的；req 要求在某个原事件上选过某个选项
+  const ok=x=>(!x.req||x.req.every(([i,j])=>{const p=L.refs.indexOf(i);return p>=0&&L.ch[p]===j}))&&(!x.w||(Array.isArray(x.w[0])?x.w:[x.w]).every(([i,op,v])=>op=='>'?L.s[i]>v:L.s[i]<v));
+  const d=c.d.filter(x=>x.x2).find(ok)||c.d.filter(x=>!x.x2).find(ok)||c.d[c.d.length-1];
   const k=d.k+Math.round(Math.random()*6-3)+(L.kb||0);
-  S.karma+=k;S.lives++;S.lid=c.id;S.ld=c.d.indexOf(d);delete S.last;S.nx=d.nx||null;
+  S.karma+=k;S.lives++;S.lid=c.id;S.ld=c.d.indexOf(d);delete S.last;{const E=(S.ends=S.ends||{}),a=E[c.id]=E[c.id]||[];if(!a.includes(S.ld))a.push(S.ld)}S.nx=d.nx||null;
   {const H=(S.hist=S.hist||{}),a=hl(c.id);a.unshift({ch:L.ch,d:S.ld,k,s:L.s.slice(),no:S.lives,ev:L.refs,pv:L.pv});H[c.id]=a.slice(0,5);}save();
   $('act').innerHTML='';
   showDeath(c,d,k);
 }
 function showDeath(c,d,k){
-  $('box').innerHTML=`<div class="tomb"><div class="rip">${tx('rip')}</div><div class="art">${art(c.id)}</div><h2>${c.n}</h2><q>${d.ep}</q></div>
+  $('box').innerHTML=`${d.hid?`<p class="hidtag"><span class="stamp r3">${tx('hidTag')}</span></p>`:''}<div class="tomb"><div class="rip">${tx('rip')}</div><div class="art">${art(c.id)}</div><h2>${c.n}</h2><q>${d.ep}</q></div>
   <dl class="dl"><dt>${tx('lived')}</dt><dd>${c.end}</dd><dt>${tx('cause')}</dt><dd>${d.t}</dd><dt>${tx('kThis')}</dt><dd class="karma" style="color:${k<0?'#c8102e':'#0a7a3f'}">${k>0?'+':''}${k}</dd><dt>${tx('kAll')}</dt><dd>${S.karma}${tx('kNote')}</dd></dl>
   ${d.nx?`<p class="fate">${tx('whiff')}</p>`:''}
   <div class="row"><button class="btn" id="again">${tx('again')}</button><button class="btn ghost" id="copy">${tx('copy')}</button><button class="btn ghost" id="dex2">${tx('dexS')}</button></div>
@@ -2476,7 +2614,7 @@ async function makeCard(c,d,k){
   if(XMAS)cWreath(x,W/2,artC,160);
   const img=await loadArt(c.id);if(img)x.drawImage(img,W/2-130,artC-130,260,260);
   x.fillStyle='#3a2a2e';x.font=`66px ${TF}`;nameL.forEach((l,i)=>x.fillText(l,W/2,nameY+i*76));
-  x.font=`800 32px ${BF}`;const rt=tx('rar')[c.r],pw=x.measureText(rt).width+48;
+  x.font=`800 32px ${BF}`;const rt=tx('rar')[c.r]+(d.hid?' · '+tx('hidTag'):''),pw=x.measureText(rt).width+48;
   x.strokeStyle=RC;x.lineWidth=5;rrect(x,W/2-pw/2,pillY,pw,56,14);x.stroke();x.fillStyle=RC;x.fillText(rt,W/2,pillY+29);
   x.fillStyle='#c2335b';x.font=`52px ${TF}`;epL.forEach((l,i)=>x.fillText(l,W/2,epY+i*66));
   x.strokeStyle='#efe2cf';x.lineWidth=3;x.beginPath();x.moveTo(inX,rowsY-20);x.lineTo(cardX+cardW-60,rowsY-20);x.stroke();
@@ -2534,10 +2672,13 @@ function life(id,ix=0){
     const seq=h.ev?evList(c,h.ev,h.pv):c.ev;
     const picks=seq.map((e,i)=>e.c&&h.ch[i]!=null?`<li><span class="age">${e.a}</span><p>${e.t}</p><b>${tx('chose')}${e.c[h.ch[i]].t}</b><p class="r2">${e.c[h.ch[i]].r}</p></li>`:'').join('');
     const m=h.ch.filter(x=>x!=null).length;
+    const got=(S.ends&&S.ends[id])||[];
+    const endsL=c.d.map((x,i)=>`<li class="${got.includes(i)?'':'unk'}">${got.includes(i)?(x.hid?`<span class="stamp r3 mini">${tx('hidTag')}</span>`:'')+x.t:tx(x.hid?'unkHid':'unk')}</li>`).join('');
     body=`<p class="lsum">${tx('sum')(c.n,c.end,m,d.t)}</p>
     <h3>${tx('choicesH')}</h3><ol class="picks">${picks}</ol>
     <h3>${tx('finalH')}</h3><div class="bars lb">${c.st.map(([n],i)=>`<div class="bar">${n}<em>${h.s[i]}</em><div><span style="width:${h.s[i]}%"></span></div></div>`).join('')}</div>
     <div class="tomb mini"><div class="rip">${tx('rip')}</div><q>${d.ep}</q></div>
+    <h3>${tx('endsH')(got.length,c.d.length)}</h3><ul class="endl">${endsL}</ul>
     <dl class="dl"><dt>${tx('lived')}</dt><dd>${c.end}</dd><dt>${tx('cause')}</dt><dd>${d.t}</dd><dt>${tx('kThis')}</dt><dd class="karma" style="color:${h.k<0?'#c8102e':'#0a7a3f'}">${h.k>0?'+':''}${h.k}</dd></dl>`;
   }
   const chips=all.length>1?`<div class="chips" role="group">${all.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===ix}">${tx('chip')(x.no,x.k)}</button>`).join('')}</div><p class="pop" style="margin:4px 0 0">${tx('keep5')}</p>`:'';
