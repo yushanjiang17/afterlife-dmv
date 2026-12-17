@@ -1,6 +1,6 @@
 # 命中注定 · Reincarnation Slots
 
-一个荒诞的转世投胎网页小游戏，手机竖屏友好。拉下老虎机拉杆，三个转轴停在同一个生物上，你就转世成臭袜子、屁、萨卡班甲鱼、尼斯湖水怪、远古巨龙、一个没人回的"在吗"等 41 种离谱生物，经历一生、做出选择，最后拿到死因、墓志铭和功德。
+一个荒诞的转世投胎网页小游戏，手机竖屏友好。拉下老虎机拉杆，三个转轴停在同一个生物上，你就转世成臭袜子、屁、萨卡班甲鱼、尼斯湖水怪、远古巨龙、一个没人回的"在吗"等 41 种离谱生物，经历一生、做出选择，最后拿到结局、墓志铭和功德。
 
 An absurd reincarnation game for your phone. Pull the slot machine lever, hit the jackpot, and get reborn as a smelly sock, a fart, the Loch Ness Monster, a "hey u up?" text that never got a reply, and 37 other things. Make choices, die, collect epitaphs and karma.
 
