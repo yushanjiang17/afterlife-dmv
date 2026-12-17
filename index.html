@@ -2655,11 +2655,12 @@ function showDeath(c,d,k){
   <div class="row"><button class="btn ghost" id="copy">${tx('copy')}</button><button class="btn ghost" id="dex2">${tx('dexS')}</button></div>
   <p class="toast" id="toast"></p>`;
   $('veil').classList.add('on');$('box').scrollTop=0;
+  if(d.hid||d.story)setTimeout(sfx.secret,700);
   // 喝汤：忘掉这一世，正在进行的连续剧中断
   $('again').onclick=()=>{S.mem=null;S.fnx=null;S.story=S.story||{};for(const st of STORY)S.story[st.id]=0;save();home()};
   // 倒掉汤：下一世带着记忆；如果正好是连续剧的下一步，下一世一定会转到它
   $('pour').onclick=()=>{
-    S.karma-=3;S.mem={id:c.id};S.fnx=null;S.story=S.story||{};
+    sfx.pour();S.karma-=3;S.mem={id:c.id};S.fnx=null;S.story=S.story||{};
     for(const st of STORY){const p=S.story[st.id]||0;
       if(!d.story&&st.steps[p]===c.id&&p<st.steps.length-1){S.story[st.id]=p+1;S.fnx=st.steps[p+1]}
       else if(!d.story&&st.steps[0]===c.id){S.story[st.id]=1;S.fnx=st.steps[1]}
@@ -2929,8 +2930,8 @@ $('born2').onclick=()=>{const c=O.c;S.seen[c.id]=(S.seen[c.id]||0)+1;save();O=nu
 $('oback').onclick=()=>{O=null;home()};
 
 
-// ============ 音效：Kenney.nl 的 CC0 素材 + 代码合成 ============
-const SFX={},SFX_FILES=['win0','win1','win2','win3','death','coin1','coin2','coin3','stop','card'];
+// ============ 音效：Case Portman Audio《Cute & Cozy UI SFX Pack》+ 代码合成（拉杆和转轴的咔嗒声）============
+const SFX={},SFX_FILES=['win0','win1','win2','win3','death','coin1','coin2','coin3','stop','card','tap','secret','pour'];
 // 声音默认关闭：手机浏览器要玩家亲手点一下才肯出声，所以每次进来都从静音开始，点喇叭打开
 let AC=null,muted=true,tkr=0;
 function audioOn(){
@@ -2970,12 +2971,14 @@ const sfx={
   ratchet:()=>{tone(1500,.03,'square',.05);noise(.02,.08,3500)},
   lever:()=>{noise(.07,.2,600);tone(190,.14,'triangle',.28,0,80)},
   tick:()=>noise(.018,.07,2800),
-  stop:()=>{if(!play('stop',.9))tone(240,.08,'triangle',.25,0,120)},
-  tap:()=>tone(720,.06,'sine',.09,0,980),
-  win:r=>{if(!play('win'+r,.75))[523,659,784,1047].slice(0,r+1).forEach((f,i)=>tone(f,.16,'square',.07,i*.1))},
-  coins:n=>{for(let i=0;i<n;i++)play('coin'+(1+i%3),.4,.9+Math.random()*.35,.12+i*.07)},
-  death:()=>{if(!play('death',.6))[392,370,349,294].forEach((f,i)=>tone(f,.35,'triangle',.12,i*.32))},
-  card:()=>{if(!play('card',.8))noise(.18,.12,1500)}
+  stop:()=>{if(!play('stop',.55,.95+Math.random()*.1))tone(240,.08,'triangle',.25,0,120)},
+  tap:()=>{if(!play('tap',.45))tone(720,.06,'sine',.09,0,980)},
+  secret:()=>play('secret',.7),
+  pour:()=>play('pour',.6),
+  win:r=>{if(!play('win'+r,.6))[523,659,784,1047].slice(0,r+1).forEach((f,i)=>tone(f,.16,'square',.07,i*.1))},
+  coins:n=>{for(let i=0;i<n;i++)play('coin'+(1+i%3),.3,.9+Math.random()*.35,.12+i*.07)},
+  death:()=>{if(!play('death',.55))[392,370,349,294].forEach((f,i)=>tone(f,.35,'triangle',.12,i*.32))},
+  card:()=>{if(!play('card',.6))noise(.18,.12,1500)}
 };
 
 // ============ 圣诞背景音乐：8-bit《Jingle Bells》（曲子是公共领域），代码合成 ============
