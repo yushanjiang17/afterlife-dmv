@@ -2694,7 +2694,7 @@ function cWreath(x,X,Y,R){x.strokeStyle='#2a6b3b';x.lineWidth=26;x.beginPath();x
   [0.3,1.1,1.9,2.7,3.5,4.3,5.1,5.9].forEach(a=>{cBerry(x,X+Math.cos(a)*(R+6),Y+Math.sin(a)*(R+6),8);cBerry(x,X+Math.cos(a+.12)*(R-8),Y+Math.sin(a+.12)*(R-8),7)})}
 
 // ============ 分享卡片 ============
-const GAME_URL='https://yushanjiang17.github.io/afterlife-dmv/';
+const GAME_URL='https://reincarnate.lol/';
 function wrapLines(x,text,maxW){
   const parts=lang==='en'?text.split(/(\s+)/):[...text],out=[];let cur='';
   for(const p of parts){const t=cur+p;if(x.measureText(t).width>maxW&&cur.trim()&&!/^[。，、」』）！？；：…,.!?”]/.test(p)){out.push(cur.trim());cur=p.trimStart()}else cur=t}
