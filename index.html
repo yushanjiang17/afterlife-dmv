@@ -2645,7 +2645,7 @@ function lifeReport(c,s){
 function showDeath(c,d,k){
   const tease=STORY.some(st=>{const p=(S.story||{})[st.id]||0;return st.steps[p]===c.id&&p<st.steps.length-1||st.steps[0]===c.id});
   $('box').innerHTML=`${d.hid||d.story?`<p class="hidtag"><span class="stamp r3">${tx(d.story?'storyEnd':'hidTag')}</span></p>`:''}<div class="tomb"><div class="rip">${tx('rip')}</div><div class="art">${art(c.id)}</div><h2>${c.n}</h2><q>${d.ep}</q></div>
-  ${L&&L.rpt?`<h3 class="rptH">${tx('rptH')}</h3><div class="bars lb">${c.st.map(([n],i)=>`<div class="bar">${n}<em>${L.rpt.s[i]}</em><div><span style="width:${L.rpt.s[i]}%"></span></div></div>`).join('')}</div><p class="rpt">${L.rpt.t}</p>`:''}
+  ${L&&L.rpt?`<h3 class="rptH">${tx('rptH')}</h3><dl class="dl">${c.st.map(([n],i)=>`<dt>${n}</dt><dd>${L.rpt.s[i]}/100</dd>`).join('')}</dl><p class="rpt">${L.rpt.t}</p>`:''}
   <dl class="dl"><dt>${tx('lived')}</dt><dd>${c.end}</dd><dt>${tx('cause')}</dt><dd>${d.t}</dd><dt>${tx('kThis')}</dt><dd class="karma" style="color:${k<0?'#c8102e':'#0a7a3f'}">${k>0?'+':''}${k}</dd><dt>${tx('kAll')}</dt><dd>${S.karma}${tx('kNote')}</dd></dl>
   ${d.nx?`<p class="fate">${tx('whiff')}</p>`:''}${tease?`<p class="fate">${tx('storyTease')}</p>`:''}
   <div class="soup"><p>${tx('soupQ')}</p><div class="row"><button class="btn" id="again">${tx('drink')}</button><button class="btn ghost" id="pour">${tx('pour')}</button></div></div>
@@ -2708,7 +2708,7 @@ async function makeCard(c,d,k){
   x.font=`52px ${TF}`;const epL=wrapLines(x,q[0]+d.ep+q[1],cardW-140);
   x.font=`700 34px ${BF}`;const causeL=wrapLines(x,d.t,valW),livedL=wrapLines(x,c.end,valW),R=L&&L.rpt,rptL=R?wrapLines(x,R.t,cardW-120):[];
   const XO=XMAS?46:0,top=230,artC=top+190+XO,nameY=artC+215,pillY=nameY+nameL.length*76+6,epY=pillY+100,rowsY=epY+epL.length*66+40;
-  const cardH=rowsY-top+(livedL.length+causeL.length+1)*48+3*22+50+(R?3*70+rptL.length*48+40:0),H=top+cardH+330+(XMAS?50:0);
+  const cardH=rowsY-top+(livedL.length+causeL.length+1)*48+3*22+50+(R?3*70+rptL.length*48+30:0),H=top+cardH+330+(XMAS?50:0);
   cv.width=W;cv.height=H;
   x.fillStyle='#fbf3e6';x.fillRect(0,0,W,H);
   x.fillStyle='#ef4b5f';x.fillRect(0,0,W,300);
@@ -2729,8 +2729,7 @@ async function makeCard(c,d,k){
   x.textAlign='left';x.textBaseline='top';let y=rowsY;
   const row=(label,lines,color)=>{x.font=`32px ${BF}`;x.fillStyle='#8a7478';x.fillText(label,inX,y+2);x.font=`700 34px ${BF}`;x.fillStyle=color||'#3a2a2e';lines.forEach((l,i)=>x.fillText(l,valX,y+i*48));y+=lines.length*48+22};
   row(tx('lived'),livedL);row(tx('cause'),causeL);row(tx('kThis'),[(k>0?'+':'')+k],k<0?'#c8102e':'#0a7a3f');
-  if(R){y+=6;c.st.forEach(([n],i)=>{const v=R.s[i];x.font=`32px ${BF}`;x.fillStyle='#8a7478';x.fillText(n,inX,y);x.font=`700 32px ${BF}`;x.fillStyle='#3a2a2e';x.textAlign='right';x.fillText(v+'/100',cardX+cardW-60,y);x.textAlign='left';
-    x.fillStyle='#efe2cf';rrect(x,inX,y+42,cardX+cardW-60-inX,14,7);x.fill();x.fillStyle=RC;if(v>0){rrect(x,inX,y+42,(cardX+cardW-60-inX)*v/100,14,7);x.fill()}y+=70});
+  if(R){c.st.forEach(([n],i)=>row(n,[R.s[i]+'/100']));
     y+=10;x.font=`700 34px ${BF}`;x.fillStyle='#c2335b';rptL.forEach((l,i)=>x.fillText(l,inX,y+i*48))}
   // 底部：二维码 + 链接
   const fy=top+cardH+60;let tx0=W/2,align='center';
