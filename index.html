@@ -2342,14 +2342,14 @@ button:['你对时间有一种奇怪的感觉，总觉得自己活反了。','Ti
 dost:['你一有钱就想去赌一把，一欠债就想写小说。','Money makes you want to gamble. Debt makes you want to write a novel.'],
 btn5:['看到红色的按钮，你的手会发抖。','Red buttons make your hands shake.']
 };
-const MEMT=['你偷偷倒掉了孟婆汤，所以你还记得：上辈子你是{prev}。','You poured out the forgetting soup, so you still remember: last life, you were {prev}. '];
+const MEMT=['你偷偷倒掉了孟婆汤，所以你还记得：上辈子你是{prev}。','You poured out your Lethe water, so you still remember: last life, you were {prev}. '];
 const MEMC=[['顺从本能','Give in to instinct','身体比脑子先动了。周围的人都看呆了。','Your body moved before your brain did. Everyone stared.',-1],
  ['克制住','Resist it','你忍住了。这辈子，你想换个活法。','You hold back. This life, you want to try something new.',1]];
 // STORY：投胎连续剧。按顺序投胎成这三种生物，每次死后都倒掉孟婆汤，第三世会迎来连续剧结局。
 // beat[i] 是第 i 世开头插进来的剧情（第 0 世没有）
 const STORY=[
  {id:'time',n:['时间的尽头','The End of Time'],steps:['button','btn5','bh'],beat:[null,
-  ['在虚空里，你想起来了：你没喝孟婆汤，上辈子是倒着活的。你决定这一次也倒着数。也许倒着数，5 亿年就只是一眨眼。','In the void, it comes back to you: you skipped the soup, and your last life ran backwards. So you decide to count this one backwards too. Maybe that way, 500 million years is just a blink.'],
+  ['在虚空里，你想起来了：你没喝孟婆汤，上辈子是倒着活的。你决定这一次也倒着数。也许倒着数，5 亿年就只是一眨眼。','In the void, it comes back to you: you poured out the Lethe water, and your last life ran backwards. So you decide to count this one backwards too. Maybe that way, 500 million years is just a blink.'],
   ['出生的那一刻，你全想起来了：你倒着活过一辈子，又在虚空里待过 5 亿年。现在你成了一个黑洞，连时间都逃不出你的引力。','The moment you’re born, it all comes back: one life lived backwards, then 500 million years in the void. Now you’re a black hole, and not even time can escape you.']],
   end:{t:['在宇宙的最后一刻，你吞下了时间本身。时间开始倒流，你又变回了一个 80 岁的婴儿。护士把你抱起来，你问："我的假牙呢？"','At the end of the universe, you swallowed time itself. It started running backwards, and you were an 80-year-old newborn again. The nurse lifted you up. You asked, “Where are my dentures?”'],
    ep:['时间是一个圆，它刚走完一圈。','Time is a circle. It just finished one lap.'],k:50,nx:'button'}},
@@ -2381,7 +2381,7 @@ zh:{memAge:'前世记忆',soupQ:'孟婆递来一碗汤。喝了，就会忘掉�
  sum:(n,e,m,t)=>`你作为${n}，活到了${e}。这一生你做了 ${m} 个选择，最后${t}。`,
  share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，死因：${t}。墓志铭：「${ep}」——命中注定`,
  copy:'分享卡片',cardSub:'我的上辈子',cardCta:'扫码转转你的下一世',cardTitle:'你的转世卡片',shareBtn:'分享',linkBtn:'复制链接',backBtn:'返回',making:'正在生成卡片……',saveHint:'长按图片保存，或者截图发给朋友',shareHint:'点「分享」发给朋友，也可以长按图片保存'},
-en:{memAge:'Past-life memory',soupQ:'The DMV clerk slides you a cup of forgetting soup. Drink it, and this life is gone.',drink:'Drink it and move on',pour:'Secretly pour it out (−3 karma)',storyTease:'Something tells you this story isn’t over yet…',storyEnd:'Story ending',unkStory:'??? (story ending)',storyH:'Multi-life stories',storyHint:'Pour out the soup after you die and carry your memories into the next life. You might start a story.',storyProg:(n,m)=>`${n}/${m} lives`,storyDone:'Complete',gAge:a=>a+' · Meanwhile',karmaW:'Karma',hidTag:'Secret ending',endsH:(n,m)=>`Endings found ${n}/${m}`,unk:'???',unkHid:'??? (secret ending)',rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'Reincarnation Slots',dex:'Past Lives',fine:'All statistics made up by the DMV.',
+en:{memAge:'Past-life memory',soupQ:'The clerk hands you a paper cup from the water cooler. The label says “LETHE.”',drink:'Drink it and move on',pour:'Pour it out (−3 karma)',storyTease:'Something tells you this story isn’t over yet…',storyEnd:'Story ending',unkStory:'??? (story ending)',storyH:'Multi-life stories',storyHint:'Pour out the Lethe water after you die and carry your memories into the next life. You might start a story.',storyProg:(n,m)=>`${n}/${m} lives`,storyDone:'Complete',gAge:a=>a+' · Meanwhile',karmaW:'Karma',hidTag:'Secret ending',endsH:(n,m)=>`Endings found ${n}/${m}`,unk:'???',unkHid:'??? (secret ending)',rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'Reincarnation Slots',dex:'Past Lives',fine:'All statistics made up by the DMV.',
  none:'You just died. Don’t worry, the window’s still open.',last:(n,t)=>`Last life: ${n}. ${t.replace(/[.!]$/,'')}.`,
  pills:(l,k,n)=>`<span class="pill">Lives <b>${l}</b></span><span class="pill">Karma <b>${k}</b></span><span class="pill">Unlocked <b>${n}</b></span>`,
  reborn:'You’ve been reborn as',fate:'Fate: the way you died sent you here',born:'Get born',birth:'Birth',meta:(r,n)=>`${r} · Life #${n}`,
@@ -2391,7 +2391,7 @@ en:{memAge:'Past-life memory',soupQ:'The DMV clerk slides you a cup of forgettin
  lifeNo:n=>`Your life #${n}`,noHist:'This life happened before records were kept. Only the name survived.',choicesH:'Your choices',finalH:'Final stats',backDex:'Back to Past Lives',chip:(n,k)=>`#${n} · ${k>0?'+':''}${k}`,keep5:'The last 5 lives of each are kept',hint:'Tap an unlocked life to see how it went',
  pick:'Pick a booster pack to open',xmasLine:'Merry Christmas. See you in your next life.',soundOn:'Sound on',soundOff:'Sound off',slotHint:'Drag the lever down to spin your next life',pull:'Pull!',tearHere:'⟵ Tear along the line ⟶',packTitle:'Next Life Booster',packSub:'Contains 1 life · No refunds',packBack:['Ingredients: 87% fate, 13% chaos.','The DMV is not responsible for your next life. No returns once opened.','Store your soul in a cool, dry place.'],
  tearHint:'Swipe across the dotted line to tear it open · Drag sideways to flip',flipHint:'Swipe or tap to flip over your next life',fateShort:'Fate',oback:'← Pick another',
- sum:(n,e,m,t)=>`As ${n.replace(/^(A|An|The) /,s=>s.toLowerCase())}, you lived to ${e} and made ${m} choices along the way. How it ended: ${t.replace(/[.!]$/,'')}.`,
+ sum:(n,e,m,t)=>`As ${n}, you lived to ${e} and made ${m} choices along the way. How it ended: ${t.replace(/[.!]$/,'')}.`,
  share:(n,e,t,ep)=>`In my past life I was ${n}. Lived to ${e}. Cause of death: ${t}. Epitaph: “${ep}” — Reincarnation Slots`,
  copy:'Share card',cardSub:'My past life',cardCta:'Scan to spin your next life',cardTitle:'Your reincarnation card',shareBtn:'Share',linkBtn:'Copy link',backBtn:'Back',making:'Making your card…',saveHint:'Long-press the image to save it, or take a screenshot.',shareHint:'Tap Share to send it, or long-press the image to save it.'}
 };
@@ -2540,7 +2540,9 @@ function rollEvents(c,pv){
   if(pool.length)refs.splice(1+Math.floor(Math.random()*(refs.length-1)),0,'g'+pool[Math.floor(Math.random()*pool.length)]);
   return refs;
 }
-const lowName=n=>lang==='en'?n.replace(/^Someone Who Pressed/,'someone who pressed').replace(/^(A|An|The) /,s=>s.toLowerCase()):n;
+// 英文名字放在句子中间时用的写法（专有名词保留大写）
+const MIDN={sock:'a smelly sock',aard:'a South African aardvark',sun:'a bottle of sunscreen',roach:'a cockroach',saca:'a Sacabambaspis',fart:'a fart',nessie:'the Loch Ness Monster',astartes:'a Space Marine',leg:'a drumstick doomed to wander',latte:'a Starbucks tiramisu latte',corn:'an ear of corn',de:'an international student in Germany',bacteria:'a bacterium',dragon:'an ancient dragon',moto:'a pink motorcycle',clone:'a clone',alien:'an alien',bot:'a transforming car-robot',lol:'a League of Legends pro',zhi:'a hemorrhoid',human:'a human',sunset:'a 4:30 p.m. West Coast winter sunset',vs:'a pair of Victoria’s Secret panties',epee:'an épée',wipe:'a makeup wipe',golden:'a golden retriever',xeno:'a xenomorph',tp:'the last sheet of toilet paper',zaima:'a “hey u up?” text that never got a reply',capy:'a capybara',bug:'a software bug',bh:'a black hole',lsf:'a bowl of luosifen',monday:'8:59 a.m. on a Monday',xc:'a sprig of cilantro',pigeon:'a pigeon',npc:'an NPC',screw:'the extra IKEA screw',button:'Benjamin Button',dost:'Fyodor Dostoevsky',btn5:'someone who pressed the 500-million-year button'};
+const lowName=n=>{if(lang!=='en')return n;const c=C.find(x=>x.n===n);return c&&MIDN[c.id]||n.replace(/^(A|An|The) /,s=>s.toLowerCase())};
 // 把事件顺序变成当前语言的事件列表
 function evList(c,refs,pv){
   const li=lang==='en'?1:0,pc=pv&&byId(pv);
@@ -2773,7 +2775,7 @@ function life(id,ix=0){
     const m=h.ch.filter(x=>x!=null).length;
     const got=(S.ends&&S.ends[id])||[];
     const endsL=c.d.map((x,i)=>`<li class="${got.includes(i)?'':'unk'}">${got.includes(i)?(x.hid||x.story?`<span class="stamp r3 mini">${tx(x.story?'storyEnd':'hidTag')}</span>`:'')+x.t:tx(x.story?'unkStory':x.hid?'unkHid':'unk')}</li>`).join('');
-    body=`<p class="lsum">${tx('sum')(c.n,c.end,m,d.t)}</p>
+    body=`<p class="lsum">${tx('sum')(lowName(c.n),c.end,m,d.t)}</p>
     <h3>${tx('choicesH')}</h3><ol class="picks">${picks}</ol>
     <h3>${tx('finalH')}</h3><div class="bars lb">${c.st.map(([n],i)=>`<div class="bar">${n}<em>${h.s[i]}</em><div><span style="width:${h.s[i]}%"></span></div></div>`).join('')}</div>
     <div class="tomb mini"><div class="rip">${tx('rip')}</div><q>${d.ep}</q></div>
