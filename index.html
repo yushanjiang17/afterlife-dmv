@@ -150,6 +150,8 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 .endl li{background:var(--bar);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:700}
 .endl li.unk{color:var(--mute);font-weight:400;letter-spacing:.05em}
 .stamp.mini{font-size:12px;padding:0 6px;border-width:2px;margin-right:6px;transform:rotate(-3deg)}
+.soup{background:var(--bar);border-radius:16px;padding:12px 14px 4px;margin:14px 0 4px}.soup p{margin:0 0 4px;font-weight:700}
+.stories li{display:flex;justify-content:space-between;gap:10px;align-items:center}.stories small{color:var(--mute);font-weight:700;white-space:nowrap}
 .hidtag{margin:0 0 6px;text-align:center}.hidtag .stamp{font-size:18px;animation:pop .5s ease-out both}
 .picks .age{font-size:13px;color:var(--mute);font-weight:700}
 .picks p{margin:2px 0}.picks b{display:block;margin-top:6px}.picks .r2{color:var(--mute);font-size:15px}
@@ -2295,10 +2297,78 @@ btn5:[
  {w:[[0,'>',55],[2,'<',40]],t:['出来以后，你对时间完全没了概念，每天都觉得只过了一秒。你成了全世界最有耐心的人，开了一家代排队公司','Afterward, you lost all sense of time. Every day felt like a second. As the most patient person alive, you started a professional line-waiting business.'],ep:['5 亿年都等过了，排个队算什么。','After 500 million years, a line is nothing.'],k:20}]
 };
 for(const c of CZ)(END2[c.id]||[]).forEach(x=>c.d.push({...x,x2:1,t:x.t[0],ep:x.ep[0],t2:x.t,ep2:x.ep}));
+// ============ 几辈子之间的联动 ============
+// MEM：倒掉孟婆汤以后，下一世会带着上一世的一个习惯
+const MEM={
+sock:['你看到洗衣机就会发抖，而且总觉得自己少了另一半。','Washing machines make you shudder, and you always feel like you’re missing your other half.'],
+aard:['你一生气，脸就会自动变成一张表情包。','Whenever you get annoyed, your face turns into a reaction image on its own.'],
+sun:['一出太阳，你就有一种强烈的冲动，想提醒所有人涂后背。','Every time the sun comes out, you feel an urgent need to remind everyone about their backs.'],
+roach:['听到拖鞋落地的声音，你会本能地向左翻滚。','At the sound of a slipper hitting the floor, you instinctively roll left.'],
+saca:['你的嘴总是不自觉地张成一个小小的"o"。','Your mouth keeps falling open into a small, surprised “o.”'],
+fart:['你特别害怕电梯，尤其是人多的电梯。','You are deeply afraid of elevators. Crowded ones especially.'],
+nessie:['每次有人举起手机，你都想躲到水底下去。','Whenever someone raises a phone, you want to dive underwater.'],
+astartes:['你会在毫无必要的时候大喊"为了帝皇"。','You yell “For the Emperor!” at entirely inappropriate times.'],
+leg:['闻到炸鸡的味道，你会突然很想家，但说不清家在哪。','The smell of fried chicken makes you homesick for somewhere you can’t name.'],
+latte:['每当有人举起手机拍东西，你都会下意识地找自己最好看的角度。','Whenever someone raises a camera, you instinctively find your best angle.'],
+corn:['你经常思考活着有没有意义，然后想吃爆米花。','You often wonder whether life has meaning, and then crave popcorn.'],
+de:['你会认真地把垃圾分成 6 类，没有人教过你。','You sort your trash into six categories. Nobody taught you this.'],
+bacteria:['你总觉得自己不止一个，而且对酒精喷雾有说不出的恐惧。','You feel like there’s more than one of you, and hand sanitizer fills you with dread.'],
+dragon:['你喜欢收集亮晶晶的东西，堆成一堆，然后睡在上面。','You collect shiny things, pile them up, and sleep on them.'],
+moto:['你莫名其妙地喜欢粉色，一听到发动机的声音就心跳加速。','You inexplicably love pink, and engine noise makes your heart race.'],
+clone:['你看到长得一样的东西，就想给它们每一个起不同的名字。','Whenever you see identical things, you want to give each one a different name.'],
+alien:['你吃什么都觉得不够辣，还总想抬头看星星。','Nothing is ever spicy enough, and you keep looking up at the stars.'],
+bot:['你时不时会发出"咔咔咔"的声音，自己都不知道为什么。','You keep making little click-click-click noises. You don’t know why.'],
+lol:['你的手指会不自觉地在桌上按 Q、W、E、R。','Your fingers keep tapping Q, W, E, R on any surface.'],
+zhi:['你一坐久了就浑身不自在，对麻辣火锅又爱又怕。','You can’t sit still for long, and spicy hot pot fills you with both love and fear.'],
+human:['你偶尔会想起房贷、体检报告和周一，然后叹一口气。','Sometimes you remember mortgages, checkups, and Mondays, and you sigh.'],
+sunset:['每天下午四点半，你都会莫名其妙地有点难过。','Every day at 4:30 p.m., you feel a little sad for no reason.'],
+vs:['你对一切太紧的东西都有本能的抗拒。','You have an instinctive aversion to anything too tight.'],
+epee:['你的站姿特别优雅，而且一看到门缝，就想把自己夹进去掰直。','Your posture is impeccably elegant, and door jambs make you want to straighten yourself in them.'],
+wipe:['看到妆很浓的人，你就想温柔地帮她擦掉。','When you see someone in heavy makeup, you want to gently wipe it off.'],
+golden:['你看到网球就控制不住自己，而且你很确定自己是个好孩子。','You cannot control yourself around tennis balls, and you’re pretty sure you’re a good boy.'],
+xeno:['你特别喜欢待在管道和通风口附近，看到猫会觉得很亲切。','You love hanging around vents and pipes, and cats feel like old friends.'],
+tp:['你总是习惯性地在每个卫生间多备几卷纸。','You compulsively stock extra toilet paper in every bathroom.'],
+zaima:['你发消息前会删删改改很多遍，最后只发两个字。','You rewrite every message a dozen times, then send two words.'],
+capy:['你遇到什么事都特别淡定，头上放个东西也不会掉。','Nothing fazes you, and you can balance things on your head.'],
+bug:['你总觉得事情会在最关键的时候出问题，而且通常是对的。','You always expect things to break at the worst possible moment. You’re usually right.'],
+bh:['你总想把身边的东西都吸到自己这边来，而且有点怕黑。','You keep pulling things toward you, and you’re a little afraid of the dark.'],
+lsf:['闻到酸笋的味道，你的眼眶会湿。','The smell of pickled bamboo shoots makes your eyes well up.'],
+monday:['每到周一早上，你都有一种说不清的愧疚。','Every Monday morning, you feel a guilt you can’t explain.'],
+xc:['你特别在意别人喜不喜欢你，被挑出来的时候会很受伤。','You care deeply whether people like you, and being picked out really hurts.'],
+pigeon:['看到吃面包的老奶奶，你就想凑过去。','Whenever you see a grandma with bread, you drift toward her.'],
+npc:['你总觉得自己只有一句台词，还会对路过的人说"欢迎"。','You feel like you only have one line, and you keep saying “Welcome!” to strangers.'],
+screw:['你总觉得自己是多余的，但又说不出哪里多余。','You always feel extra, but you can’t say why.'],
+button:['你对时间有一种奇怪的感觉，总觉得自己活反了。','Time feels strange to you, like you’re living it backwards.'],
+dost:['你一有钱就想去赌一把，一欠债就想写小说。','Money makes you want to gamble. Debt makes you want to write a novel.'],
+btn5:['看到红色的按钮，你的手会发抖。','Red buttons make your hands shake.']
+};
+const MEMT=['你偷偷倒掉了孟婆汤，所以你还记得：上辈子你是{prev}。','You poured out the forgetting soup, so you still remember: last life, you were {prev}. '];
+const MEMC=[['顺从本能','Give in to instinct','身体比脑子先动了。周围的人都看呆了。','Your body moved before your brain did. Everyone stared.',-1],
+ ['克制住','Resist it','你忍住了。这辈子，你想换个活法。','You hold back. This life, you want to try something new.',1]];
+// STORY：投胎连续剧。按顺序投胎成这三种生物，每次死后都倒掉孟婆汤，第三世会迎来连续剧结局。
+// beat[i] 是第 i 世开头插进来的剧情（第 0 世没有）
+const STORY=[
+ {id:'time',n:['时间的尽头','The End of Time'],steps:['button','btn5','bh'],beat:[null,
+  ['在虚空里，你想起来了：你没喝孟婆汤，上辈子是倒着活的。你决定这一次也倒着数。也许倒着数，5 亿年就只是一眨眼。','In the void, it comes back to you: you skipped the soup, and your last life ran backwards. So you decide to count this one backwards too. Maybe that way, 500 million years is just a blink.'],
+  ['出生的那一刻，你全想起来了：你倒着活过一辈子，又在虚空里待过 5 亿年。现在你成了一个黑洞，连时间都逃不出你的引力。','The moment you’re born, it all comes back: one life lived backwards, then 500 million years in the void. Now you’re a black hole, and not even time can escape you.']],
+  end:{t:['在宇宙的最后一刻，你吞下了时间本身。时间开始倒流，你又变回了一个 80 岁的婴儿。护士把你抱起来，你问："我的假牙呢？"','At the end of the universe, you swallowed time itself. It started running backwards, and you were an 80-year-old newborn again. The nurse lifted you up. You asked, “Where are my dentures?”'],
+   ep:['时间是一个圆，它刚走完一圈。','Time is a circle. It just finished one lap.'],k:50,nx:'button'}},
+ {id:'bed',n:['床底三部曲','The Under-the-Bed Trilogy'],steps:['sock','roach','bacteria'],beat:[null,
+  ['你记得自己上辈子是一只臭袜子。今晚，你在床底找到了一只正在发酵的袜子——是你的双胞胎兄弟。它从第四维度回来了。','You remember being a smelly sock. Tonight, under the bed, you find a sock in mid-fermentation. It’s your twin brother, back from the Fourth Dimension.'],
+  ['你出生在一片面包上，可你记得一只袜子，还记得一只蟑螂。你也记得床底的路怎么走。','You’re born on a slice of bread, but you remember a sock. And a cockroach. And you remember the way under the bed.']],
+  end:{t:['你带着 2 亿个自己回到了床底，住进那只臭袜子，建立了一个文明。袜子兄弟终于不再孤单了。','You led 200 million of yourselves back under the bed and built a civilization inside that smelly sock. The sock brothers were never lonely again.'],
+   ep:['家，是一个味道。','Home is a smell.'],k:50}},
+ {id:'work',n:['打工人轮回','The Nine-to-Five Cycle'],steps:['human','monday','zaima'],beat:[null,
+  ['你记得上辈子是一个人类，也记得每一个周一早上。现在你就是那个周一早上。看着地铁门前的打工人，就像看着上辈子的自己。','You remember being human, and every Monday morning of it. Now you are a Monday morning. Watching the commuters at the train doors is like watching your old self.'],
+  ['你记得上辈子是一个周一早上，上上辈子是一个打工人。现在你是一句"在吗"。发你的人，刚刚熬过了一个周一。','You remember being a Monday morning, and before that, a person with a job. Now you’re a “hey u up?” text. Whoever sent you just survived a Monday.']],
+  end:{t:['第 7 天，对方回复了："刚下班。周一好累。你呢？"发消息的人哭了。原来对方也一直过着一样的日子。','On day 7, they replied: “just got off work. mondays are brutal. how about you?” Your sender cried. The other person had been living the same days all along.'],
+   ep:['三辈子的班，换来一句"你呢"。','Three lifetimes of work for one “how about you?”'],k:50}}
+];
+for(const s of STORY){const c=CZ.find(x=>x.id===s.steps[s.steps.length-1]);c.d.push({...s.end,x2:1,story:s.id,t:s.end.t[0],ep:s.end.ep[0],t2:s.end.t,ep2:s.end.ep})}
 
 // ============ 界面文字（中/英） ============
 const T={
-zh:{gAge:a=>a+' · 插播',karmaW:'功德',hidTag:'隐藏结局',endsH:(n,m)=>`结局收集 ${n}/${m}`,unk:'？？？',unkHid:'？？？（隐藏结局）',rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈子随机发放 · 概不退换',tip:'投币投胎',plate:'命中注定',dex:'转世图鉴',fine:'所有统计数据均为本办事处瞎编',
+zh:{memAge:'前世记忆',soupQ:'孟婆递来一碗汤。喝了，就会忘掉这一世。',drink:'喝掉，去投胎',pour:'偷偷倒掉（功德 -3）',storyTease:'你隐约觉得，这个故事还没讲完……',storyEnd:'连续剧结局',unkStory:'？？？（连续剧结局）',storyH:'投胎连续剧',storyHint:'死后偷偷倒掉孟婆汤，带着记忆投胎，也许会开启一段连续剧。',storyProg:(n,m)=>`${n}/${m} 世`,storyDone:'已完成',gAge:a=>a+' · 插播',karmaW:'功德',hidTag:'隐藏结局',endsH:(n,m)=>`结局收集 ${n}/${m}`,unk:'？？？',unkHid:'？？？（隐藏结局）',rar:['常见','稀有','传说','离谱'],sub:'地府第 18 窗口 · 下辈子随机发放 · 概不退换',tip:'投币投胎',plate:'命中注定',dex:'转世图鉴',fine:'所有统计数据均为本办事处瞎编',
  none:'你刚刚死了。别难过，窗口还开着。',last:(n,t)=>`上辈子：${n}，${t}`,
  pills:(l,k,n)=>`<span class="pill">已转世 <b>${l}</b> 次</span><span class="pill">累计功德 <b>${k}</b></span><span class="pill">图鉴已解锁 <b>${n}</b> 种</span>`,
  reborn:'你转世成了',fate:'宿命：上辈子的死法把你送到了这里',born:'出生！',birth:'出生',meta:(r,n)=>`${r} · 本次转世第 ${n} 世`,
@@ -2311,7 +2381,7 @@ zh:{gAge:a=>a+' · 插播',karmaW:'功德',hidTag:'隐藏结局',endsH:(n,m)=>`�
  sum:(n,e,m,t)=>`你作为${n}，活到了${e}。这一生你做了 ${m} 个选择，最后${t}。`,
  share:(n,e,t,ep)=>`我上辈子是${n}，享年${e}，死因：${t}。墓志铭：「${ep}」——命中注定`,
  copy:'分享卡片',cardSub:'我的上辈子',cardCta:'扫码转转你的下一世',cardTitle:'你的转世卡片',shareBtn:'分享',linkBtn:'复制链接',backBtn:'返回',making:'正在生成卡片……',saveHint:'长按图片保存，或者截图发给朋友',shareHint:'点「分享」发给朋友，也可以长按图片保存'},
-en:{gAge:a=>a+' · Meanwhile',karmaW:'Karma',hidTag:'Secret ending',endsH:(n,m)=>`Endings found ${n}/${m}`,unk:'???',unkHid:'??? (secret ending)',rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'Reincarnation Slots',dex:'Past Lives',fine:'All statistics made up by the DMV.',
+en:{memAge:'Past-life memory',soupQ:'The DMV clerk slides you a cup of forgetting soup. Drink it, and this life is gone.',drink:'Drink it and move on',pour:'Secretly pour it out (−3 karma)',storyTease:'Something tells you this story isn’t over yet…',storyEnd:'Story ending',unkStory:'??? (story ending)',storyH:'Multi-life stories',storyHint:'Pour out the soup after you die and carry your memories into the next life. You might start a story.',storyProg:(n,m)=>`${n}/${m} lives`,storyDone:'Complete',gAge:a=>a+' · Meanwhile',karmaW:'Karma',hidTag:'Secret ending',endsH:(n,m)=>`Endings found ${n}/${m}`,unk:'???',unkHid:'??? (secret ending)',rar:['Common','Rare','Legendary','Absurd'],sub:'Now serving #666 · Next lives issued at random · No refunds',tip:'Insert coin to be reborn',plate:'Reincarnation Slots',dex:'Past Lives',fine:'All statistics made up by the DMV.',
  none:'You just died. Don’t worry, the window’s still open.',last:(n,t)=>`Last life: ${n}. ${t.replace(/[.!]$/,'')}.`,
  pills:(l,k,n)=>`<span class="pill">Lives <b>${l}</b></span><span class="pill">Karma <b>${k}</b></span><span class="pill">Unlocked <b>${n}</b></span>`,
  reborn:'You’ve been reborn as',fate:'Fate: the way you died sent you here',born:'Get born',birth:'Birth',meta:(r,n)=>`${r} · Life #${n}`,
@@ -2327,7 +2397,7 @@ en:{gAge:a=>a+' · Meanwhile',karmaW:'Karma',hidTag:'Secret ending',endsH:(n,m)=
 };
 const locC=(c,e)=>({...c,n:e.n,end:e.end,pop:e.pop,intro:e.intro,st:c.st.map((x,i)=>[e.st[i],x[1]]),
  ev:c.ev.map((v,i)=>({...v,a:e.ev[i][0],t:e.ev[i][1],c:v.c&&v.c.map((o,j)=>({...o,t:e.ev[i][2][j][0],r:e.ev[i][2][j][1]}))})),
- d:c.d.map((x,i)=>x.x2?{...x,t:x.t2[1],ep:x.ep2[1]}:({...x,t:e.d[i][0],ep:e.d[i][1]}))});
+ d:c.d.map((x,i)=>x.t2?{...x,t:x.t2[1],ep:x.ep2[1]}:({...x,t:e.d[i][0],ep:e.d[i][1]}))});
 let lang='zh',C=CZ;
 const tx=k=>T[lang][k];
 
@@ -2413,6 +2483,7 @@ function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggl
 
 // 抽卡：功德越高，越容易抽到稀有生物
 function draw(){
+  if(S.fnx&&byId(S.fnx)){const c=byId(S.fnx);S.fnx=null;S.nx=null;return [c,true]}
   if(S.nx&&Math.random()<.5){const c=byId(S.nx);S.nx=null;return [c,true]}
   S.nx=null;
   const k=Math.max(-50,Math.min(150,S.karma));
@@ -2477,10 +2548,14 @@ function evList(c,refs,pv){
   const out=[];
   refs.forEach(r=>{
     if(typeof r==='number'){out.push(c.ev[r]);return}
+    if(r[0]==='m'){const m=MEM[r.slice(2)],mc=byId(r.slice(2));if(!m||!mc)return;
+      out.push({g:1,a:tx('memAge'),t:MEMT[li].replace('{prev}',lowName(mc.n))+m[li],k:0,c:MEMC.map(o=>({t:o[li],r:o[2+li],k:o[4]}))});return}
+    if(r[0]==='s'){const [,sid,i]=r.split(':'),st=STORY.find(x=>x.id===sid);if(!st||!st.beat[+i])return;
+      out.push({g:1,a:tx('memAge'),t:st.beat[+i][li],k:0});return}
     if(r[0]==='a'){const x=(ALT[c.id]||[])[+r.slice(1)];if(!x)return;
       out.push({a:c.ev[x.at].a,t:x.t[li],fx:x.fx,c:x.c&&x.c.map(o=>({t:o[li],r:o[2+li],fx:o[4]}))});return}
     const g=GEN[+r.slice(1)];if(!g)return;
-    const pa=out.length?out[out.length-1].a:tx('birth');
+    const pe=out.filter(x=>!x.g).pop(),pa=pe?pe.a:tx('birth');
     out.push({g:1,a:tx('gAge')(pa),t:fill(g.t[li]),k:g.k||0,c:g.c&&g.c.map(o=>({t:fill(o[li]),r:fill(o[2+li]),k:o[4]}))});
   });
   return out;
@@ -2488,7 +2563,14 @@ function evList(c,refs,pv){
 function startLife(){
   show('life');$('feed').innerHTML='';
   const c=L.c;
-  L.pv=S.lid&&byId(S.lid)?S.lid:null;L.refs=rollEvents(c,L.pv);L.seq=evList(c,L.refs,L.pv);L.kb=0;
+  L.pv=S.lid&&byId(S.lid)?S.lid:null;L.refs=rollEvents(c,L.pv);L.kb=0;
+  // 前世记忆：上一世死后倒掉了孟婆汤
+  L.mem=S.mem||null;S.mem=null;L.story=null;S.story=S.story||{};
+  for(const st of STORY){const p=S.story[st.id]||0;if(p<1)continue;
+    if(L.mem&&st.steps[p]===c.id&&L.mem.id===st.steps[p-1])L.story={sid:st.id,p};else S.story[st.id]=0}
+  if(L.mem)L.refs.splice(1,0,L.story?'s:'+L.story.sid+':'+L.story.p:'m:'+L.mem.id);
+  save();
+  L.seq=evList(c,L.refs,L.pv);
   $('top').innerHTML=`<div class="art">${art(c.id)}</div><h2>${c.n}</h2><div class="meta">${tx('meta')(tx('rar')[c.r],S.lives+1)}</div><div class="bars" id="bars"></div>`;
   bars();
   addEv({a:tx('birth'),t:c.intro});
@@ -2539,7 +2621,9 @@ function die(){
   const c=L.c;
   // 先判定新结局（隐藏结局在前），都不满足再判定原来的；req 要求在某个原事件上选过某个选项
   const ok=x=>(!x.req||x.req.every(([i,j])=>{const p=L.refs.indexOf(i);return p>=0&&L.ch[p]===j}))&&(!x.w||(Array.isArray(x.w[0])?x.w:[x.w]).every(([i,op,v])=>op=='>'?L.s[i]>v:L.s[i]<v));
-  const d=c.d.filter(x=>x.x2).find(ok)||c.d.filter(x=>!x.x2).find(ok)||c.d[c.d.length-1];
+  const st=L.story&&STORY.find(x=>x.id===L.story.sid),fin=st&&L.story.p===st.steps.length-1;
+  const d=(fin&&c.d.find(x=>x.story===st.id))||c.d.filter(x=>x.x2&&!x.story).find(ok)||c.d.filter(x=>!x.x2).find(ok)||c.d[c.d.length-1];
+  if(fin){(S.storyDone=S.storyDone||{})[st.id]=1;S.story[st.id]=0}
   const k=d.k+Math.round(Math.random()*6-3)+(L.kb||0);
   S.karma+=k;S.lives++;S.lid=c.id;S.ld=c.d.indexOf(d);delete S.last;{const E=(S.ends=S.ends||{}),a=E[c.id]=E[c.id]||[];if(!a.includes(S.ld))a.push(S.ld)}S.nx=d.nx||null;
   {const H=(S.hist=S.hist||{}),a=hl(c.id);a.unshift({ch:L.ch,d:S.ld,k,s:L.s.slice(),no:S.lives,ev:L.refs,pv:L.pv});H[c.id]=a.slice(0,5);}save();
@@ -2547,13 +2631,24 @@ function die(){
   showDeath(c,d,k);
 }
 function showDeath(c,d,k){
-  $('box').innerHTML=`${d.hid?`<p class="hidtag"><span class="stamp r3">${tx('hidTag')}</span></p>`:''}<div class="tomb"><div class="rip">${tx('rip')}</div><div class="art">${art(c.id)}</div><h2>${c.n}</h2><q>${d.ep}</q></div>
+  const tease=STORY.some(st=>{const p=(S.story||{})[st.id]||0;return st.steps[p]===c.id&&p<st.steps.length-1||st.steps[0]===c.id});
+  $('box').innerHTML=`${d.hid||d.story?`<p class="hidtag"><span class="stamp r3">${tx(d.story?'storyEnd':'hidTag')}</span></p>`:''}<div class="tomb"><div class="rip">${tx('rip')}</div><div class="art">${art(c.id)}</div><h2>${c.n}</h2><q>${d.ep}</q></div>
   <dl class="dl"><dt>${tx('lived')}</dt><dd>${c.end}</dd><dt>${tx('cause')}</dt><dd>${d.t}</dd><dt>${tx('kThis')}</dt><dd class="karma" style="color:${k<0?'#c8102e':'#0a7a3f'}">${k>0?'+':''}${k}</dd><dt>${tx('kAll')}</dt><dd>${S.karma}${tx('kNote')}</dd></dl>
-  ${d.nx?`<p class="fate">${tx('whiff')}</p>`:''}
-  <div class="row"><button class="btn" id="again">${tx('again')}</button><button class="btn ghost" id="copy">${tx('copy')}</button><button class="btn ghost" id="dex2">${tx('dexS')}</button></div>
+  ${d.nx?`<p class="fate">${tx('whiff')}</p>`:''}${tease?`<p class="fate">${tx('storyTease')}</p>`:''}
+  <div class="soup"><p>${tx('soupQ')}</p><div class="row"><button class="btn" id="again">${tx('drink')}</button><button class="btn ghost" id="pour">${tx('pour')}</button></div></div>
+  <div class="row"><button class="btn ghost" id="copy">${tx('copy')}</button><button class="btn ghost" id="dex2">${tx('dexS')}</button></div>
   <p class="toast" id="toast"></p>`;
   $('veil').classList.add('on');$('box').scrollTop=0;
-  $('again').onclick=home;
+  // 喝汤：忘掉这一世，正在进行的连续剧中断
+  $('again').onclick=()=>{S.mem=null;S.fnx=null;S.story=S.story||{};for(const st of STORY)S.story[st.id]=0;save();home()};
+  // 倒掉汤：下一世带着记忆；如果正好是连续剧的下一步，下一世一定会转到它
+  $('pour').onclick=()=>{
+    S.karma-=3;S.mem={id:c.id};S.fnx=null;S.story=S.story||{};
+    for(const st of STORY){const p=S.story[st.id]||0;
+      if(!d.story&&st.steps[p]===c.id&&p<st.steps.length-1){S.story[st.id]=p+1;S.fnx=st.steps[p+1]}
+      else if(!d.story&&st.steps[0]===c.id){S.story[st.id]=1;S.fnx=st.steps[1]}
+      else S.story[st.id]=0}
+    save();home()};
   $('dex2').onclick=dex;
   $('copy').onclick=()=>shareCard(c,d,k);
 }
@@ -2614,7 +2709,7 @@ async function makeCard(c,d,k){
   if(XMAS)cWreath(x,W/2,artC,160);
   const img=await loadArt(c.id);if(img)x.drawImage(img,W/2-130,artC-130,260,260);
   x.fillStyle='#3a2a2e';x.font=`66px ${TF}`;nameL.forEach((l,i)=>x.fillText(l,W/2,nameY+i*76));
-  x.font=`800 32px ${BF}`;const rt=tx('rar')[c.r]+(d.hid?' · '+tx('hidTag'):''),pw=x.measureText(rt).width+48;
+  x.font=`800 32px ${BF}`;const rt=tx('rar')[c.r]+(d.story?' · '+tx('storyEnd'):d.hid?' · '+tx('hidTag'):''),pw=x.measureText(rt).width+48;
   x.strokeStyle=RC;x.lineWidth=5;rrect(x,W/2-pw/2,pillY,pw,56,14);x.stroke();x.fillStyle=RC;x.fillText(rt,W/2,pillY+29);
   x.fillStyle='#c2335b';x.font=`52px ${TF}`;epL.forEach((l,i)=>x.fillText(l,W/2,epY+i*66));
   x.strokeStyle='#efe2cf';x.lineWidth=3;x.beginPath();x.moveTo(inX,rowsY-20);x.lineTo(cardX+cardW-60,rowsY-20);x.stroke();
@@ -2652,7 +2747,11 @@ async function shareCard(c,d,k){
 // ============ 图鉴 ============
 function dex(){
   const n=Object.keys(S.seen).length;
+  const li=lang==='en'?1:0,SS=S.story||{},SD=S.storyDone||{};
+  const stories=STORY.map(st=>{const p=SS[st.id]||0,done=SD[st.id];
+    return `<li class="${done||p?'':'unk'}">${done?'✓ ':''}${done||p?st.n[li]:tx('unk')}<small>${done?tx('storyDone'):tx('storyProg')(p,st.steps.length)}</small></li>`}).join('');
   $('box').innerHTML=`<h2>${tx('dex')}</h2><p class="pop">${tx('dexLine')(n,S.lives,S.karma)}<br>${tx('hint')}</p>
+  <h3>${tx('storyH')}</h3><ul class="endl stories">${stories}</ul><p class="pop" style="margin:6px 0 14px">${tx('storyHint')}</p>
   <div class="grid">${C.map(c=>S.seen[c.id]?`<button class="cell" data-id="${c.id}"><div class="art">${art(c.id)}</div>${c.n}<small class="r${c.r}">${tx('rar')[c.r]} · ${tx('times')(S.seen[c.id])}</small></button>`:`<div class="cell lock"><div class="art">${art(c.id)}</div>???<small>${tx('rar')[c.r]}</small></div>`).join('')}</div>
   <div class="row"><button class="btn" id="close">${tx('back')}</button></div>`;
   $('veil').classList.add('on');$('close').onclick=home;
@@ -2673,7 +2772,7 @@ function life(id,ix=0){
     const picks=seq.map((e,i)=>e.c&&h.ch[i]!=null?`<li><span class="age">${e.a}</span><p>${e.t}</p><b>${tx('chose')}${e.c[h.ch[i]].t}</b><p class="r2">${e.c[h.ch[i]].r}</p></li>`:'').join('');
     const m=h.ch.filter(x=>x!=null).length;
     const got=(S.ends&&S.ends[id])||[];
-    const endsL=c.d.map((x,i)=>`<li class="${got.includes(i)?'':'unk'}">${got.includes(i)?(x.hid?`<span class="stamp r3 mini">${tx('hidTag')}</span>`:'')+x.t:tx(x.hid?'unkHid':'unk')}</li>`).join('');
+    const endsL=c.d.map((x,i)=>`<li class="${got.includes(i)?'':'unk'}">${got.includes(i)?(x.hid||x.story?`<span class="stamp r3 mini">${tx(x.story?'storyEnd':'hidTag')}</span>`:'')+x.t:tx(x.story?'unkStory':x.hid?'unkHid':'unk')}</li>`).join('');
     body=`<p class="lsum">${tx('sum')(c.n,c.end,m,d.t)}</p>
     <h3>${tx('choicesH')}</h3><ol class="picks">${picks}</ol>
     <h3>${tx('finalH')}</h3><div class="bars lb">${c.st.map(([n],i)=>`<div class="bar">${n}<em>${h.s[i]}</em><div><span style="width:${h.s[i]}%"></span></div></div>`).join('')}</div>
