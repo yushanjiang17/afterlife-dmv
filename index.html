@@ -150,6 +150,9 @@ button.cell:hover,button.cell:focus-visible{border-color:var(--acc)}
 .endl li{background:var(--bar);border-radius:12px;padding:9px 12px;font-size:15px;font-weight:700}
 .endl li.unk{color:var(--mute);font-weight:400;letter-spacing:.05em}
 .stamp.mini{font-size:12px;padding:0 6px;border-width:2px;margin-right:6px;transform:rotate(-3deg)}
+.boxtop{position:sticky;top:-22px;z-index:3;margin:-22px -20px 8px;padding:12px 14px 8px;background:var(--card);text-align:start}
+.bk{border:0;background:var(--bar);color:var(--ink);font:inherit;font-size:15px;font-weight:800;border-radius:999px;padding:7px 14px 7px 10px;cursor:pointer;line-height:1.2}
+.bk span{font-size:20px;line-height:0;vertical-align:-1px;margin-right:2px}
 .soup{background:var(--bar);border-radius:16px;padding:12px 14px 4px;margin:14px 0 4px}.soup p{margin:0 0 4px;font-weight:700}
 .stories li{display:flex;justify-content:space-between;gap:10px;align-items:center}.stories small{color:var(--mute);font-weight:700;white-space:nowrap}
 .rptH{margin:14px 0 6px;text-align:start}.rpt{font-weight:700;color:#c2335b;margin:8px 0 4px;text-align:start}
@@ -2750,8 +2753,8 @@ async function shareCard(c,d,k){
   const file=blob&&new File([blob],'reincarnation-card.png',{type:'image/png'});
   let can=false;try{can=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
   const url=blob?URL.createObjectURL(blob):cv.toDataURL();
-  $('box').innerHTML=`<h2>${tx('cardTitle')}</h2><img class="shot" src="${url}" alt="${tx('cardTitle')}"><p class="pop">${tx(can?'shareHint':'saveHint')}</p>
-  <div class="row">${can?`<button class="btn" id="sh">${tx('shareBtn')}</button>`:''}<button class="btn${can?' ghost':''}" id="cl">${tx('linkBtn')}</button><button class="btn ghost" id="bk">${tx('backBtn')}</button></div><p class="toast" id="toast"></p>`;
+  $('box').innerHTML=`${backBar('bk',tx('backBtn'))}<h2>${tx('cardTitle')}</h2><img class="shot" src="${url}" alt="${tx('cardTitle')}"><p class="pop">${tx(can?'shareHint':'saveHint')}</p>
+  <div class="row">${can?`<button class="btn" id="sh">${tx('shareBtn')}</button>`:''}<button class="btn${can?' ghost':''}" id="cl">${tx('linkBtn')}</button></div><p class="toast" id="toast"></p>`;
   $('box').scrollTop=0;
   sfx.card();$('bk').onclick=()=>showDeath(c,d,k);
   $('cl').onclick=async()=>{try{await navigator.clipboard.writeText(share+' '+GAME_URL);$('toast').textContent=tx('copied')}catch(e){$('toast').textContent=share+' '+GAME_URL}};
@@ -2765,14 +2768,16 @@ function dex(){
   const li=lang==='en'?1:0,SS=S.story||{},SD=S.storyDone||{};
   const stories=STORY.map(st=>{const p=SS[st.id]||0,done=SD[st.id];
     return `<li class="${done||p?'':'unk'}">${done?'✓ ':''}${done||p?st.n[li]:tx('unk')}<small>${done?tx('storyDone'):tx('storyProg')(p,st.steps.length)}</small></li>`}).join('');
-  $('box').innerHTML=`<h2>${tx('dex')}</h2><p class="pop">${tx('dexLine')(n,S.lives,S.karma)}<br>${tx('hint')}</p>
+  $('box').innerHTML=`${backBar('close',tx('back'))}<h2>${tx('dex')}</h2><p class="pop">${tx('dexLine')(n,S.lives,S.karma)}<br>${tx('hint')}</p>
   <h3>${tx('storyH')}</h3><ul class="endl stories">${stories}</ul><p class="pop" style="margin:6px 0 14px">${tx('storyHint')}</p>
-  <div class="grid">${C.map(c=>S.seen[c.id]?`<button class="cell" data-id="${c.id}"><div class="art">${art(c.id)}</div>${c.n}<small class="r${c.r}">${tx('rar')[c.r]} · ${tx('times')(S.seen[c.id])}</small></button>`:`<div class="cell lock"><div class="art">${art(c.id)}</div>???<small>${tx('rar')[c.r]}</small></div>`).join('')}</div>
-  <div class="row"><button class="btn" id="close">${tx('back')}</button></div>`;
+  <div class="grid">${C.map(c=>S.seen[c.id]?`<button class="cell" data-id="${c.id}"><div class="art">${art(c.id)}</div>${c.n}<small class="r${c.r}">${tx('rar')[c.r]} · ${tx('times')(S.seen[c.id])}</small></button>`:`<div class="cell lock"><div class="art">${art(c.id)}</div>???<small>${tx('rar')[c.r]}</small></div>`).join('')}</div>`;
   $('veil').classList.add('on');$('close').onclick=home;
   for(const b of document.querySelectorAll('.grid button.cell'))b.onclick=()=>life(b.dataset.id);
   $('box').scrollTop=0;
 }
+
+// 弹窗左上角的返回按钮，滚动时固定在顶部
+const backBar=(id,label)=>`<div class="boxtop"><button class="bk" id="${id}"><span aria-hidden="true">‹</span> ${label}</button></div>`;
 
 // ============ 一生回顾 ============
 // 每种生物最多保存 5 世，最新的在前（兼容旧版只存一世的对象）
@@ -2796,8 +2801,7 @@ function life(id,ix=0){
     <dl class="dl"><dt>${tx('lived')}</dt><dd>${c.end}</dd><dt>${tx('cause')}</dt><dd>${d.t}</dd><dt>${tx('kThis')}</dt><dd class="karma" style="color:${h.k<0?'#c8102e':'#0a7a3f'}">${h.k>0?'+':''}${h.k}</dd></dl>`;
   }
   const chips=all.length>1?`<div class="chips" role="group">${all.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===ix}">${tx('chip')(x.no,x.k)}</button>`).join('')}</div><p class="pop" style="margin:4px 0 0">${tx('keep5')}</p>`:'';
-  $('box').innerHTML=`<div class="art">${art(c.id)}</div>${chips}<p class="pop" style="margin:0">${h?tx('lifeNo')(h.no):''}</p><h2>${c.n}</h2><span class="stamp r${c.r}">${tx('rar')[c.r]}</span>${body}
-  <div class="row"><button class="btn" id="bdex">${tx('backDex')}</button></div>`;
+  $('box').innerHTML=`${backBar('bdex',tx('backDex'))}<div class="art">${art(c.id)}</div>${chips}<p class="pop" style="margin:0">${h?tx('lifeNo')(h.no):''}</p><h2>${c.n}</h2><span class="stamp r${c.r}">${tx('rar')[c.r]}</span>${body}`;
   $('box').scrollTop=0;$('bdex').onclick=dex;
   for(const b of document.querySelectorAll('.chips button'))b.onclick=()=>life(id,+b.dataset.i);
 }
