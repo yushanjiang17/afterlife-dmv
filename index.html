@@ -2930,7 +2930,7 @@ $('born2').onclick=()=>{const c=O.c;S.seen[c.id]=(S.seen[c.id]||0)+1;save();O=nu
 $('oback').onclick=()=>{O=null;home()};
 
 
-// ============ 音效：Case Portman Audio《Cute & Cozy UI SFX Pack》+ 代码合成（拉杆和转轴的咔嗒声）============
+// ============ 音效：Case Portman Audio《Cute & Cozy UI SFX Pack》+ Kenney 的萨克斯（死亡）+ 代码合成（拉杆和转轴的咔嗒声）============
 const SFX={},SFX_FILES=['win0','win1','win2','win3','death','coin1','coin2','coin3','stop','card','tap','secret','pour'];
 // 声音默认关闭：手机浏览器要玩家亲手点一下才肯出声，所以每次进来都从静音开始，点喇叭打开
 let AC=null,muted=true,tkr=0;
@@ -2977,7 +2977,7 @@ const sfx={
   pour:()=>play('pour',.6),
   win:r=>{if(!play('win'+r,.6))[523,659,784,1047].slice(0,r+1).forEach((f,i)=>tone(f,.16,'square',.07,i*.1))},
   coins:n=>{for(let i=0;i<n;i++)play('coin'+(1+i%3),.3,.9+Math.random()*.35,.12+i*.07)},
-  death:()=>{if(!play('death',.55))[392,370,349,294].forEach((f,i)=>tone(f,.35,'triangle',.12,i*.32))},
+  death:()=>{if(!play('death',.6))[392,370,349,294].forEach((f,i)=>tone(f,.35,'triangle',.12,i*.32))},
   card:()=>{if(!play('card',.6))noise(.18,.12,1500)}
 };
 

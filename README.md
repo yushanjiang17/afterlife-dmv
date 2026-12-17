@@ -10,5 +10,5 @@ An absurd reincarnation game for your phone. Pull the slot machine lever, hit th
 
 整个游戏就是一个 `index.html`，直接用浏览器打开即可。
 
-音效：Case Portman Audio 的 Cute & Cozy UI SFX Pack（[caseportmanaudio.com](https://www.caseportmanaudio.com)），拉杆和转轴的咔嗒声为代码合成。音效文件仅供本游戏使用，请勿单独下载或再分发。
-Sound effects: Cute & Cozy UI SFX Pack by Case Portman Audio ([caseportmanaudio.com](https://www.caseportmanaudio.com)); lever and reel clicks are synthesized in code. The sound files are licensed for use in this game only. Please don’t download or redistribute them separately.
+音效：Case Portman Audio 的 Cute & Cozy UI SFX Pack（[caseportmanaudio.com](https://www.caseportmanaudio.com)）；死亡时的萨克斯来自 [Kenney.nl](https://kenney.nl) 的 Music Jingles（CC0）；拉杆和转轴的咔嗒声为代码合成。音效文件仅供本游戏使用，请勿单独下载或再分发。
+Sound effects: Cute & Cozy UI SFX Pack by Case Portman Audio ([caseportmanaudio.com](https://www.caseportmanaudio.com)); the death saxophone is from Music Jingles by [Kenney.nl](https://kenney.nl) (CC0); lever and reel clicks are synthesized in code. The sound files are licensed for use in this game only. Please don’t download or redistribute them separately.
